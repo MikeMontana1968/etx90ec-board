@@ -45,14 +45,29 @@ nothing has been built or bench-tested and no PCB layout exists yet.
 
 I2C bus on GPIO21/22: MCP23017 0x20, OLED 0x3C, INA260 0x40, DS3231 0x68 (no clashes).
 
+## Wiring to the scope
+
+Two premade cables, bought rather than built (listed under "Cables" in
+`bom/amazon-kits.md`, kept out of the distributor files):
+
+| Cable | From -> to | Buy |
+|---|---|---|
+| HBX link | J301 "TO SCOPE (HBX)" -> ETX HBX port | 4 ft (1.2 m) Cat5e or Cat6 Ethernet patch cable, standard **straight-through** (T568B both ends), **not crossover**. It carries +12 V from the scope on pin 1. |
+| Scope power | J105 "SCOPE 12V OUT" -> ETX power jack | 4 ft DC cable, 5.5 mm male to 5.5 mm male barrel, 18 AWG or heavier. **TODO:** inner pin (2.1 vs 2.5 mm) and polarity unconfirmed; default 5.5x2.1 centre positive. |
+
+The stock #497 handbox, if used, plugs into J302 "TO #497 HANDBOX" with its
+own cable.
+
 ## Open items
 
 - **HBX pinout:** now taken from three public sources that agree (Weasner
   #492 repair notes, the LX90 HBX diagram, EQMOD-ETX): 1 +12V, 2/3 AUX clk/data,
   4/5 Alt clk/data, 6/7 Az clk/data, 8 GND. See docs/hbx-pinout.md. Still to
   confirm on your scope with a meter on the sniff header before first connection.
-- **ETX power jack:** voltage and polarity of the scope's power input to be
-  confirmed before using the SCOPE 12V OUT jack.
+- **ETX power jack:** the EC base takes a 5.5 mm plug at 12 V, but the inner
+  pin size (2.1 vs 2.5 mm) and polarity are unconfirmed. J105 and the scope
+  power cable default to 5.5x2.1 centre positive; change both to match once
+  measured.
 - **Modem:** undecided. SparkFun's SARA-R5 and LTE Stick LARA-R6 boards are
   both retired, so the board carries a generic header and the choice waits
   until the rest is proven (docs/modem.md). +5 V budget: TSR 2-2450 (2 A) minus

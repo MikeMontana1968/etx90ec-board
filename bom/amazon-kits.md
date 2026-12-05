@@ -2,6 +2,13 @@
 
 Buy one assortment per heading; check the kit contains every value listed.
 
+## Cables
+
+| Value / part | Qty | References |
+|---|---|---|
+| 4 ft (1.2 m) Cat5e/Cat6 Ethernet patch cable, straight-through T568B both ends, NOT crossover (carries +12 V on pin 1) | 1 | (off-board) J301 -> ETX HBX port |
+| 4 ft DC cable, 5.5 mm male to 5.5 mm male barrel, 18 AWG or heavier; TODO inner pin 2.1 vs 2.5 mm and polarity unconfirmed (default 5.5x2.1 centre +) | 1 | (off-board) J105 SCOPE 12V OUT -> ETX power jack |
+
 ## 1/4 W 1% metal-film resistor assortment (E12)
 
 | Value / part | Qty | References |

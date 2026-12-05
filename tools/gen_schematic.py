@@ -175,7 +175,7 @@ for n in ("GND", "VBAT_MEAS", "VBAT_SW"):
 p.note("Chain: VIN_RAW -> 5 A ATO fuse -> IRF4905 reverse-polarity -> 1.5KE18A + 470 uF -> INA260 (wired) -> LVD IRF4905 (LM393 + TL431) -> VBAT_SW")
 p.note("Rails: TSR 2-2450 +5V (devkit VIN via 1N5817, HBX pull-ups, GPS, modem header); TSR 1-2433 +3V3 (RTC, INA260, expander, shifter gates). The devkit makes its own 3.3 V.")
 p.note("Scope output: IRF4905 + 2N3904, MF-RHT200 PTC. Current/fault: read from the INA260 (no separate sense).")
-p.note("TODO: confirm ETX-90EC power-jack voltage and polarity before using the SCOPE 12V OUT jack.")
+p.note("TODO: ETX-90EC base takes a 5.5 mm plug at 12 V; inner pin (2.1 vs 2.5 mm) and polarity unconfirmed. J105 defaults to 5.5x2.1 centre +; match it (and the cable) once confirmed.")
 
 # ========================================================================= mcu
 m = sheet("mcu", "MCU: ideaspark ESP32 + 0.96 in OLED devkit (30-pin) on sockets")

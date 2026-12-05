@@ -12168,7 +12168,7 @@
 		)
 		(uuid "6c1dc25a-ab4a-5a20-88b1-9f2d26b98ebb")
 	)
-	(text "TODO: confirm ETX-90EC power-jack voltage and polarity before using the SCOPE 12V OUT jack."
+	(text "TODO: ETX-90EC base takes a 5.5 mm plug at 12 V; inner pin (2.1 vs 2.5 mm) and polarity unconfirmed. J105 defaults to 5.5x2.1 centre +; match it (and the cable) once confirmed."
 		(exclude_from_sim no)
 		(at 25.4 371 0)
 		(effects
