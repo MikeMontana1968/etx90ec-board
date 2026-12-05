@@ -40,7 +40,7 @@ JAVA = os.environ.get("FREEROUTING_JAVA",
 
 REV = "A"
 DATE = "2026-12-05"
-W, H = 125.0, 115.0          # board size, mm (Hammond 1554QA2GYCL takes up to 127 x 127)
+W, H = 165.0, 85.0           # board size, mm (IP65 ABS box 200 x 120 x 75 mm, ~0.5 in clearance)
 OX, OY = 100.0, 50.0         # where the board sits on the KiCad page
 HOLE_IN = 4.0                # M3 hole centres, mm in from each edge
 HOLE_KEEP = 3.5              # keepout radius around each hole (courtyard of the footprint)
@@ -54,7 +54,7 @@ NETCLASSES = [
     ("Power", 2.0, 0.3, 1.2, 0.6, ["/power/VIN_RAW", "/power/VIN_FUSED", "/power/VBAT_PROT",
                                    "/power/VBAT_MEAS", "/power/VBAT_SW"]),
     ("Scope", 1.5, 0.3, 1.2, 0.6, ["/power/SCOPE_SW", "/power/SCOPE_PWR", "/hbx/HBX_P1_12V"]),
-    ("Rail", 0.8, 0.25, 0.8, 0.4, ["GND", "+5V", "+3V3", "DEVKIT_VIN"]),
+    ("Rail", 0.6, 0.25, 0.8, 0.4, ["GND", "+5V", "+3V3", "DEVKIT_VIN"]),
 ]
 DEFAULT_TRACK, DEFAULT_CLEAR = 0.3, 0.25
 
@@ -63,10 +63,10 @@ DEFAULT_TRACK, DEFAULT_CLEAR = 0.3, 0.25
 # (axial resistors, DO-41 diodes, DIPs, disc capacitors) may sit underneath.
 # rect = (x0, y0, x1, y1) in board mm; sizes are the vendors' nominal outlines.
 MODULES = {
-    "DEVKIT": (43.4, 19.0, 74.6, 77.0),     # ideaspark ESP32 + OLED, ~31 x 58
-    "GPS": (91.5, 1.0, 117.0, 36.5),        # Adafruit Ultimate GPS #746, 25.5 x 35.5
-    "INA260": (1.0, 22.0, 23.9, 44.9),      # Adafruit INA260 #4226, 22.9 x 22.9
-    "RTC": (12.0, 0.6, 34.9, 18.4),         # Adafruit DS3231 #3013, 22.9 x 17.8
+    "DEVKIT": (84.4, 3.0, 115.6, 61.0),     # ideaspark ESP32 + OLED, ~31 x 58, USB toward the bottom edge
+    "GPS": (128.5, 20.5, 164.0, 46.0),      # Adafruit Ultimate GPS #746, 35.5 x 25.5, antenna end to the right
+    "INA260": (9.0, 1.0, 31.9, 23.9),       # Adafruit INA260 #4226, 22.9 x 22.9
+    "RTC": (60.0, 1.0, 82.9, 18.8),         # Adafruit DS3231 #3013, 22.9 x 17.8
 }
 LOW_PREFIX = ("R",)
 LOW_FP = ("DIP-", "D_DO-41", "C_Disc", "PinHeader")
@@ -97,6 +97,8 @@ def read_netlist():
         comps[ref] = {"value": sexpr.find(c, "value")[1], "fp": fp[1] if fp else "",
                       "path": sexpr.find(sp, "tstamps")[1] + ts[1],
                       "dnp": any(str(p[1]) == "dnp" for p in sexpr.findall(c, "property")),
+                      "desc": (sexpr.find(c, "description") or ["", ""])[1],
+                      "datasheet": (sexpr.find(c, "datasheet") or ["", ""])[1],
                       "fields": [(sexpr.find(f, "name")[1], f[2] if len(f) > 2 else "")
                                  for f in sexpr.findall(sexpr.find(c, "fields") or [], "field")]}
     nets = {}
@@ -110,68 +112,64 @@ def read_netlist():
 # Fixed parts: ref -> (anchor, x, y, rot). anchor "o" = footprint origin (pin 1);
 # "tl"/"bl"/"tr"/"br" = that corner of the rotated courtyard.
 FIXED = {
-    # cabled connectors. Bottom edge: openings face +y (down).
-    "J105": ("bl", 10.0, H - 0.3, 0),      # SCOPE 12V OUT barrel
-    "J601": ("bl", 27.0, H - 0.3, 0),      # CAMERA 3.5 mm TRS
-    "J704": ("bl", 43.0, H - 0.3, 90),     # IMU socket (right-angle, opening down)
-    "J302": ("bl", 80.0, H - 0.3, 0),      # TO #497 HANDBOX (RJ-45)
-    "J301": ("bl", 100.0, H - 0.3, 0),     # TO SCOPE (HBX)
-    # power inputs on the left edge, openings face -x
-    "J101": ("tl", 0.3, 68.0, 90),         # 12V BATT screw terminal
-    "J102": ("tl", 0.3, 83.0, 270),        # 12V IN barrel
+    # cabled connectors, all on the bottom long edge, openings facing +y (out)
+    "J101": ("bl", 9.0, H - 0.3, 180),     # 12V BATT screw terminal (wire entry out)
+    "J102": ("bl", 23.5, H - 0.3, 0),      # 12V IN barrel
+    "J105": ("bl", 39.0, H - 0.3, 0),      # SCOPE 12V OUT barrel
+    "J601": ("bl", 57.0, H - 0.3, 0),      # CAMERA 3.5 mm TRS
+    "J704": ("bl", 73.0, H - 0.3, 90),     # IMU socket (right-angle)
+    "J302": ("bl", 119.0, H - 0.3, 0),     # TO #497 HANDBOX (RJ-45)
+    "J301": ("bl", 138.5, H - 0.3, 0),     # TO SCOPE (HBX)
     # sockets (origin = pin 1)
-    "J201": ("o", 45.03, 30.0, 0),         # devkit left row, EN at the top, USB at the bottom
-    "J202": ("o", 72.97, 30.0, 0),         # 27.94 mm to the right
-    "J401": ("o", 94.0, 34.5, 90),         # GPS: row along x, module above it, u.FL toward the top edge
-    "J104": ("o", 2.6, 43.5, 90),          # INA260: row along x, module above it
-    "J402": ("o", 16.0, 17.0, 90),         # RTC: row along x, module above it
-    # headers along the top edge
-    "J501": ("o", 49.5, 4.0, 90),          # MODEM 1x10
-    "J703": ("o", 76.0, 4.0, 90),          # I2C 1x04 (Qwiic order)
-    "J303": ("tr", W - 0.6, 74.0, 0),      # HBX SNIFF 2x5 by the RJ-45s
+    "J201": ("o", 86.03, 14.0, 0),         # devkit left row, EN at the top, USB toward the connector edge
+    "J202": ("o", 113.97, 14.0, 0),        # 27.94 mm to the right
+    "J401": ("o", 130.5, 22.0, 0),         # GPS: row along y, module to the right, antenna end at the right
+    "J104": ("o", 10.5, 22.5, 90),         # INA260: row along x, module above it
+    "J402": ("o", 63.0, 17.3, 90),         # RTC: row along x, module above it
+    # headers
+    "J501": ("o", 34.5, 3.0, 90),          # MODEM 1x10 along the top edge
+    "J703": ("o", 120.5, 18.0, 90),        # I2C 1x04 (Qwiic order), under the title block
+    "J701": ("o", 133.0, 18.0, 90),        # IOX spare 1x08
+    "J702": ("o", 155.0, 18.0, 90),        # IOX spare power 1x02
+    "J303": ("tr", W - 7.0, 49.0, 0),      # HBX SNIFF 2x5 by the RJ-45s (room for pin names)
 }
 
-# Packed groups: (name, rect, refs). Parts are placed in rows, in the order given.
+# Packed groups: (name, mode, [rects], refs) -- mode "rows" fills left to right, "cols" top to bottom
 GROUPS = [
-    # (name, mode, [rects], refs) -- mode "rows" fills left to right, "cols" top to bottom
-    ("protect", "rows", [(0.6, 46.0, 42.5, 67.0), (15.5, 67.0, 42.5, 99.5)],
+    ("protect", "rows", [(0.6, 25.0, 57.0, 66.5)],
      ["F101", "Q101", "D102", "C101", "J103", "D101", "Q103", "U102", "U101", "Q102",
       "C102", "C103", "C104", "C105"]),
-    ("rails", "rows", [(24.5, 19.5, 42.5, 45.5), (15.5, 67.0, 42.5, 99.5)],
+    ("rails", "rows", [(32.5, 7.5, 59.5, 24.5), (0.6, 25.0, 57.0, 66.5)],
      ["U103", "U104", "C106", "C107", "C108", "C109", "D103"]),
-    ("lvd_r", "rows", [(1.0, 22.5, 23.5, 41.5), (12.5, 1.0, 34.5, 15.5)],
+    ("lvd_r", "rows", [(9.5, 1.5, 31.5, 20.0), (60.5, 1.5, 82.5, 15.5), (0.6, 25.0, 57.0, 66.5)],
      ["R101", "R102", "R103", "R104", "R105", "R106", "R107", "R108", "R109", "R110", "R111", "R112"]),
-    ("scope", "rows", [(15.5, 67.0, 42.5, 99.5), (42.5, 79.0, 79.0, H - 0.3)], ["Q104", "Q105", "F102", "C110"]),
-    ("shutter", "rows", [(42.5, 79.0, 79.0, H - 0.3)],
+    ("scope", "rows", [(0.6, 25.0, 57.0, 70.0), (57.0, 20.0, 84.0, 70.0)], ["Q104", "Q105", "F102", "C110"]),
+    ("modem", "rows", [(57.0, 20.0, 84.0, 70.0)],
+     ["Q501", "Q502", "R501", "R502", "R503", "C502", "C501"]),
+    ("shutter", "rows", [(85.0, 62.0, 118.0, H - 0.3), (57.0, 20.0, 84.0, 70.0)],
      ["U601", "U602", "R601", "R604", "R602", "R605", "R603", "R606", "D601", "D602"]),
-    ("io", "cols", [(47.5, 31.0, 70.5, 76.5)],
-     ["U701", "R701", "R704", "R705", "R706", "R702", "R703", "R707", "R401", "R708", "R709", "C701"]),
-    ("modem", "rows", [(76.0, 8.0, 91.0, 38.0), (35.2, 4.0, 47.0, 19.5)],
-     ["Q501", "Q502", "R501", "R502", "R503", "C502", "C401", "C501"]),
-    ("hbx", "cols", [(76.0, 39.5, 112.0, 95.5)],
+    ("io", "cols", [(88.5, 15.0, 111.5, 60.5), (57.0, 20.0, 84.0, 70.0)],
+     ["U701", "R701", "R704", "R705", "R706", "R702", "R703", "R707", "R401", "R708", "R709", "C701", "D701"]),
+    ("gps", "rows", [(117.0, 22.0, 128.0, 65.5)], ["C401"]),
+    ("hbx", "cols", [(117.0, 22.0, 164.0, 65.5)],
      ["Q301", "R301", "R302", "R303", "Q302", "R304", "R305", "R306", "Q303", "R307", "R308", "R309",
       "Q304", "R310", "R311", "R312", "Q305", "R313", "R314", "R315", "Q306", "R316", "R317", "R318"]),
-    ("misc", "cols", [(112.5, 39.5, W - 0.6, 73.5)], ["J701", "J702", "D701"]),
 ]
-ROT = {  # preferred rotations for packed parts (default 0)
-    "J701": 0, "J702": 0, "U701": 0, "U601": 90, "U602": 90,
-}
+ROT = {"U601": 90, "U602": 90}
 SILK = [  # (text, x, y, size, rot)
-    ("BATT 12V", 14.0, 66.5, 1.2, 0),
-    ("12V IN", 9.0, 81.8, 1.2, 0),
-    ("SCOPE 12V", 16.0, 99.5, 1.2, 0),
-    ("CAMERA", 33.3, 99.5, 1.2, 0),
-    ("IMU", 48.6, 101.0, 1.2, 0),
-    ("HANDBOX", 88.2, 95.5, 1.2, 0),
-    ("HBX TO SCOPE", 108.2, 95.5, 1.2, 0),
-    ("MODEM", 58.4, 1.3, 1.2, 0),
-    ("I2C", 80.0, 1.3, 1.0, 0),
-    ("GPS (u.FL up)", 104.0, 38.0, 1.0, 0),
-    ("RTC", 24.0, 19.6, 1.0, 0),
-    ("INA260", 12.0, 46.0, 1.0, 0),
-    ("ESP32 DEVKIT - OLED UP, USB DOWN", 59.0, 27.5, 1.0, 0),
-    ("SNIFF", W - 3.5, 73.0, 1.0, 0),
-    ("ETX-90EC CONTROLLER  REV %s  %s" % (REV, DATE), 59.0, 78.0, 1.2, 0),
+    ("BATT 12V", 14.6, 71.0, 1.2, 0),
+    ("12V IN", 29.5, 68.5, 1.2, 0),
+    ("SCOPE 12V", 45.0, 68.5, 1.2, 0),
+    ("CAMERA", 63.3, 69.0, 1.2, 0),
+    ("IMU", 78.6, 71.5, 1.2, 0),
+    ("HANDBOX", 127.2, 65.8, 1.2, 0),
+    ("HBX TO SCOPE", 146.7, 65.8, 1.2, 0),
+    ("MODEM", 46.0, 6.0, 1.2, 0),
+    ("GPS (antenna end ->)", 146.0, 47.2, 1.0, 0),
+    ("RTC", 71.0, 19.8, 1.0, 0),
+    ("INA260", 20.0, 25.0, 1.0, 0),
+    ("ESP32 DEVKIT - OLED UP, USB DOWN", 100.0, 11.5, 1.0, 0),
+    ("SNIFF", W - 9.5, 47.5, 1.0, 0),
 ]
 
 
@@ -365,6 +363,10 @@ def build():
         if c["dnp"]:
             fp.SetDNP(True)
         fp.SetExcludedFromBOM(False)
+        for fname, fval in (("Description", c["desc"]), ("Datasheet", c["datasheet"])):
+            f = fp.GetField(fname)
+            if f is not None:
+                f.SetText(fval)
         for fname, fval in c["fields"]:
             if fname in ("Footprint", "Datasheet", "Description"):
                 continue
@@ -412,27 +414,7 @@ def build():
     pack(fps, GROUPS, taken, perrs)
     errs = perrs + check(fps)
 
-    # silkscreen: references on silk (small), values on fab
-    for ref, fp in fps.items():
-        r = fp.Reference()
-        r.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
-        r.SetTextThickness(mm(0.12))
-        fp.Value().SetLayer(pcbnew.F_Fab)
-        if ref.startswith("H"):
-            continue
-        x0, y0, x1, y1 = cbox(fp)
-        r.SetPosition(V((x0 + x1) / 2, (y0 + y1) / 2))
-        r.SetTextAngleDegrees(90 if (y1 - y0) > 1.6 * (x1 - x0) else 0)
-        r.SetKeepUpright(True)
-    for text, x, y, size, rot in SILK:
-        t = pcbnew.PCB_TEXT(board)
-        t.SetText(text)
-        t.SetPosition(V(x, y))
-        t.SetLayer(pcbnew.F_SilkS)
-        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
-        t.SetTextThickness(mm(size * 0.15))
-        t.SetTextAngleDegrees(rot)
-        board.Add(t)
+    silkscreen(board, fps)
     # module outlines on the fab and silk layers, so nothing tall goes under them
     for name, (x0, y0, x1, y1) in MODULES.items():
         for layer in (pcbnew.F_Fab,):
@@ -443,6 +425,246 @@ def build():
             s.SetWidth(mm(0.1))
             board.Add(s)
     return board, fps, errs
+
+
+def _bb(item):
+    b = item.GetBoundingBox()
+    return (pcbnew.ToMM(b.GetLeft()) - OX, pcbnew.ToMM(b.GetTop()) - OY,
+            pcbnew.ToMM(b.GetRight()) - OX, pcbnew.ToMM(b.GetBottom()) - OY)
+
+
+SILK_TAKEN = []
+
+
+def nudge_free(t, fps, x, y):
+    """Move a free silkscreen text to the nearest spot (0.5 mm steps, up to 8 mm)
+    where it covers no pad, no reference and no other label."""
+    pads = [_bb(p) for fp in fps.values() for p in fp.Pads()]
+    refs = [_bb(fp.Reference()) for fp in fps.values() if fp.Reference().IsVisible()] + SILK_TAKEN
+    for rad in [i * 0.5 for i in range(17)]:
+        for dx, dy in ((0, 0), (0, -rad), (0, rad), (-rad, 0), (rad, 0),
+                       (-rad, -rad), (rad, -rad), (-rad, rad), (rad, rad)):
+            t.SetPosition(V(x + dx, y + dy))
+            tb = _bb(t)
+            if tb[0] < 0.3 or tb[1] < 0.3 or tb[2] > W - 0.3 or tb[3] > H - 0.3:
+                continue
+            if not any(overlap(tb, q, 0.2) for q in pads + refs):
+                SILK_TAKEN.append(tb)
+                return
+    t.SetPosition(V(x, y))
+    SILK_TAKEN.append(_bb(t))
+
+
+PIN_NAMES = {
+    "GND": "GND", "+3V3": "3V3", "+5V": "5V", "I2C_SDA": "SDA", "I2C_SCL": "SCL",
+    "IMU_SDA": "SDA", "IMU_SCL": "SCL", "MDM_TXD": "TXD", "MDM_RXD": "RXD", "MDM_RTS": "RTS",
+    "MDM_CTS": "CTS", "MDM_PWR_ON_N": "PWRON", "MDM_RESET_N": "RESET", "MDM_SPARE_RAW": "SPARE",
+    "HBX_P1_12V": "12V", "HBX_P2_AUX_CLK": "AUXCK", "HBX_P3_AUX_DATA": "AUXDA",
+    "HBX_P4_ALT_CLK": "ALTCK", "HBX_P5_ALT_DATA": "ALTDA", "HBX_P6_AZ_CLK": "AZCK",
+    "HBX_P7_AZ_DATA": "AZDA", "GPS_TXD": "TX", "GPS_RXD": "RX", "GPS_PPS": "PPS", "GPS_FIX": "FIX",
+    "GPS_EN": "EN", "RTC_SQW_N": "SQW", "INA_ALERT_N": "ALERT", "VBAT_MEAS": "VBUS",
+    "VIN_RAW": "+12V", "VBAT_PROT": "VIN+", "IOX_GPA6": "GPA6",
+}
+# connectors that get pin names (devkit sockets are covered by the module: names are in pinmap.md)
+LABEL_PINS = ("J104", "J303", "J401", "J402", "J501", "J701", "J702", "J703", "J704")
+SHORT_VAL = {"Device:R": True}
+TITLE = [("Project", "ETX-90EC controller"), ("Designer", "Mike Montana"),
+         ("Email", "mikemontana@gmail.com"), ("Rev", "v0.1 (A)"), ("Date", DATE)]
+TITLE_BOX = (121.0, 1.0, 156.5, 15.5)    # top right, clear of the M3 hole keepout
+
+
+def _text(board, s, x, y, size=1.0, layer=None, ang=0, just=None):
+    t = pcbnew.PCB_TEXT(board)
+    t.SetText(s)
+    t.SetLayer(pcbnew.F_SilkS if layer is None else layer)
+    t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+    t.SetTextThickness(mm(0.15))
+    t.SetTextAngleDegrees(ang)
+    if just == "L":
+        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_LEFT)
+    elif just == "R":
+        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_RIGHT)
+    t.SetPosition(V(x, y))
+    return t
+
+
+def _line(board, x0, y0, x1, y1, w=0.15, layer=None):
+    s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT)
+    s.SetStart(V(x0, y0))
+    s.SetEnd(V(x1, y1))
+    s.SetLayer(pcbnew.F_SilkS if layer is None else layer)
+    s.SetWidth(mm(w))
+    board.Add(s)
+
+
+def _rect(board, x0, y0, x1, y1, w=0.15):
+    for a in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)):
+        _line(board, *a, w=w)
+
+
+def short_value(v):
+    v = v.split()[0]
+    for a, b in (("uF", "u"), ("nF", "n"), ("pF", "p"), ("R", "R")):
+        if v.endswith(a):
+            v = v[: -len(a)] + b
+    return v
+
+
+def silkscreen(board, fps):
+    pads = [_bb(p) for fp in fps.values() for p in fp.Pads()]
+    taken = SILK_TAKEN
+    taken.append(TITLE_BOX)
+
+    def free(tb, gap=0.15):
+        if tb[0] < 0.3 or tb[1] < 0.3 or tb[2] > W - 0.3 or tb[3] > H - 0.3:
+            return False
+        return not any(overlap(tb, q, gap) for q in pads) and not any(overlap(tb, q, 0.1) for q in taken)
+
+    # 1. values inside passive bodies (R, C, CP), 1.0 mm text
+    for ref, fp in fps.items():
+        v = fp.Value()
+        v.SetLayer(pcbnew.F_Fab)
+        lib = str(fp.GetFPID().GetLibNickname())
+        if ref[0] in "RC" and lib in ("Resistor_THT", "Capacitor_THT"):
+            x0, y0, x1, y1 = cbox(fp)
+            t = _text(board, short_value(fp.GetValue()), (x0 + x1) / 2, (y0 + y1) / 2,
+                      ang=90 if (y1 - y0) > (x1 - x0) else 0)
+            tb = _bb(t)
+            if free(tb, 0.1):
+                board.Add(t)
+                taken.append(tb)
+
+    # 2. pin names next to header / socket / terminal pins
+    for ref in LABEL_PINS:
+        fp = fps[ref]
+        pl = list(fp.Pads())
+        xs = {round(pcbnew.ToMM(p.GetPosition().x), 2) for p in pl}
+        ys = {round(pcbnew.ToMM(p.GetPosition().y), 2) for p in pl}
+        vertical = len(xs) <= len(ys)
+        two_row = (len(xs) == 2 and vertical) or (len(ys) == 2 and not vertical)
+        cx = (min(xs) + max(xs)) / 2
+        cy = (min(ys) + max(ys)) / 2
+        for p in pl:
+            net = p.GetNetname().split("/")[-1]
+            name = "NC" if (not net or net.startswith("unconnected")) else PIN_NAMES.get(net, net.replace("IOX_", "")[:7])
+            px, py = pcbnew.ToMM(p.GetPosition().x) - OX, pcbnew.ToMM(p.GetPosition().y) - OY
+            half = pcbnew.ToMM(max(p.GetSize().x, p.GetSize().y)) / 2
+            if vertical:
+                sides = [-1, 1] if not two_row else ([-1] if px + OX < cx else [1])
+                cands = [(px + sd * (half + 0.4), py, 0, "R" if sd < 0 else "L") for sd in sides]
+            else:
+                sides = [-1, 1] if not two_row else ([-1] if py + OY < cy else [1])
+                cands = [(px, py + sd * (half + 0.4), 90, "L" if sd < 0 else "R") for sd in sides]
+            for x, y, ang, j in cands:
+                t = _text(board, name, x, y, ang=ang, just=j)
+                tb = _bb(t)
+                if free(tb):
+                    board.Add(t)
+                    taken.append(tb)
+                    break
+
+    # terminal blocks: name each screw just outside the body, on the side away from the edge
+    for ref, names in (("J101", {"1": "+12V", "2": "GND"}), ("J103", {"1": "TO VIN+", "2": "VIN-"})):
+        fp = fps[ref]
+        x0, y0, x1, y1 = cbox(fp)
+        for p in fp.Pads():
+            px = pcbnew.ToMM(p.GetPosition().x) - OX
+            t = _text(board, names[p.GetNumber()], px, y0 - 0.9)
+            board.Add(t)
+            taken.append(_bb(t))
+
+    # 3. references (1.0 mm), wherever they fit
+    for ref, fp in sorted(fps.items()):
+        r = fp.Reference()
+        if ref.startswith("H"):
+            continue
+        r.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
+        r.SetTextThickness(mm(0.15))
+        r.SetKeepUpright(True)
+        x0, y0, x1, y1 = cbox(fp)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        tall = (y1 - y0) > 1.6 * (x1 - x0)
+        best = None
+        for ang in ((90, 0) if tall else (0, 90)):
+            for px, py in ((cx, y0 - 0.8), (cx, y1 + 0.8), (x0 - 1.8, cy), (x1 + 1.8, cy), (cx, cy),
+                           (cx, (y0 + cy) / 2), (cx, (y1 + cy) / 2)):
+                r.SetTextAngleDegrees(ang)
+                r.SetPosition(V(px, py))
+                if free(_bb(r)):
+                    best = (ang, px, py)
+                    break
+            if best:
+                break
+        if best is None:
+            best = (90 if tall else 0, cx, cy)
+        r.SetTextAngleDegrees(best[0])
+        r.SetPosition(V(best[1], best[2]))
+        taken.append(_bb(r))
+
+    # 4. connector labels, + / GND marks on the power connectors
+    for item in SILK:
+        text, x, y, size, rot = item[:5]
+        t = _text(board, text, x, y, size=max(size, 1.0), ang=rot)
+        nudge_free(t, fps, x, y)
+        board.Add(t)
+    for ref in ("J102", "J105"):
+        x0, y0, x1, y1 = cbox(fps[ref])
+        t = _text(board, "+CTR  GND=SLV", (x0 + x1) / 2, y0 - 0.9)
+        nudge_free(t, fps, (x0 + x1) / 2, y0 - 0.9)
+        board.Add(t)
+
+    # 5. devkit outline with its USB connector (module plugs in this way round)
+    x0, y0, x1, y1 = MODULES["DEVKIT"]
+    _rect(board, x0, y0, x1, y1)
+    ux = (x0 + x1) / 2
+    _rect(board, ux - 4.0, y1 - 5.5, ux + 4.0, y1 + 0.5)
+    board.Add(_text(board, "USB", ux, y1 - 2.6, size=1.2))
+
+    # 6. title block, top right
+    bx0, by0, bx1, by1 = TITLE_BOX
+    _rect(board, bx0, by0, bx1, by1, w=0.2)
+    rh = (by1 - by0) / len(TITLE)
+    split = bx0 + 9.0
+    _line(board, split, by0, split, by1)
+    for i, (k, v) in enumerate(TITLE):
+        yy = by0 + rh * (i + 0.5)
+        if i:
+            _line(board, bx0, by0 + rh * i, bx1, by0 + rh * i)
+        board.Add(_text(board, k, bx0 + 0.6, yy, size=1.0, just="L"))
+        board.Add(_text(board, v, split + 0.6, yy, size=1.0, just="L"))
+
+
+def place_refs(board, fps):
+    """Put each reference where it hits no pad, no other reference and stays on
+    the board: centre of the part first, then just outside each side."""
+    pads = [_bb(p) for fp in fps.values() for p in fp.Pads()]
+    taken = []
+    for ref, fp in sorted(fps.items()):
+        if ref.startswith("H"):
+            continue
+        r = fp.Reference()
+        x0, y0, x1, y1 = cbox(fp)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        best = None
+        for ang in ((90, 0) if (y1 - y0) > 1.6 * (x1 - x0) else (0, 90)):
+            for px, py in ((cx, cy), (cx, y0 - 0.7), (cx, y1 + 0.7), (x0 - 1.5, cy), (x1 + 1.5, cy),
+                           (cx, (y0 + cy) / 2), (cx, (y1 + cy) / 2)):
+                r.SetTextAngleDegrees(ang)
+                r.SetPosition(V(px, py))
+                tb = _bb(r)
+                if tb[0] < 0.3 or tb[1] < 0.3 or tb[2] > W - 0.3 or tb[3] > H - 0.3:
+                    continue
+                if any(overlap(tb, q, 0.15) for q in pads) or any(overlap(tb, q, 0.2) for q in taken):
+                    continue
+                best = (ang, px, py)
+                break
+            if best:
+                break
+        if best is None:
+            best = (90 if (y1 - y0) > 1.6 * (x1 - x0) else 0, cx, cy)
+        r.SetTextAngleDegrees(best[0])
+        r.SetPosition(V(best[1], best[2]))
+        taken.append(_bb(r))
 
 
 def add_zones(board):
@@ -477,9 +699,11 @@ def stitch(board, step=4.0, edge=1.6):
     segs, vias = [], []
     for t in board.GetTracks():
         a, b = t.GetStart(), t.GetEnd()
+        is_via = t.GetClass() == "PCB_VIA"
+        w = t.GetWidth(pcbnew.F_Cu) if is_via else t.GetWidth()
         item = (pcbnew.ToMM(a.x) - OX, pcbnew.ToMM(a.y) - OY, pcbnew.ToMM(b.x) - OX,
-                pcbnew.ToMM(b.y) - OY, pcbnew.ToMM(t.GetWidth()) / 2)
-        (vias if t.GetClass() == "PCB_VIA" else segs).append(item)
+                pcbnew.ToMM(b.y) - OY, pcbnew.ToMM(w) / 2)
+        (vias if is_via else segs).append(item)
 
     def seg_d(px, py, x0, y0, x1, y1):
         dx, dy = x1 - x0, y1 - y0
@@ -500,7 +724,8 @@ def stitch(board, step=4.0, edge=1.6):
             if ok:
                 v = pcbnew.PCB_VIA(board)
                 v.SetPosition(V(x, y))
-                v.SetWidth(mm(2 * vr))
+                v.SetWidth(pcbnew.F_Cu, mm(2 * vr))
+                v.SetWidth(pcbnew.B_Cu, mm(2 * vr))
                 v.SetDrill(mm(0.4))
                 v.SetNet(gnd)
                 board.Add(v)
@@ -524,6 +749,14 @@ def fix_starved(path, rounds=4):
     for _ in range(rounds):
         d = drc_json(path)
         bad = set()
+        dead = set()
+        for v in d.get("violations", []) + d.get("unconnected_items", []):
+            if v.get("type") not in ("via_dangling", "unconnected_items"):
+                continue
+            for it in v.get("items", []):
+                if it.get("description", "").startswith("Via [GND]"):
+                    pos = it.get("pos", {})
+                    dead.add((round(pos.get("x", 0), 3), round(pos.get("y", 0), 3)))
         for v in d.get("violations", []):
             if v.get("type") != "starved_thermal":
                 continue
@@ -531,9 +764,16 @@ def fix_starved(path, rounds=4):
                 m = re.search(r"pad (\S+) \[GND\] of (\S+)", it.get("description", ""))
                 if m:
                     bad.add((m.group(2), m.group(1)))
-        if not bad:
+        if not bad and not dead:
             return
         board = pcbnew.LoadBoard(path)
+        for t in list(board.GetTracks()):
+            if t.GetClass() == "PCB_VIA":
+                p = t.GetPosition()
+                if (round(pcbnew.ToMM(p.x), 3), round(pcbnew.ToMM(p.y), 3)) in dead:
+                    board.Remove(t)
+        if dead:
+            print("removed %d isolated stitching vias" % len(dead))
         for ref, num in bad:
             fp = board.FindFootprintByReference(ref)
             for pad in fp.Pads():

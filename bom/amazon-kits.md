@@ -2,27 +2,44 @@
 
 Buy one assortment per heading; check the kit contains every value listed.
 
+## Enclosure
+
+| Value / part | Qty | References |
+|---|---|---|
+| PG7 / M12 IP68 cable gland (battery lead, camera lead, IMU lead) | 3 | (enclosure) |
+| IP67 panel-mount 5.5 x 2.1 mm DC jack with short leads (12 V in, scope out) | 2 | (enclosure) |
+| 5.5 x 2.1 mm DC plug pigtail, 18 AWG (bulkhead lugs to board jack) | 2 | (enclosure) |
+| IP65 ABS junction box 200x120x75 mm with fixed ears, black | 1 | (enclosure) |
+| clear acrylic or polycarbonate pane ~40 x 30 mm, sealed with silicone over a cutout | 1 | (enclosure) |
+| IP67 RJ-45 (8P8C) panel-mount bulkhead coupler, straight-through | 2 | (enclosure) |
+| u.FL (IPEX) to SMA female bulkhead pigtail, ~15 cm (GPS, modem antennas) | 2 | (enclosure) |
+| RJ-45 Cat5e/Cat6 patch cable 0.15-0.3 m, straight-through (bulkhead to board) | 2 | (enclosure) |
+| M3 x 10 mm nylon or brass standoff + screws (to the box floor or its bosses) | 4 | (enclosure) |
+
 ## Cables
 
 | Value / part | Qty | References |
 |---|---|---|
+| Shutter release cable, 3.5 mm stereo male to Canon E3 (2.5 mm stereo) male, 3-4 ft | 1 | (off-board) J601 CAMERA -> Canon 70D remote port |
 | 4 ft (1.2 m) Cat5e/Cat6 Ethernet patch cable, straight-through T568B both ends, NOT crossover (carries +12 V on pin 1) | 1 | (off-board) J301 -> ETX HBX port |
+| STEMMA QT / Qwiic (JST-SH 4-pin) to 0.1 in male jumper cable, 0.5-1 m | 1 | (off-board) IMU socket -> IMU breakout |
 | 4 ft DC cable, 5.5 mm male to 5.5 mm male barrel, 18 AWG or heavier; TODO inner pin 2.1 vs 2.5 mm and polarity unconfirmed (default 5.5x2.1 centre +) | 1 | (off-board) J105 SCOPE 12V OUT -> ETX power jack |
 
 ## 1/4 W 1% metal-film resistor assortment (E12)
 
 | Value / part | Qty | References |
 |---|---|---|
-| 1/4 W 1% metal film 100R | 6 | R301, R306, R311, R316, R321, R326 |
+| 1/4 W 1% metal film 100R | 6 | R301, R304, R307, R310, R313, R316 |
 | 1/4 W 1% metal film 100k | 9 | R101, R106, R108, R109, R112, R501, R502, R603, R606 |
 | 1/4 W 1% metal film 10k | 9 | R102, R107, R110, R111, R401, R701, R704, R705, R706 |
 | 1/4 W 1% metal film 120k | 1 | R103 |
 | 1/4 W 1% metal film 1k | 4 | R503, R602, R605, R707 |
+| 1/4 W 1% metal film 2.2k | 2 | R708, R709 |
 | 1/4 W 1% metal film 330R | 2 | R601, R604 |
 | 1/4 W 1% metal film 33k | 1 | R104 |
 | 1/4 W 1% metal film 4.7M | 1 | R105 |
 | 1/4 W 1% metal film 4.7k | 2 | R702, R703 |
-| 1/4 W 1% metal film 47k | 12 | R302, R303, R307, R308, R312, R313, R317, R318, R322, R323, R327, R328 |
+| 1/4 W 1% metal film 47k | 12 | R302, R303, R305, R306, R308, R309, R311, R312, R314, R315, R317, R318 |
 
 ## 2.54 mm male header + female socket strips
 
@@ -31,8 +48,10 @@ Buy one assortment per heading; check the kit contains every value listed.
 | PinSocket_1x15_P2.54mm_Vertical | 2 | J201, J202 |
 | PinHeader_2x05_P2.54mm_Vertical | 1 | J303 |
 | PinHeader_1x04_P2.54mm_Vertical | 1 | J703 |
-| PinHeader_1x10_P2.54mm_Vertical | 2 | J501, J701 |
+| PinSocket_1x04_P2.54mm_Horizontal | 1 | J704 |
+| PinHeader_1x08_P2.54mm_Vertical | 1 | J701 |
 | PinHeader_1x02_P2.54mm_Vertical | 1 | J702 |
+| PinHeader_1x10_P2.54mm_Vertical | 1 | J501 |
 
 ## 3 mm LED assortment
 

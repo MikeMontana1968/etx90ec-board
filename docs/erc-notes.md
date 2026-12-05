@@ -9,11 +9,16 @@ circuit is right. Known open points that ERC cannot see:
 
 - HBX pin mapping is from public sources (docs/hbx-pinout.md); see
   "Verify on the scope" below.
+- IMU socket J704 is wired in Qwiic order (GND, 3V3, SDA, SCL); match the
+  cable's wire colours to it before plugging in.
 - Breakout socket pin orders (INA260, Ultimate GPS, DS3231) and the generic
   modem header are listed by function, not yet matched to the breakouts' silkscreens.
-- J601 (2.5 mm TRS, Same Sky SJ1-2503A) has no footprint yet.
-- F101 footprint is KiCad's Littelfuse/Pudenz ATO holder; check against the
-  Keystone 3557-2 actually ordered.
+- J601 is a 3.5 mm TRS (Same Sky SJ1-3523N, KiCad stock footprint) with a
+  premade 3.5 mm to Canon E3 2.5 mm cable: the 2.5 mm SJ1-2503A datasheet
+  could not be fetched to draw its footprint.
+- F101 is a Littelfuse FLR 178.6165 ATO holder (KiCad stock footprint, drawn
+  from the Littelfuse datasheet); the MPN 178.6165.0002 is still to confirm
+  at the distributor.
 - LVD trip (11.3 V off / >=12.6 V re-arm) values are first guesses
   (120k/33k divider, 4.7M hysteresis): tune on the bench.
 - 2N7000 gates are driven from 3.3 V (HBX shifters, modem open-drains);

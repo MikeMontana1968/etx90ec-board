@@ -7,6 +7,7 @@
   docs/drc.rpt          KiCad DRC report
   docs/board-top.png    3D render, top
   docs/board-bottom.png 3D render, bottom
+  docs/board-iso.png    3D render, angled
   docs/assembly-top.pdf assembly drawing (references on silk, values on fab)
 """
 import os
@@ -49,6 +50,8 @@ def main():
     for side in ("top", "bottom"):
         run("pcb", "render", "--side", side, "--quality", "high", "-w", "2000", "-h", "1800",
             "-o", os.path.join(DOCS, "board-%s.png" % side), PCB)
+    run("pcb", "render", "--side", "top", "--quality", "high", "--perspective", "--rotate", "-50,0,25",
+        "--zoom", "0.9", "-w", "2000", "-h", "1400", "-o", os.path.join(DOCS, "board-iso.png"), PCB)
     run("pcb", "export", "pdf", "--layers", "F.Fab,F.Silkscreen,Edge.Cuts", "--mode-single",
         "--include-border-title", "-o", os.path.join(DOCS, "assembly-top.pdf"), PCB)
     print("wrote", z)

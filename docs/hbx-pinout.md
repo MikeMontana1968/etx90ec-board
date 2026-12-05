@@ -45,8 +45,8 @@ cable is 1:1 but names no signals.
 ## Notes for the board
 
 - EQMOD-ETX's README: standard 10k level-shifter pull-ups were too strong on
-  the ETX-60 and broke communication; 47k-56k worked. This board fits 47k,
-  with 10k as DNP alternates.
+  the ETX-60 and broke communication; 47k-56k worked. This board fits 47k;
+  to try stronger pull-ups, fit a lower value in the same holes.
 - Drive the bus only with the #497 unplugged. With it plugged in, the
   board should only listen (sniff).
 - Before the first connection, meter the SNIFF header: pin 1 to pin 8
