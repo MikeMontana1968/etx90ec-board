@@ -24,7 +24,7 @@ Buy one assortment per heading; check the kit contains every value listed.
 | PinSocket_1x15_P2.54mm_Vertical | 2 | J201, J202 |
 | PinHeader_2x05_P2.54mm_Vertical | 1 | J303 |
 | PinHeader_1x04_P2.54mm_Vertical | 1 | J703 |
-| PinHeader_1x10_P2.54mm_Vertical | 1 | J701 |
+| PinHeader_1x10_P2.54mm_Vertical | 2 | J501, J701 |
 | PinHeader_1x02_P2.54mm_Vertical | 1 | J702 |
 
 ## 3 mm LED assortment

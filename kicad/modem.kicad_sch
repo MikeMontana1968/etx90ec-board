@@ -5,7 +5,7 @@
 	(uuid "8341f39f-9d16-59a0-bdeb-ee8fe54d06b1")
 	(paper "A3")
 	(title_block
-		(title "Modem: SparkFun LTE GNSS Breakout - SARA-R5 (GPS-18031), jumper-wired")
+		(title "Modem: generic jumper-wire header (modem board TBD)")
 		(date "2026-12-05")
 		(rev "v0 draft")
 		(company "etx90ec-board")
@@ -1215,7 +1215,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x10")
-		(at 55.88 48.26 0)
+		(at 58.42 48.26 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1223,7 +1223,7 @@
 		(dnp no)
 		(uuid "93713958-d534-5b87-bd59-c2e1ca75e88e")
 		(property "Reference" "J501"
-			(at 50.8 35.56 0)
+			(at 53.34 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1231,8 +1231,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "SPARKFUN SARA-R5 HEADER"
-			(at 50.8 66.04 0)
+		(property "Value" "MODEM HEADER (board TBD)"
+			(at 53.34 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1241,7 +1241,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical"
-			(at 55.88 48.26 0)
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1250,7 +1250,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 48.26 0)
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1258,8 +1258,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "1x10 jumper-wire header to the SparkFun SARA-R5 breakout PTH pins (3.3 V logic on its header). TODO: pin names/order from the SparkFun hookup guide + schematic before wiring; see docs/modem.md. Socket order: 1=V_EXT, 2=GND, 3=TXD (modem out), 4=RXD (modem in), 5=RTS, 6=CTS, 7=SARA_ON, 8=RESET, 9=RI, 10=GND"
-			(at 55.88 48.26 0)
+		(property "Description" "1x10 jumper-wire header for a modem board not yet chosen. UART is 3.3 V logic. See docs/modem.md. Socket order: 1=5V, 2=3V3, 3=GND, 4=TXD (modem out), 5=RXD (modem in), 6=RTS (to modem), 7=CTS (from modem), 8=PWR_ON (open-drain), 9=RESET (open-drain), 10=SPARE IN"
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1267,8 +1267,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "SparkFun"
-			(at 55.88 48.26 0)
+		(property "Manufacturer" "generic"
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1276,8 +1276,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GPS-18031 (RETIRED)"
-			(at 55.88 48.26 0)
+		(property "MPN" "PinHeader_1x10_P2.54mm_Vertical"
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1285,8 +1285,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN status" "web-verified"
-			(at 55.88 48.26 0)
+		(property "MPN status" "generic"
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1294,8 +1294,8 @@
 				(hide yes)
 			)
 		)
-		(property "Source" "SparkFun (retired, see docs/modem.md)"
-			(at 55.88 48.26 0)
+		(property "Source" "Amazon kit: 2.54 mm male header + female socket strips"
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1304,7 +1304,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 55.88 48.26 0)
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1313,7 +1313,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 55.88 48.26 0)
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1322,7 +1322,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 55.88 48.26 0)
+			(at 58.42 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1341,8 +1341,8 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 38.1)
 			(xy 50.8 38.1)
-			(xy 48.26 38.1)
 		)
 		(stroke
 			(width 0)
@@ -1352,7 +1352,7 @@
 	)
 	(global_label "+5V"
 		(shape passive)
-		(at 48.26 38.1 180)
+		(at 50.8 38.1 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1362,7 +1362,7 @@
 		)
 		(uuid "390abce3-2c21-5f8d-aed7-4210228de580")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 38.1 0)
+			(at 50.8 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1374,8 +1374,8 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 40.64)
 			(xy 50.8 40.64)
-			(xy 48.26 40.64)
 		)
 		(stroke
 			(width 0)
@@ -1383,9 +1383,9 @@
 		)
 		(uuid "df324540-2688-5450-9520-a5e353a2068a")
 	)
-	(global_label "GND"
+	(global_label "+3V3"
 		(shape passive)
-		(at 48.26 40.64 180)
+		(at 50.8 40.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1395,7 +1395,7 @@
 		)
 		(uuid "b8bfed7f-e347-53a5-b95d-ffc388047caf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 40.64 0)
+			(at 50.8 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1407,8 +1407,8 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 43.18)
 			(xy 50.8 43.18)
-			(xy 48.26 43.18)
 		)
 		(stroke
 			(width 0)
@@ -1416,9 +1416,9 @@
 		)
 		(uuid "1a3d6297-7df7-5a9d-92c3-48d608eb9e5d")
 	)
-	(global_label "MDM_TXD"
+	(global_label "GND"
 		(shape passive)
-		(at 48.26 43.18 180)
+		(at 50.8 43.18 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1428,7 +1428,7 @@
 		)
 		(uuid "67511d9f-5830-5e39-8056-4ed10a47c683")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 43.18 0)
+			(at 50.8 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1440,8 +1440,8 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 45.72)
 			(xy 50.8 45.72)
-			(xy 48.26 45.72)
 		)
 		(stroke
 			(width 0)
@@ -1449,9 +1449,9 @@
 		)
 		(uuid "c714ce81-841a-53d1-9e44-664a317280dd")
 	)
-	(global_label "MDM_RXD"
+	(global_label "MDM_TXD"
 		(shape passive)
-		(at 48.26 45.72 180)
+		(at 50.8 45.72 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1461,7 +1461,7 @@
 		)
 		(uuid "80d90c5c-f42b-5e85-9268-625f7fb5858e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 45.72 0)
+			(at 50.8 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1473,8 +1473,8 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 48.26)
 			(xy 50.8 48.26)
-			(xy 48.26 48.26)
 		)
 		(stroke
 			(width 0)
@@ -1482,9 +1482,9 @@
 		)
 		(uuid "8116f8ca-91e6-5940-9a31-09e7b2cd613f")
 	)
-	(global_label "MDM_RTS"
+	(global_label "MDM_RXD"
 		(shape passive)
-		(at 48.26 48.26 180)
+		(at 50.8 48.26 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1494,7 +1494,7 @@
 		)
 		(uuid "8bc1e0c9-8b48-51af-b951-6d7fff3a467f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 48.26 0)
+			(at 50.8 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1506,8 +1506,8 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 50.8)
 			(xy 50.8 50.8)
-			(xy 48.26 50.8)
 		)
 		(stroke
 			(width 0)
@@ -1515,9 +1515,9 @@
 		)
 		(uuid "42896f41-c280-5a96-a2ea-77241decffca")
 	)
-	(global_label "MDM_CTS"
+	(global_label "MDM_RTS"
 		(shape passive)
-		(at 48.26 50.8 180)
+		(at 50.8 50.8 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1527,7 +1527,7 @@
 		)
 		(uuid "2b02ccd4-1d6b-59fa-9c5c-d978b69ab3e5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 50.8 0)
+			(at 50.8 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1539,8 +1539,8 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 53.34)
 			(xy 50.8 53.34)
-			(xy 48.26 53.34)
 		)
 		(stroke
 			(width 0)
@@ -1548,20 +1548,32 @@
 		)
 		(uuid "4b3920ae-d70b-5d83-85f5-09d3ae74ba66")
 	)
-	(label "MDM_ON_N"
-		(at 48.26 53.34 180)
+	(global_label "MDM_CTS"
+		(shape passive)
+		(at 50.8 53.34 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "56e45c5b-a54e-5cee-84eb-780e1bfa5c91")
+		(uuid "6c671b74-8c37-5d9f-80db-c21c495bc1bb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 50.8 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
 	)
 	(wire
 		(pts
+			(xy 53.34 55.88)
 			(xy 50.8 55.88)
-			(xy 48.26 55.88)
 		)
 		(stroke
 			(width 0)
@@ -1569,8 +1581,8 @@
 		)
 		(uuid "f085d761-fe57-5bc1-95a8-927e3c9e51a8")
 	)
-	(label "MDM_RESET_N"
-		(at 48.26 55.88 180)
+	(label "MDM_PWR_ON_N"
+		(at 50.8 55.88 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1581,8 +1593,8 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 58.42)
 			(xy 50.8 58.42)
-			(xy 48.26 58.42)
 		)
 		(stroke
 			(width 0)
@@ -1590,8 +1602,8 @@
 		)
 		(uuid "3364023a-f9be-5459-ae94-4c17e64af874")
 	)
-	(label "MDM_RI_RAW"
-		(at 48.26 58.42 180)
+	(label "MDM_RESET_N"
+		(at 50.8 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1602,8 +1614,8 @@
 	)
 	(wire
 		(pts
+			(xy 53.34 60.96)
 			(xy 50.8 60.96)
-			(xy 48.26 60.96)
 		)
 		(stroke
 			(width 0)
@@ -1611,31 +1623,19 @@
 		)
 		(uuid "ffe2cbf1-bfc1-56af-8bbb-1c73e417a9df")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 48.26 60.96 180)
-		(fields_autoplaced yes)
+	(label "MDM_SPARE_RAW"
+		(at 50.8 60.96 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify right bottom)
 		)
-		(uuid "48437ac1-e5d3-5bcb-b534-95345cac609f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 48.26 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
+		(uuid "4fb78260-f3a9-57c3-a202-d1f5d3211f2e")
 	)
 	(symbol
 		(lib_id "Transistor_FET:2N7000")
-		(at 91.44 58.42 0)
+		(at 93.98 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1643,7 +1643,7 @@
 		(dnp no)
 		(uuid "88bf793a-0602-5ede-b602-707971d4367d")
 		(property "Reference" "Q501"
-			(at 86.36 52.07 0)
+			(at 88.9 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1652,7 +1652,7 @@
 			)
 		)
 		(property "Value" "2N7000"
-			(at 86.36 67.31 0)
+			(at 88.9 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1661,7 +1661,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
-			(at 91.44 58.42 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1670,7 +1670,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/70226/70226.pdf"
-			(at 91.44 58.42 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1678,8 +1678,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "SARA_ON open-drain: low ~1 s = power on, ~5 s = power off"
-			(at 91.44 58.42 0)
+		(property "Description" "PWR_ON open-drain: expander high = line pulled low"
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1688,7 +1688,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 91.44 58.42 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1697,7 +1697,7 @@
 			)
 		)
 		(property "MPN" "2N7000"
-			(at 91.44 58.42 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1706,7 +1706,7 @@
 			)
 		)
 		(property "MPN status" "catalog"
-			(at 91.44 58.42 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1715,7 +1715,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: TO-92 transistor assortment (2N3904/2N7000)"
-			(at 91.44 58.42 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1724,7 +1724,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 91.44 58.42 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1733,7 +1733,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 91.44 58.42 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1742,7 +1742,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 91.44 58.42 0)
+			(at 93.98 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1761,8 +1761,8 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 63.5)
-			(xy 93.98 66.04)
+			(xy 96.52 68.58)
+			(xy 96.52 71.12)
 		)
 		(stroke
 			(width 0)
@@ -1772,7 +1772,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 93.98 66.04 270)
+		(at 96.52 71.12 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1782,7 +1782,7 @@
 		)
 		(uuid "215aadbb-31aa-586b-921f-8ba9f1783ddd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 93.98 66.04 0)
+			(at 96.52 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1794,8 +1794,8 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 58.42)
-			(xy 83.82 58.42)
+			(xy 88.9 63.5)
+			(xy 86.36 63.5)
 		)
 		(stroke
 			(width 0)
@@ -1805,7 +1805,7 @@
 	)
 	(global_label "MODEM_ON"
 		(shape passive)
-		(at 83.82 58.42 180)
+		(at 86.36 63.5 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1815,7 +1815,7 @@
 		)
 		(uuid "b542727e-3660-5bf1-b6a4-49b67435ae87")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 83.82 58.42 0)
+			(at 86.36 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1827,8 +1827,8 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 53.34)
-			(xy 93.98 50.8)
+			(xy 96.52 58.42)
+			(xy 96.52 55.88)
 		)
 		(stroke
 			(width 0)
@@ -1836,8 +1836,8 @@
 		)
 		(uuid "37581885-a4d9-51a9-a95c-be567b0beb75")
 	)
-	(label "MDM_ON_N"
-		(at 93.98 50.8 90)
+	(label "MDM_PWR_ON_N"
+		(at 96.52 55.88 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1848,7 +1848,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 106.68 58.42 0)
+		(at 109.22 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1856,7 +1856,7 @@
 		(dnp no)
 		(uuid "23a63bc1-9fdd-54ff-a74b-41e988775d90")
 		(property "Reference" "R501"
-			(at 110.49 57.15 0)
+			(at 113.03 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1865,7 +1865,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 110.49 59.69 0)
+			(at 113.03 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1874,7 +1874,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1883,7 +1883,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1892,7 +1892,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1901,7 +1901,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1910,7 +1910,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 100k"
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1919,7 +1919,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1928,7 +1928,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1937,7 +1937,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1946,7 +1946,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1955,7 +1955,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 106.68 58.42 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1974,8 +1974,8 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 54.61)
-			(xy 106.68 52.07)
+			(xy 109.22 54.61)
+			(xy 109.22 52.07)
 		)
 		(stroke
 			(width 0)
@@ -1985,7 +1985,7 @@
 	)
 	(global_label "MODEM_ON"
 		(shape passive)
-		(at 106.68 52.07 90)
+		(at 109.22 52.07 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1995,7 +1995,7 @@
 		)
 		(uuid "ad4ee6cc-e259-5d4f-8db0-4bec08079cd2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 106.68 52.07 0)
+			(at 109.22 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2007,8 +2007,8 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 62.23)
-			(xy 106.68 64.77)
+			(xy 109.22 62.23)
+			(xy 109.22 64.77)
 		)
 		(stroke
 			(width 0)
@@ -2018,7 +2018,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 106.68 64.77 270)
+		(at 109.22 64.77 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2028,7 +2028,7 @@
 		)
 		(uuid "d65bbf61-b257-546d-afb6-d32372076649")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 106.68 64.77 0)
+			(at 109.22 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2040,7 +2040,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:2N7000")
-		(at 147.32 63.5 0)
+		(at 149.86 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2048,7 +2048,7 @@
 		(dnp no)
 		(uuid "1128a625-627e-515e-88f1-26452529aaff")
 		(property "Reference" "Q502"
-			(at 142.24 57.15 0)
+			(at 144.78 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2057,7 +2057,7 @@
 			)
 		)
 		(property "Value" "2N7000"
-			(at 142.24 72.39 0)
+			(at 144.78 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2066,7 +2066,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2075,7 +2075,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/70226/70226.pdf"
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2084,7 +2084,7 @@
 			)
 		)
 		(property "Description" "RESET open-drain"
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2093,7 +2093,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2102,7 +2102,7 @@
 			)
 		)
 		(property "MPN" "2N7000"
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2111,7 +2111,7 @@
 			)
 		)
 		(property "MPN status" "catalog"
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2120,7 +2120,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: TO-92 transistor assortment (2N3904/2N7000)"
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2129,7 +2129,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2138,7 +2138,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2147,7 +2147,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 147.32 63.5 0)
+			(at 149.86 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2166,8 +2166,8 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 68.58)
-			(xy 149.86 71.12)
+			(xy 152.4 68.58)
+			(xy 152.4 71.12)
 		)
 		(stroke
 			(width 0)
@@ -2177,7 +2177,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 149.86 71.12 270)
+		(at 152.4 71.12 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2187,7 +2187,7 @@
 		)
 		(uuid "bc801ef3-a987-52ef-81e4-4a7aca32218b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 149.86 71.12 0)
+			(at 152.4 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2199,8 +2199,8 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 63.5)
 			(xy 142.24 63.5)
-			(xy 139.7 63.5)
 		)
 		(stroke
 			(width 0)
@@ -2210,7 +2210,7 @@
 	)
 	(global_label "MODEM_RESET"
 		(shape passive)
-		(at 139.7 63.5 180)
+		(at 142.24 63.5 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2220,7 +2220,7 @@
 		)
 		(uuid "fbfed9c4-72c7-5a0b-8865-5a56230d0845")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 139.7 63.5 0)
+			(at 142.24 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2232,8 +2232,8 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 58.42)
-			(xy 149.86 55.88)
+			(xy 152.4 58.42)
+			(xy 152.4 55.88)
 		)
 		(stroke
 			(width 0)
@@ -2242,7 +2242,7 @@
 		(uuid "52f43190-ac1a-561c-8a77-e7532606aa8b")
 	)
 	(label "MDM_RESET_N"
-		(at 149.86 55.88 90)
+		(at 152.4 55.88 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2253,7 +2253,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 162.56 60.96 0)
+		(at 165.1 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2261,7 +2261,7 @@
 		(dnp no)
 		(uuid "0541908a-b9b3-5dc7-942e-7a5d4e610d67")
 		(property "Reference" "R502"
-			(at 166.37 59.69 0)
+			(at 168.91 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2270,7 +2270,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 166.37 62.23 0)
+			(at 168.91 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2279,7 +2279,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2288,7 +2288,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2297,7 +2297,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2306,7 +2306,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2315,7 +2315,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 100k"
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2324,7 +2324,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2333,7 +2333,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2342,7 +2342,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2351,7 +2351,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2360,7 +2360,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 162.56 60.96 0)
+			(at 165.1 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2379,8 +2379,8 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 57.15)
-			(xy 162.56 54.61)
+			(xy 165.1 57.15)
+			(xy 165.1 54.61)
 		)
 		(stroke
 			(width 0)
@@ -2390,7 +2390,7 @@
 	)
 	(global_label "MODEM_RESET"
 		(shape passive)
-		(at 162.56 54.61 90)
+		(at 165.1 54.61 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2400,7 +2400,7 @@
 		)
 		(uuid "0545267c-329c-5585-baeb-4a6a67df8517")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 54.61 0)
+			(at 165.1 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2412,8 +2412,8 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 64.77)
-			(xy 162.56 67.31)
+			(xy 165.1 64.77)
+			(xy 165.1 67.31)
 		)
 		(stroke
 			(width 0)
@@ -2423,7 +2423,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 162.56 67.31 270)
+		(at 165.1 67.31 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2433,7 +2433,7 @@
 		)
 		(uuid "1b3362fc-74d8-54dd-8eef-d6dfe6fca086")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 67.31 0)
+			(at 165.1 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2445,7 +2445,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 177.8 60.96 0)
+		(at 180.34 63.5 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2453,7 +2453,7 @@
 		(dnp no)
 		(uuid "b1b8562f-9f84-5960-94ad-6c5f5f7bbd87")
 		(property "Reference" "R503"
-			(at 181.61 59.69 0)
+			(at 184.15 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2462,7 +2462,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 181.61 62.23 0)
+			(at 184.15 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2471,7 +2471,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2480,7 +2480,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2489,7 +2489,7 @@
 			)
 		)
 		(property "Description" "series protection into the expander"
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2498,7 +2498,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2507,7 +2507,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 1k"
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2516,7 +2516,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2525,7 +2525,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2534,7 +2534,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2543,7 +2543,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2552,7 +2552,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 177.8 60.96 0)
+			(at 180.34 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2571,8 +2571,8 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 57.15)
-			(xy 177.8 54.61)
+			(xy 180.34 59.69)
+			(xy 180.34 57.15)
 		)
 		(stroke
 			(width 0)
@@ -2580,8 +2580,8 @@
 		)
 		(uuid "6f5b8041-f80b-5ccd-bb4a-cf25adcf6c74")
 	)
-	(label "MDM_RI_RAW"
-		(at 177.8 54.61 90)
+	(label "MDM_SPARE_RAW"
+		(at 180.34 57.15 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2592,8 +2592,8 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 64.77)
-			(xy 177.8 67.31)
+			(xy 180.34 67.31)
+			(xy 180.34 69.85)
 		)
 		(stroke
 			(width 0)
@@ -2601,9 +2601,9 @@
 		)
 		(uuid "0af85f53-1c26-5fc4-9ff0-859b383b5c66")
 	)
-	(global_label "MDM_RI"
+	(global_label "MDM_SPARE_IN"
 		(shape passive)
-		(at 177.8 67.31 270)
+		(at 180.34 69.85 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2613,7 +2613,7 @@
 		)
 		(uuid "47825312-2089-51d8-85f7-d977035321ee")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 177.8 67.31 0)
+			(at 180.34 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2625,7 +2625,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 193.04 50.8 0)
+		(at 195.58 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2633,7 +2633,7 @@
 		(dnp no)
 		(uuid "e5a896a7-b6a0-535b-a1e3-b2826c2f4d26")
 		(property "Reference" "C501"
-			(at 196.85 49.53 0)
+			(at 199.39 49.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2642,7 +2642,7 @@
 			)
 		)
 		(property "Value" "470uF 10V"
-			(at 196.85 52.07 0)
+			(at 199.39 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2651,7 +2651,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2660,7 +2660,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2669,7 +2669,7 @@
 			)
 		)
 		(property "Description" "Polarized capacitor"
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2678,7 +2678,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2687,7 +2687,7 @@
 			)
 		)
 		(property "MPN" "radial electrolytic 470uF 10V"
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2696,7 +2696,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2705,7 +2705,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: radial electrolytic capacitor assortment"
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2714,7 +2714,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2723,7 +2723,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2732,7 +2732,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 193.04 50.8 0)
+			(at 195.58 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2751,8 +2751,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 46.99)
-			(xy 193.04 44.45)
+			(xy 195.58 46.99)
+			(xy 195.58 44.45)
 		)
 		(stroke
 			(width 0)
@@ -2762,7 +2762,7 @@
 	)
 	(global_label "+5V"
 		(shape passive)
-		(at 193.04 44.45 90)
+		(at 195.58 44.45 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2772,7 +2772,7 @@
 		)
 		(uuid "00795f10-819a-56e3-b538-7921a409255f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 193.04 44.45 0)
+			(at 195.58 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2784,8 +2784,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 54.61)
-			(xy 193.04 57.15)
+			(xy 195.58 54.61)
+			(xy 195.58 57.15)
 		)
 		(stroke
 			(width 0)
@@ -2795,7 +2795,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 193.04 57.15 270)
+		(at 195.58 57.15 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2805,7 +2805,7 @@
 		)
 		(uuid "252350e6-49e5-532b-a64a-81d2ffbd3966")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 193.04 57.15 0)
+			(at 195.58 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2817,7 +2817,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 208.28 50.8 0)
+		(at 210.82 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2825,7 +2825,7 @@
 		(dnp no)
 		(uuid "124a0184-a98e-51a8-9c8d-0ace9d93afe6")
 		(property "Reference" "C502"
-			(at 212.09 49.53 0)
+			(at 214.63 49.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2834,7 +2834,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 212.09 52.07 0)
+			(at 214.63 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2843,7 +2843,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2852,7 +2852,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2861,7 +2861,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2870,7 +2870,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2879,7 +2879,7 @@
 			)
 		)
 		(property "MPN" "ceramic 100nF 50 V, 5.08 mm"
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2888,7 +2888,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2897,7 +2897,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: ceramic disc / MLCC capacitor assortment"
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2906,7 +2906,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2915,7 +2915,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2924,7 +2924,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 208.28 50.8 0)
+			(at 210.82 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2943,8 +2943,8 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 46.99)
-			(xy 208.28 44.45)
+			(xy 210.82 46.99)
+			(xy 210.82 44.45)
 		)
 		(stroke
 			(width 0)
@@ -2954,7 +2954,7 @@
 	)
 	(global_label "+5V"
 		(shape passive)
-		(at 208.28 44.45 90)
+		(at 210.82 44.45 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2964,7 +2964,7 @@
 		)
 		(uuid "023a6341-8ee1-593a-ac7f-98b00febb093")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 208.28 44.45 0)
+			(at 210.82 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2976,8 +2976,8 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 54.61)
-			(xy 208.28 57.15)
+			(xy 210.82 54.61)
+			(xy 210.82 57.15)
 		)
 		(stroke
 			(width 0)
@@ -2987,7 +2987,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 208.28 57.15 270)
+		(at 210.82 57.15 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2997,7 +2997,7 @@
 		)
 		(uuid "3c282356-778a-5a6b-afdf-1f805ba2276c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 208.28 57.15 0)
+			(at 210.82 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3007,7 +3007,7 @@
 			)
 		)
 	)
-	(text "SARA_ON and RESET are open-drain (2N7000) from the MCP23017 MODEM_ON / MODEM_RESET outputs: expander high = line pulled low."
+	(text "Modem board undecided: SparkFun's SARA-R5 (GPS-18031) and LTE Stick LARA-R6 (CEL-23618) are both retired. Header is generic: 5V, 3V3, GND, UART with RTS/CTS (3.3 V), two open-drain controls, one spare input."
 		(exclude_from_sim no)
 		(at 25.4 240 0)
 		(effects
@@ -3018,7 +3018,7 @@
 		)
 		(uuid "2ed08be6-a7bb-5b06-ae89-4eabf2634c66")
 	)
-	(text "V_EXT from the board +5 V (breakout accepts ~3.7-6 V, ~0.4 A peaks); 470 uF here for transmit bursts. UART goes straight to ESP32 (GPIO18/19/23/5)."
+	(text "PWR_ON and RESET are open-drain 2N7000s from MCP23017 GPA1/GPA2; the spare input goes to GPA5 through 1k. UART goes straight to ESP32 GPIO18/19/23/5."
 		(exclude_from_sim no)
 		(at 25.4 244 0)
 		(effects
@@ -3029,7 +3029,7 @@
 		)
 		(uuid "2bfbebee-1e96-5af4-aaca-883f77f344dd")
 	)
-	(text "SparkFun lists GPS-18031 as RETIRED (no longer sold). See docs/modem.md for alternatives before buying."
+	(text "470 uF bulk at the header for transmit bursts (fit a larger low-ESR part if the chosen modem needs it)."
 		(exclude_from_sim no)
 		(at 25.4 248 0)
 		(effects

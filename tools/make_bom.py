@@ -1,4 +1,4 @@
-﻿"""Build grouped, vendor-ready BOMs from the KiCad schematic.
+"""Build grouped, vendor-ready BOMs from the KiCad schematic.
 
     "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" tools/make_bom.py [--boards N]
 
@@ -35,6 +35,12 @@ KICAD_BIN = os.environ.get("KICAD_BIN", r"C:\Program Files\KiCad\10.0\bin")
 CLI = os.path.join(KICAD_BIN, "kicad-cli.exe" if os.name == "nt" else "kicad-cli")
 FP_DIR = os.environ.get("KICAD_FOOTPRINT_DIR",
                         os.path.join(os.path.dirname(KICAD_BIN), "share", "kicad", "footprints"))
+EXTRA_LINES = [
+    {"Qty per board": 1, "References": "(off-board, wired to J501)", "Value": "Modem board: TBD",
+     "Footprint": "", "Manufacturer": "", "MPN": "Modem board: TBD", "MPN status": "TBD",
+     "Source": "TBD (see docs/modem.md)", "Mouser PN": "", "DigiKey PN": "", "LCSC PN": "",
+     "DNP": ""},
+]
 FIELDS = ["Reference", "Value", "Footprint", "Manufacturer", "MPN", "MPN status", "Source",
           "Mouser PN", "DigiKey PN", "LCSC PN", "${DNP}"]
 
@@ -126,6 +132,10 @@ def main():
             "Source": first["Source"], "Mouser PN": first["Mouser PN"],
             "DigiKey PN": first["DigiKey PN"], "LCSC PN": first["LCSC PN"],
             "DNP": "DNP" if dnp else "", "_n": len(refs)})
+    # parts that are bought but not placed on the board (no footprint, not counted
+    # in the netlist check, never sent to a distributor file)
+    for x in EXTRA_LINES:
+        lines.append(dict(x, **{"Qty total": x["Qty per board"] * a.boards, "_n": 0, "_extra": True}))
     # kit lines first, then distributor lines, DNP last
     lines.sort(key=lambda l: (l["DNP"] != "", not l["Source"].startswith("Amazon"),
                               l["Source"], l["Value"]))
@@ -134,13 +144,13 @@ def main():
 
     # ---- checks: fail loudly before anything reaches a vendor
     fitted = [r for r, c in comps.items() if not c["dnp"]]
-    total = sum(l["Qty per board"] for l in lines)
+    total = sum(l["Qty per board"] for l in lines if not l.get("_extra"))
     placed_rows = {r["Reference"] for r in rows}
     assert placed_rows == set(comps), "BOM export and netlist disagree on references: %s" % (
         placed_rows ^ set(comps))
     assert total == len(fitted), "sum(Qty per board)=%d but %d fitted components" % (total, len(fitted))
     for l in lines:
-        if not l["DNP"]:
+        if not l["DNP"] and not l.get("_extra"):
             assert l["Qty per board"] == l["_n"] and l["Qty total"] == l["_n"] * a.boards
             assert isinstance(l["Qty total"], int) and l["Qty total"] >= 1
 
@@ -152,7 +162,8 @@ def main():
         w.writeheader()
         w.writerows(lines)
 
-    dist = [l for l in lines if not l["DNP"] and not l["Source"].startswith("Amazon")]
+    dist = [l for l in lines if not l["DNP"] and not l.get("_extra")
+            and not l["Source"].startswith("Amazon")]
     kits = [l for l in lines if not l["DNP"] and l["Source"].startswith("Amazon")]
 
     def write(name, header, rowf):

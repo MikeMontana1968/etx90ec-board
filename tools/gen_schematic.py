@@ -254,24 +254,24 @@ g.note("RTC_SQW_N -> GPIO35 (RTC-capable, ext0 wake from deep sleep). GPS_EN and
 g.note("I2C: DS3231 0x68, INA260 0x40, MCP23017 0x20, devkit OLED 0x3C. No clashes.")
 
 # ======================================================================= modem
-md = sheet("modem", "Modem: SparkFun LTE GNSS Breakout - SARA-R5 (GPS-18031), jumper-wired")
-breakout(md, "SPARKFUN SARA-R5 HEADER",
-         [("V_EXT", "+5V"), ("GND", "GND"), ("TXD (modem out)", "MDM_TXD"), ("RXD (modem in)", "MDM_RXD"),
-          ("RTS", "MDM_RTS"), ("CTS", "MDM_CTS"), ("SARA_ON", "MDM_ON_N"), ("RESET", "MDM_RESET_N"),
-          ("RI", "MDM_RI_RAW"), ("GND", "GND")],
-         "1x10 jumper-wire header to the SparkFun SARA-R5 breakout PTH pins (3.3 V logic on its header). "
-         "TODO: pin names/order from the SparkFun hookup guide + schematic before wiring; see docs/modem.md.",
+md = sheet("modem", "Modem: generic jumper-wire header (modem board TBD)")
+breakout(md, "MODEM HEADER (board TBD)",
+         [("5V", "+5V"), ("3V3", "+3V3"), ("GND", "GND"), ("TXD (modem out)", "MDM_TXD"),
+          ("RXD (modem in)", "MDM_RXD"), ("RTS (to modem)", "MDM_RTS"), ("CTS (from modem)", "MDM_CTS"),
+          ("PWR_ON (open-drain)", "MDM_PWR_ON_N"), ("RESET (open-drain)", "MDM_RESET_N"),
+          ("SPARE IN", "MDM_SPARE_RAW")],
+         "1x10 jumper-wire header for a modem board not yet chosen. UART is 3.3 V logic. See docs/modem.md.",
          sock=False)
-N7000(md, "MODEM_ON", "GND", "MDM_ON_N", note="SARA_ON open-drain: low ~1 s = power on, ~5 s = power off")
+N7000(md, "MODEM_ON", "GND", "MDM_PWR_ON_N", note="PWR_ON open-drain: expander high = line pulled low")
 R(md, "100k", "MODEM_ON", "GND")
 N7000(md, "MODEM_RESET", "GND", "MDM_RESET_N", note="RESET open-drain")
 R(md, "100k", "MODEM_RESET", "GND")
-R(md, "1k", "MDM_RI_RAW", "MDM_RI", note="series protection into the expander")
+R(md, "1k", "MDM_SPARE_RAW", "MDM_SPARE_IN", note="series protection into the expander")
 CP(md, "470uF 10V", "+5V", "GND", fp=CP10)
 C(md, "100nF", "+5V", "GND")
-md.note("SARA_ON and RESET are open-drain (2N7000) from the MCP23017 MODEM_ON / MODEM_RESET outputs: expander high = line pulled low.")
-md.note("V_EXT from the board +5 V (breakout accepts ~3.7-6 V, ~0.4 A peaks); 470 uF here for transmit bursts. UART goes straight to ESP32 (GPIO18/19/23/5).")
-md.note("SparkFun lists GPS-18031 as RETIRED (no longer sold). See docs/modem.md for alternatives before buying.")
+md.note("Modem board undecided: SparkFun's SARA-R5 (GPS-18031) and LTE Stick LARA-R6 (CEL-23618) are both retired. Header is generic: 5V, 3V3, GND, UART with RTS/CTS (3.3 V), two open-drain controls, one spare input.")
+md.note("PWR_ON and RESET are open-drain 2N7000s from MCP23017 GPA1/GPA2; the spare input goes to GPA5 through 1k. UART goes straight to ESP32 GPIO18/19/23/5.")
+md.note("470 uF bulk at the header for transmit bursts (fit a larger low-ESR part if the chosen modem needs it).")
 
 # ===================================================================== shutter
 sh = sheet("shutter", "Camera remote: 2.5 mm TRS (Canon 70D), opto-isolated")
@@ -291,7 +291,7 @@ sh.note("CAM_GND is isolated: it connects only to the opto transistors' emitters
 # ========================================================================== io
 io = sheet("io", "I/O: MCP23017 expander, I2C pull-ups, I2C header")
 GPIO = {"GPA0": "SCOPE_EN", "GPA1": "MODEM_ON", "GPA2": "MODEM_RESET", "GPA3": "GPS_EN",
-        "GPA4": "GPS_FIX", "GPA5": "MDM_RI", "GPA6": "IOX_GPA6", "GPA7": "STAT_LED_A"}
+        "GPA4": "GPS_FIX", "GPA5": "MDM_SPARE_IN", "GPA6": "IOX_GPA6", "GPA7": "STAT_LED_A"}
 GPIO.update({"GPB%d" % i: "IOX_GPB%d" % i for i in range(8)})
 nets = {"V_{DD}": "+3V3", "V_{SS}": "GND", "SCK": "I2C_SCL", "SDA": "I2C_SDA",
         "A0": "GND", "A1": "GND", "A2": "GND", "~{RESET}": "IOX_RESET_N",
@@ -317,7 +317,7 @@ io.add("Connector_Generic:Conn_01x02", "J?", "IOX SPARE PWR", {"1": "+3V3", "2":
 io.add("Connector_Generic:Conn_01x04", "J?", "I2C EXPANSION",
        {"1": "GND", "2": "+3V3", "3": "I2C_SDA", "4": "I2C_SCL"}, footprint=HDR(4),
        note="Qwiic order (GND, 3V3, SDA, SCL) on a 2.54 mm header")
-io.note("MCP23017 map: GPA0 SCOPE_EN (out), GPA1 MODEM_ON (out), GPA2 MODEM_RESET (out), GPA3 GPS_EN (out), GPA4 GPS_FIX (in), GPA5 MDM_RI (in), GPA7 status LED (out); GPA6 + GPB0-7 on the spare header.")
+io.note("MCP23017 map: GPA0 SCOPE_EN (out), GPA1 MODEM_ON (out), GPA2 MODEM_RESET (out), GPA3 GPS_EN (out), GPA4 GPS_FIX (in), GPA5 MDM_SPARE_IN (in), GPA7 status LED (out); GPA6 + GPB0-7 on the spare header.")
 io.note("Newer MCP23017 silicon makes GPA7 and GPB7 output-only: only outputs are assigned there.")
 io.note("I2C bus (GPIO21 SDA / GPIO22 SCL, 4.7k pull-ups here): MCP23017 0x20, OLED 0x3C (devkit), INA260 0x40, DS3231 0x68. No clashes.")
 
@@ -346,7 +346,6 @@ PARTS = {   # value -> (Manufacturer, MPN, status, Source)
     "1N5817": ("onsemi", "1N5817", "catalog", KIT_D),
     "1.5KE18A": ("Littelfuse", "1.5KE18A", "catalog", DIST),
     "PC817": ("Sharp", "PC817X1NSZ9F", "unverified", KIT_OPTO),
-    "SPARKFUN SARA-R5 HEADER": ("SparkFun", "GPS-18031 (RETIRED)", "web-verified", "SparkFun (retired, see docs/modem.md)"),
     "LM393N": ("Texas Instruments", "LM393P", "catalog", DIST),
     "TL431 (2.495 V)": ("Texas Instruments", "TL431CLPG", "unverified", DIST),
     "MCP23017-E/SP (0x20)": ("Microchip", "MCP23017-E/SP", "catalog", DIST),
@@ -366,7 +365,7 @@ PARTS = {   # value -> (Manufacturer, MPN, status, Source)
     "ADAFRUIT DS3231 RTC (0x68)": ("Adafruit", "3013", "catalog", "Adafruit / DigiKey (breakout board)"),
 }
 HEADER_VALUES = ("DEVKIT LEFT", "DEVKIT RIGHT", "HBX SNIFF", "IOX SPARE",
-                 "I2C EXPANSION")
+                 "I2C EXPANSION", "MODEM HEADER")
 
 
 def bom_fields(part):
@@ -379,7 +378,7 @@ def bom_fields(part):
         return ("generic", "radial electrolytic " + v, "generic", KIT_CP)
     if part.lib_id == "Device:LED":
         return ("generic", "3 mm LED", "generic", KIT_LED)
-    if v.startswith("ADAFRUIT") or v.startswith("SPARKFUN"):
+    if v.startswith("ADAFRUIT"):
         return PARTS[v]
     if any(v.startswith(x) for x in HEADER_VALUES):
         fp = part.footprint.split(":")[1]

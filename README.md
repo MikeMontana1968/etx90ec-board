@@ -39,7 +39,7 @@ nothing has been built or bench-tested and no PCB layout exists yet.
 | mcu | Sockets for the ideaspark ESP32 OLED devkit. |
 | hbx | Two RJ-45 8P8C jacks wired straight through (scope <-> stock #497 handbox), 2x5 sniff header, six 2N7000 5 V <-> 3.3 V shifters (Az, Alt and AUX clock + data) wired to their HBX pins (docs/hbx-pinout.md), 47k pull-ups with 10k DNP alternates, 100 ohm series. |
 | gps_rtc | Adafruit Ultimate GPS (UART + PPS + FIX + EN) and Adafruit DS3231 Precision RTC (I2C 0x68, SQW wake). |
-| modem | 1x10 header for the SparkFun LTE GNSS Breakout - SARA-R5: UART with RTS/CTS, SARA_ON and RESET via open-drain 2N7000s, RI. |
+| modem | Generic 1x10 jumper-wire header (modem board TBD): 5 V, 3.3 V, GND, 3.3 V UART with RTS/CTS, PWR_ON and RESET via open-drain 2N7000s, one spare input, 470 uF bulk. |
 | shutter | 2.5 mm TRS jack (tip shutter, ring focus, sleeve camera ground), two PC817 opto-isolators, indicator LEDs. Camera ground isolated from board ground. |
 | io | MCP23017 I2C expander (0x20) for slow signals, I2C pull-ups, 4-pin I2C expansion header (Qwiic order), spare header. |
 
@@ -53,9 +53,10 @@ I2C bus on GPIO21/22: MCP23017 0x20, OLED 0x3C, INA260 0x40, DS3231 0x68 (no cla
   confirm on your scope with a meter on the sniff header before first connection.
 - **ETX power jack:** voltage and polarity of the scope's power input to be
   confirmed before using the SCOPE 12V OUT jack.
-- **Modem:** on-board module vs. breakout is settled as a breakout (SparkFun
-  SARA-R5), but SparkFun lists that board (GPS-18031) as **retired**. Pick a
-  source or an alternative before buying, and confirm its PTH pin names.
+- **Modem:** undecided. SparkFun's SARA-R5 and LTE Stick LARA-R6 boards are
+  both retired, so the board carries a generic header and the choice waits
+  until the rest is proven (docs/modem.md). +5 V budget: TSR 2-2450 (2 A) minus
+  ~0.3 A for devkit + GPS leaves ~1.7 A for the modem.
 - Breakout socket pin orders, the 2.5 mm jack footprint, the fuse-holder
   footprint and the LVD thresholds are TODOs (see docs/erc-notes.md).
 - 2N7000 at 3.3 V gate drive is marginal (Vgs(th) up to 3 V): bench-verify.

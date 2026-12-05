@@ -9,8 +9,8 @@ circuit is right. Known open points that ERC cannot see:
 
 - HBX pin mapping is from public sources (docs/hbx-pinout.md), not yet
   metered on this scope.
-- Breakout socket pin orders (INA260, Ultimate GPS, DS3231) and the SARA-R5
-  header are listed by function, not yet matched to the breakouts' silkscreens.
+- Breakout socket pin orders (INA260, Ultimate GPS, DS3231) and the generic
+  modem header are listed by function, not yet matched to the breakouts' silkscreens.
 - J601 (2.5 mm TRS, Same Sky SJ1-2503A) has no footprint yet.
 - F101 footprint is KiCad's Littelfuse/Pudenz ATO holder; check against the
   Keystone 3557-2 actually ordered.

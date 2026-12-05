@@ -1,51 +1,47 @@
-# Modem: SparkFun LTE GNSS Breakout - SARA-R5
+# Modem: undecided (generic header)
 
-Chosen module: **SparkFun LTE GNSS Breakout - SARA-R5**, SparkFun SKU
-**GPS-18031** (not WRL-18031). u-blox SARA-R510M8S-00B: LTE-M (Cat M1),
-plus a GNSS receiver, nano-SIM, SMA antennas.
+The cellular modem board is **not chosen yet**. Both SparkFun boards
+considered so far are retired:
 
-> **Status 2026-12-05: SparkFun lists GPS-18031 as retired ("no longer for
-> sale") and names no replacement.** Buy from remaining distributor stock or
-> pick an alternative before committing. The 00B module version also lacks
-> NB-IoT and LTE bands 66/71/85 (check coverage for your carrier).
+- SparkFun LTE GNSS Breakout - SARA-R5 (GPS-18031): "retired from our catalog
+  and no longer for sale" (sparkfun.com/products/18031).
+- SparkFun LTE Stick - LARA-R6 (CEL-23618): also listed as retired by SparkFun;
+  DigiKey shows it as no longer manufactured, remaining stock only.
 
-## Wiring (board header J501, 1x10, 2.54 mm, jumper wires)
+The plan is to prove the rest of the board first, then pick a modem. The
+deployment site is rural Southern California (testing at Borrego Springs), so
+check carrier band coverage there (e.g. T-Mobile band 71, AT&T/Verizon LTE-M)
+when choosing.
 
-| J501 | Net | Breakout pin | Notes |
-|---|---|---|---|
-| 1 | `+5V` | V_EXT | breakout accepts ~3.7-6.0 V; ~0.4 A peaks. 470 uF on our side |
-| 2 | `GND` | GND | |
-| 3 | `MDM_TXD` | TXD (UART1 out) | -> ESP32 GPIO19 |
-| 4 | `MDM_RXD` | RXD (UART1 in) | <- ESP32 GPIO18 |
-| 5 | `MDM_RTS` | RTS | <- ESP32 GPIO23 |
-| 6 | `MDM_CTS` | CTS | -> ESP32 GPIO5 |
-| 7 | `MDM_ON_N` | SARA_ON | open-drain 2N7000 from MCP23017 GPA1 |
-| 8 | `MDM_RESET_N` | RESET | open-drain 2N7000 from MCP23017 GPA2 |
-| 9 | `MDM_RI_RAW` | RI | 1k -> MCP23017 GPA5 |
-| 10 | `GND` | GND | |
+## Board header J501 (1x10, 2.54 mm, jumper wires)
 
-The breakout's PTH UART pins are 3.3 V logic, so they wire straight to the
-ESP32. **TODO before wiring:** confirm the exact PTH pin names and any solder
-jumpers that must be changed to free UART1 from the on-board USB bridge, from
-SparkFun's hookup guide and schematic. (I could not open the hookup guide from
-here: learn.sparkfun.com returned HTTP 403 to automated fetches.)
+| Pin | Net | Use |
+|---|---|---|
+| 1 | `+5V` | modem supply (TSR 2-2450 rail, 470 uF bulk at the header) |
+| 2 | `+3V3` | logic reference / small loads only (TSR 1-2433, 1 A shared) |
+| 3 | `GND` | |
+| 4 | `MDM_TXD` | modem TXD (data out) -> ESP32 GPIO19 (UART1 RX) |
+| 5 | `MDM_RXD` | modem RXD (data in) <- ESP32 GPIO18 (UART1 TX) |
+| 6 | `MDM_RTS` | <- ESP32 GPIO23 |
+| 7 | `MDM_CTS` | -> ESP32 GPIO5 |
+| 8 | `MDM_PWR_ON_N` | open-drain 2N7000 from MCP23017 GPA1 (expander high = line low) |
+| 9 | `MDM_RESET_N` | open-drain 2N7000 from MCP23017 GPA2 |
+| 10 | `MDM_SPARE_RAW` | spare input (RI, status, network LED...) -> 1k -> MCP23017 GPA5 |
 
-## Power sequence (firmware)
+UART and the spare input are **3.3 V logic**: the chosen board must have
+3.3 V I/O on its header (or its own level shifting). Open-drain controls suit
+the usual active-low PWR_ON / RESET pins of u-blox, Quectel and SIMCom modules.
 
-1. Board power up: `MODEM_ON` low (SARA_ON released), `MODEM_RESET` low.
-2. Power on: set `MODEM_ON` high for ~1 s (SARA_ON pulled low), then low.
-   Wait for the AT prompt on UART1 (up to several seconds).
-3. Power off: send `AT+CPWROFF`; as a fallback hold `MODEM_ON` high ~5 s.
-4. Hard reset (last resort): `MODEM_RESET` high briefly.
+## Choosing a modem: checklist
 
-Pulse widths are from the u-blox SARA-R5 system integration manual as
-summarised for this project; check them against the manual for your module
-version.
+- In production with more than one source.
+- 3.3 V UART on 0.1 in pins, with RTS/CTS.
+- Runs from 5 V (or 3.3 V at its peak current; check the 1 A 3.3 V budget).
+- LTE-M or Cat 1 bands for the test site; antenna connector (U.FL or SMA).
+- A maintained Arduino/ESP32 library and an AT-command manual.
 
-## Is the documentation good enough to write the firmware?
+## Power budget on +5 V (TSR 2-2450, 2 A)
 
-For the code side, yes: SparkFun's u-blox SARA-R5 Arduino library wraps the
-AT command set (network attach, sockets, MQTT/HTTP, power control), there are
-examples, and u-blox publishes the full AT-command manual and system
-integration manual. The gaps are hardware ones: the board is retired, and the
-PTH pin names still need confirming from the hookup guide (above).
+Devkit ~0.25 A, GPS ~0.03 A, HBX pull-ups negligible: about 1.7 A is left
+for the modem's peaks. Cat-1 and LTE-M modules usually peak well under that
+at 5 V, but check the chosen module's datasheet.

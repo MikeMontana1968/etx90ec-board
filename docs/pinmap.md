@@ -24,13 +24,13 @@ OLED and every I2C part share GPIO 21/22.
 | 14 | L11 | `HBX_ALT_DATA` | io | shifter CH4 -> HBX pin 5 | PWM glitch at boot is harmless behind the shifter |
 | 12 | L12 | - | - | - | strapping (flash voltage), unused |
 | 13 | L13 | `HBX_AUX_CLK` | io | shifter CH5 -> HBX pin 2 | |
-| 23 | R1 | `MDM_RTS` | out | SARA-R5 RTS | UART flow control |
+| 23 | R1 | `MDM_RTS` | out | modem RTS (J501-6) | UART flow control |
 | 22 | R2 | `I2C_SCL` | io | OLED 0x3C, MCP23017 0x20, INA260 0x40, DS3231 0x68 | 4.7k pull-ups on the board |
 | 1 / 3 | R3 / R4 | - | - | USB serial (CH340) | kept free |
 | 21 | R5 | `I2C_SDA` | io | as SCL | |
-| 19 | R6 | `MDM_TXD` | in | SARA-R5 TXD (modem out) | UART1 RX |
-| 18 | R7 | `MDM_RXD` | out | SARA-R5 RXD (modem in) | UART1 TX |
-| 5 | R8 | `MDM_CTS` | in | SARA-R5 CTS | strapping pin (SDIO timing only), idles high from the modem: low risk |
+| 19 | R6 | `MDM_TXD` | in | modem TXD, data out (J501-4) | UART1 RX |
+| 18 | R7 | `MDM_RXD` | out | modem RXD, data in (J501-5) | UART1 TX |
+| 5 | R8 | `MDM_CTS` | in | modem CTS (J501-7) | strapping pin (SDIO timing only), idles high from the modem: low risk |
 | 17 | R9 | `GPS_RXD` | out | GPS RX | UART2 TX |
 | 16 | R10 | `GPS_TXD` | in | GPS TX | UART2 RX |
 | 4 | R11 | `HBX_AUX_DATA` | io | shifter CH6 -> HBX pin 3 | |
@@ -49,11 +49,11 @@ the expander:
 | Pin | Net | Dir | Use |
 |---|---|---|---|
 | GPA0 | `SCOPE_EN` | out | scope 12 V switch (IRF4905 via 2N3904) |
-| GPA1 | `MODEM_ON` | out | SARA_ON via 2N7000 (high = pull SARA_ON low) |
-| GPA2 | `MODEM_RESET` | out | RESET via 2N7000 |
+| GPA1 | `MODEM_ON` | out | modem PWR_ON via 2N7000 (high = pull PWR_ON low) |
+| GPA2 | `MODEM_RESET` | out | modem RESET via 2N7000 |
 | GPA3 | `GPS_EN` | out | GPS enable (10k pull-up: on by default) |
 | GPA4 | `GPS_FIX` | in | GPS fix output |
-| GPA5 | `MDM_RI` | in | modem ring indicator (1k series) |
+| GPA5 | `MDM_SPARE_IN` | in | modem spare input, J501-10 (1k series) |
 | GPA6, GPB0-GPB7 | `IOX_*` | - | spare header J701 |
 | GPA7 | `STAT_LED_A` | out | status LED (GPA7/GPB7 are output-only on current silicon) |
 
