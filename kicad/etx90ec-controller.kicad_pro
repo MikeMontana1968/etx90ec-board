@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "filename": "etx90ec-controller.kicad_pro",
+    "version": 3
+  },
+  "sheets": [
+    [
+      "fc6454c3-edde-592e-af35-c1ec0b418dd9",
+      "Root"
+    ],
+    [
+      "76e190f7-b86a-5b86-a3d7-06856ae0baef",
+      "power"
+    ],
+    [
+      "e397e706-53a6-53d3-9ca6-107477d664f1",
+      "mcu"
+    ],
+    [
+      "28d27968-e7bc-5c2a-9323-ca3d8161b99e",
+      "hbx"
+    ],
+    [
+      "96c5500f-fc4e-5258-bed6-25b6fef2b9b2",
+      "gps_rtc"
+    ],
+    [
+      "8341f39f-9d16-59a0-bdeb-ee8fe54d06b1",
+      "modem"
+    ],
+    [
+      "a7700a69-4f93-5495-91b5-836251db4429",
+      "shutter"
+    ],
+    [
+      "78122b9d-d864-5a83-856c-1113965af654",
+      "io"
+    ]
+  ]
+}

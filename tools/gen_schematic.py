@@ -1,0 +1,456 @@
+﻿"""Generate the etx90ec-controller KiCad schematic (v0 draft, all through-hole).
+
+    "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" tools/gen_schematic.py
+
+Every part, value, net and BOM field lives in this file. The .kicad_sch files
+are outputs: edit here and regenerate, or (once the draft settles) abandon the
+generator and continue in Eeschema.
+
+Design rule: every part is through-hole for hand assembly. Sub-systems that
+would need SMD (GPS, RTC, power monitor, modem) are commercial breakout
+boards plugged into 2.54 mm sockets.
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from schgen import Sheet, render_sheet, custom_lib_text, uid, PROJECT  # noqa
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT = os.path.join(ROOT, "kicad")
+
+# ---------------------------------------------------------------- footprints
+R_AX = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+C_DISC = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
+CP5 = "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
+CP10 = "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
+LED3 = "LED_THT:LED_D3.0mm"
+TO92 = "Package_TO_SOT_THT:TO-92_Inline"
+TO220 = "Package_TO_SOT_THT:TO-220-3_Vertical"
+DO41 = "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+DO201 = "Diode_THT:D_DO-201AE_P15.24mm_Horizontal"
+
+
+def HDR(n):
+    return "Connector_PinHeader_2.54mm:PinHeader_1x%02d_P2.54mm_Vertical" % n
+
+
+def SOCK(n):
+    return "Connector_PinSocket_2.54mm:PinSocket_1x%02d_P2.54mm_Vertical" % n
+
+
+SHEETS = []
+
+
+def sheet(name, title):
+    s = Sheet(name, title, len(SHEETS) + 1)
+    SHEETS.append(s)
+    return s
+
+
+def R(sh, val, a, b, dnp=False, note=None):
+    return sh.add("Device:R", "R?", val, {"1": a, "2": b}, footprint=R_AX, dnp=dnp, note=note)
+
+
+def C(sh, val, a, b):
+    return sh.add("Device:C", "C?", val, {"1": a, "2": b}, footprint=C_DISC)
+
+
+def CP(sh, val, a, b, fp=CP5):
+    return sh.add("Device:C_Polarized", "C?", val, {"1": a, "2": b}, footprint=fp)
+
+
+def LED(sh, val, a, k):
+    return sh.add("Device:LED", "D?", val, {"A": a, "K": k}, footprint=LED3)
+
+
+def FLAG(sh, net):
+    n = sh.counters.get("#FLG", 0) + 1
+    sh.counters["#FLG"] = n
+    return sh.add("power:PWR_FLAG", "#FLG%d%02d" % (sh.index, n), "PWR_FLAG", {"1": net})
+
+
+def N7000(sh, g, s, d, note=None):
+    return sh.add("Transistor_FET:2N7000", "Q?", "2N7000", {"G": g, "S": s, "D": d},
+                  footprint=TO92, note=note)
+
+
+def NPN(sh, b, e, c):
+    return sh.add("Transistor_BJT:2N3904", "Q?", "2N3904", {"B": b, "E": e, "C": c},
+                  footprint=TO92)
+
+
+def PFET(sh, g, s, d, note=None):
+    return sh.add("Transistor_FET:IRF4905", "Q?", "IRF4905", {"G": g, "S": s, "D": d},
+                  footprint=TO220, note=note)
+
+
+def breakout(sh, value, pins, note, sock=True):
+    """A plug-in breakout board: a 1xN socket, pin i -> (label, net)."""
+    n = len(pins)
+    nets = {str(i + 1): net for i, (_, net) in enumerate(pins)}
+    order = ", ".join("%d=%s" % (i + 1, lab) for i, (lab, _) in enumerate(pins))
+    return sh.add("Connector_Generic:Conn_01x%02d" % n, "J?", value, nets,
+                  footprint=SOCK(n) if sock else HDR(n),
+                  note=note + " Socket order: " + order)
+
+
+# ======================================================================= power
+p = sheet("power", "Power: 12 V input, protection, INA260 metering, LVD, rails, scope output")
+p.add("Connector:Screw_Terminal_01x02", "J?", "12V BATT", {"1": "VIN_RAW", "2": "GND"},
+      footprint="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+p.add("Connector:Barrel_Jack", "J?", "12V IN 5.5x2.1 (centre +)", {"1": "VIN_RAW", "2": "GND"},
+      footprint="Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal")
+p.add("Device:Fuse", "F?", "5A ATO blade", {"1": "VIN_RAW", "2": "VIN_FUSED"},
+      footprint="Fuse:Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin",
+      note="THT ATO blade holder. TODO: check the chosen holder (Keystone 3557-2) against this footprint")
+PFET(p, "RP_GATE", "VBAT_PROT", "VIN_FUSED",
+     note="Reverse-polarity P-FET: drain to input, source to load, gate to GND")
+R(p, "100k", "RP_GATE", "GND")
+p.add("Device:D_Zener", "D?", "1N4740A 10V", {"K": "VBAT_PROT", "A": "RP_GATE"}, footprint=DO41)
+p.add("Diode:1.5KExxA", "D?", "1.5KE18A", {"1": "VBAT_PROT", "2": "GND"}, footprint=DO201,
+      note="unidirectional TVS, cathode (pin 1) to VBAT_PROT")
+CP(p, "470uF 35V", "VBAT_PROT", "GND", fp=CP10)
+C(p, "100nF", "VBAT_PROT", "GND")
+# power monitor: Adafruit INA260 (integrated 2 mOhm shunt, 0x40)
+p.add("Connector:Screw_Terminal_01x02", "J?", "TO INA260 Vin+/Vin- TERMINAL",
+      {"1": "VBAT_PROT", "2": "VBAT_MEAS"},
+      footprint="TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",
+      note="Battery current runs by wire from here to the INA260's own screw terminal (0.1 in header pins are ~3 A max)")
+breakout(p, "ADAFRUIT INA260 (0x40)",
+         [("VCC", "+3V3"), ("GND", "GND"), ("SCL", "I2C_SCL"), ("SDA", "I2C_SDA"),
+          ("Alert", "INA_ALERT_N"), ("VBus", "VBAT_MEAS"), ("Vin+", None), ("Vin-", None)],
+         "Adafruit 4226. Vin+/Vin- header pins unused (current goes through its terminal block). "
+         "TODO verify header order and the VBus jumper on the breakout.")
+# low-voltage disconnect: LM393 + TL431, drives IRF4905
+p.add("Reference_Voltage:TL431LP", "U?", "TL431 (2.495 V)", {"REF": "VREF_2V5", "K": "VREF_2V5", "A": "GND"},
+      footprint=TO92)
+R(p, "10k", "VBAT_MEAS", "VREF_2V5")
+R(p, "120k", "VBAT_MEAS", "LVD_SENSE", note="2.495 V*(1+120k/33k) = 11.57 V nominal")
+R(p, "33k", "LVD_SENSE", "GND")
+R(p, "4.7M", "LVD_OK", "LVD_SENSE", note="hysteresis. TODO tune: ~11.3 V off, >=12.6 V re-arm")
+C(p, "100nF", "LVD_SENSE", "GND")
+p.add("Comparator:LM393", "U?", "LM393N", {"+": "LVD_SENSE", "-": "VREF_2V5", "1": "LVD_OK"},
+      unit=1, footprint="Package_DIP:DIP-8_W7.62mm")
+p.add("Comparator:LM393", "U1%02d" % p.counters["U"], "LM393N", {"+": "GND", "-": "VREF_2V5", "7": None},
+      unit=2, footprint="Package_DIP:DIP-8_W7.62mm", note="unused half, inputs parked")
+p.add("Comparator:LM393", "U1%02d" % p.counters["U"], "LM393N", {"V+": "VBAT_MEAS", "V-": "GND"},
+      unit=3, footprint="Package_DIP:DIP-8_W7.62mm")
+C(p, "100nF", "VBAT_MEAS", "GND")
+R(p, "100k", "VBAT_MEAS", "LVD_OK")
+N7000(p, "LVD_OK", "GND", "LVD_DRV")
+R(p, "10k", "LVD_DRV", "LVD_GATE")
+R(p, "100k", "VBAT_MEAS", "LVD_GATE")
+PFET(p, "LVD_GATE", "VBAT_MEAS", "VBAT_SW", note="LVD switch: on while LVD_OK is high")
+CP(p, "100uF 35V", "VBAT_SW", "GND", fp=CP8)
+# rails: Traco TSR drop-in switchers
+p.add("Converter_DCDC:TSR2-2450", "U?", "TSR 2-2450 (5V 2A)",
+      {"Vin": "VBAT_SW", "Vout": "+5V", "GND": "GND"},
+      footprint="Converter_DCDC:Converter_DCDC_TRACO_TSR2-xxxx_THT")
+CP(p, "22uF 35V", "VBAT_SW", "GND")
+CP(p, "22uF 35V", "+5V", "GND")
+p.add("Converter_DCDC:TSR_1-2433", "U?", "TSR 1-2433 (3.3V 1A)",
+      {"Vin": "VBAT_SW", "Vout": "+3V3", "GND": "GND"},
+      footprint="Converter_DCDC:Converter_DCDC_TRACO_TSR-1_THT")
+CP(p, "22uF 35V", "VBAT_SW", "GND")
+CP(p, "22uF 35V", "+3V3", "GND")
+p.add("Diode:1N5817", "D?", "1N5817", {"A": "+5V", "K": "DEVKIT_VIN"}, footprint=DO41,
+      note="Devkit VIN feed. Blocks a laptop on the devkit USB from back-feeding the board 5 V rail")
+# scope power output: IRF4905 high-side, 2N3904 driver, PTC
+PFET(p, "SCOPE_GATE", "VBAT_SW", "SCOPE_SW", note="scope 12 V high-side switch")
+R(p, "100k", "SCOPE_GATE", "VBAT_SW")
+R(p, "10k", "SCOPE_GATE", "SCOPE_DRV")
+NPN(p, "SCOPE_B", "GND", "SCOPE_DRV")
+R(p, "10k", "SCOPE_EN", "SCOPE_B")
+R(p, "100k", "SCOPE_B", "GND", note="scope stays off while the expander pin floats at boot")
+p.add("Device:Polyfuse", "F?", "MF-RHT200 (2 A hold)", {"1": "SCOPE_SW", "2": "SCOPE_PWR"},
+      footprint="Fuse:Fuse_Bourns_MF-RHT200")
+p.add("Connector:Barrel_Jack", "J?", "SCOPE 12V OUT 5.5x2.1", {"1": "SCOPE_PWR", "2": "GND"},
+      footprint="Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal")
+C(p, "100nF", "SCOPE_PWR", "GND")
+for n in ("GND", "VBAT_MEAS", "VBAT_SW"):
+    FLAG(p, n)
+p.note("Chain: VIN_RAW -> 5 A ATO fuse -> IRF4905 reverse-polarity -> 1.5KE18A + 470 uF -> INA260 (wired) -> LVD IRF4905 (LM393 + TL431) -> VBAT_SW")
+p.note("Rails: TSR 2-2450 +5V (devkit VIN via 1N5817, HBX pull-ups, GPS, modem header); TSR 1-2433 +3V3 (RTC, INA260, expander, shifter gates). The devkit makes its own 3.3 V.")
+p.note("Scope output: IRF4905 + 2N3904, MF-RHT200 PTC. Current/fault: read from the INA260 (no separate sense).")
+p.note("TODO: confirm ETX-90EC power-jack voltage and polarity before using the SCOPE 12V OUT jack.")
+
+# ========================================================================= mcu
+m = sheet("mcu", "MCU: ideaspark ESP32 + 0.96 in OLED devkit (30-pin) on sockets")
+LEFT = [("EN", None), ("IO36", "INA_ALERT_N"), ("IO39", "IOX_INT_N"), ("IO34", "GPS_PPS"),
+        ("IO35", "RTC_SQW_N"), ("IO32", "SHUTTER_TRIG"), ("IO33", "FOCUS_TRIG"),
+        ("IO25", "HBX_AZ_CLK"), ("IO26", "HBX_AZ_DATA"), ("IO27", "HBX_ALT_CLK"),
+        ("IO14", "HBX_ALT_DATA"), ("IO12", None), ("IO13", "HBX_SPARE1"),
+        ("GND", "GND"), ("VIN", "DEVKIT_VIN")]
+RIGHT = [("IO23", "MDM_RTS"), ("IO22", "I2C_SCL"), ("TX0", None), ("RX0", None),
+         ("IO21", "I2C_SDA"), ("IO19", "MDM_TXD"), ("IO18", "MDM_RXD"),
+         ("IO5", "MDM_CTS"), ("IO17", "GPS_RXD"), ("IO16", "GPS_TXD"),
+         ("IO4", "HBX_SPARE2"), ("IO2", None), ("IO15", None), ("GND", "GND"),
+         ("3V3", None)]
+m.add("Connector_Generic:Conn_01x15", "J?", "DEVKIT LEFT (EN..VIN)",
+      {str(i + 1): n for i, (_, n) in enumerate(LEFT)}, footprint=SOCK(15),
+      note="ideaspark ESP32 OLED devkit, left column top->bottom: " + ", ".join(a for a, _ in LEFT))
+m.add("Connector_Generic:Conn_01x15", "J?", "DEVKIT RIGHT (IO23..3V3)",
+      {str(i + 1): n for i, (_, n) in enumerate(RIGHT)}, footprint=SOCK(15),
+      note="ideaspark ESP32 OLED devkit, right column top->bottom: " + ", ".join(a for a, _ in RIGHT))
+m.note("Carrier for the ideaspark ESP32 + 0.96 in SSD1306 OLED devkit (30-pin, DOIT DevKit V1 layout, CH340, ESP32-D0WD-V3, 4 MB flash, no PSRAM).")
+m.note("Socket pin order: LEFT " + " ".join(a for a, _ in LEFT) + "   |   RIGHT " + " ".join(a for a, _ in RIGHT))
+m.note("Sockets: 2x PinSocket_1x15_P2.54mm_Vertical, rows 27.94 mm (1.1 in) apart, as J20/J21 in star-tracker-gears star_tracker_ctrl.kicad_pcb (measured there).")
+m.note("OLED is SSD1306 at I2C 0x3C on GPIO21/22 (shared bus). Mount the devkit OLED-side UP; keep tall parts away from the display.")
+m.note("Devkit 3V3 pin is deliberately NOT connected to the board +3V3 rail. Devkit VIN is fed from board +5V through a 1N5817.")
+m.note("Unused on purpose: EN, TX0/RX0 (USB serial), IO12/IO2/IO15 (strapping), 3V3.")
+
+# ========================================================================= hbx
+h = sheet("hbx", "HBX: scope + handbox RJ-45 pass-through, sniff header, 2N7000 shifters")
+JACK = {str(i): "HBX_P%d" % i for i in range(1, 9)}
+RJ = "Connector_RJ:RJ45_Amphenol_54602-x08_Horizontal"
+h.add("Connector:RJ45", "J?", "TO SCOPE (HBX)", dict(JACK), footprint=RJ,
+      note="8P8C THT, no magnetics. Wired pin-for-pin to the handbox jack.")
+h.add("Connector:RJ45", "J?", "TO #497 HANDBOX", dict(JACK), footprint=RJ)
+sniff = dict(JACK)
+sniff.update({"9": "GND", "10": "GND"})
+h.add("Connector_Generic:Conn_02x05_Odd_Even", "J?", "HBX SNIFF 2x5", sniff,
+      footprint="Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical")
+h.add("Connector_Generic:Conn_01x08", "J?", "MAP: JACK LINES", dict(JACK), footprint=HDR(8),
+      note="TODO pinout unconfirmed: wire-link to MAP: SHIFTER until the HBX pin mapping is known, then replace with traces")
+CH = ["HBX_AZ_CLK", "HBX_AZ_DATA", "HBX_ALT_CLK", "HBX_ALT_DATA", "HBX_SPARE1", "HBX_SPARE2"]
+mapch = {str(i + 1): "HBX_CH%d_J" % (i + 1) for i in range(6)}
+mapch.update({"7": "GND", "8": None})
+h.add("Connector_Generic:Conn_01x08", "J?", "MAP: SHIFTER CH1-6", mapch, footprint=HDR(8))
+for i, lv in enumerate(CH):
+    n = i + 1
+    hv = "HBX_CH%d_5V" % n
+    N7000(h, "+3V3", lv, hv)
+    R(h, "100R", hv, "HBX_CH%d_J" % n)
+    R(h, "47k", lv, "+3V3")
+    R(h, "47k", hv, "+5V")
+    R(h, "10k", lv, "+3V3", dnp=True)
+    R(h, "10k", hv, "+5V", dnp=True)
+h.note("HBX RJ-45 pin-to-signal mapping is UNCONFIRMED. Jack lines are HBX_P1..P8; shifter channels reach them only through the MAP headers (wire links).")
+h.note("Channels: CH1 AZ clock, CH2 AZ data, CH3 ALT clock, CH4 ALT data, CH5/CH6 spare. 47k pull-ups both sides; 10k DNP alternates.")
+h.note("2N7000 Vgs(th) is up to 3 V, so a 3.3 V gate is marginal. Fine at 47k loads in theory: verify edges on the bench; BS170 is a drop-in alternative.")
+h.note("No ESD parts (all-THT build). Check line voltages on the SNIFF header with a meter first: one HBX line is expected to carry +12 V.")
+
+# ===================================================================== gps_rtc
+g = sheet("gps_rtc", "GPS (Adafruit Ultimate GPS) and RTC (Adafruit DS3231) breakouts")
+breakout(g, "ADAFRUIT ULTIMATE GPS",
+         [("VIN", "+5V"), ("GND", "GND"), ("TX", "GPS_TXD"), ("RX", "GPS_RXD"),
+          ("PPS", "GPS_PPS"), ("FIX", "GPS_FIX"), ("EN", "GPS_EN"), ("VBAT", None),
+          ("3.3V", None)],
+         "Adafruit 746 (PA1616S, u.FL, CR1220 holder). VIN 3-5.5 V; I/O 3.3 V. "
+         "TODO: socket order here is by function, NOT the breakout's physical order; match the silkscreen at layout.")
+breakout(g, "ADAFRUIT DS3231 RTC (0x68)",
+         [("VIN", "+3V3"), ("GND", "GND"), ("SCL", "I2C_SCL"), ("SDA", "I2C_SDA"),
+          ("SQW", "RTC_SQW_N"), ("32K", None)],
+         "Adafruit 3013 (CR1220 on board). TODO: match socket order to the silkscreen at layout.")
+R(g, "10k", "RTC_SQW_N", "+3V3")
+C(g, "100nF", "+3V3", "GND")
+g.note("RTC_SQW_N -> GPIO35 (RTC-capable, ext0 wake from deep sleep). GPS_EN and GPS_FIX go to the MCP23017.")
+g.note("I2C: DS3231 0x68, INA260 0x40, MCP23017 0x20, devkit OLED 0x3C. No clashes.")
+
+# ======================================================================= modem
+md = sheet("modem", "Modem: SparkFun LTE GNSS Breakout - SARA-R5 (GPS-18031), jumper-wired")
+breakout(md, "SPARKFUN SARA-R5 HEADER",
+         [("V_EXT", "+5V"), ("GND", "GND"), ("TXD (modem out)", "MDM_TXD"), ("RXD (modem in)", "MDM_RXD"),
+          ("RTS", "MDM_RTS"), ("CTS", "MDM_CTS"), ("SARA_ON", "MDM_ON_N"), ("RESET", "MDM_RESET_N"),
+          ("RI", "MDM_RI_RAW"), ("GND", "GND")],
+         "1x10 jumper-wire header to the SparkFun SARA-R5 breakout PTH pins (3.3 V logic on its header). "
+         "TODO: pin names/order from the SparkFun hookup guide + schematic before wiring; see docs/modem.md.",
+         sock=False)
+N7000(md, "MODEM_ON", "GND", "MDM_ON_N", note="SARA_ON open-drain: low ~1 s = power on, ~5 s = power off")
+R(md, "100k", "MODEM_ON", "GND")
+N7000(md, "MODEM_RESET", "GND", "MDM_RESET_N", note="RESET open-drain")
+R(md, "100k", "MODEM_RESET", "GND")
+R(md, "1k", "MDM_RI_RAW", "MDM_RI", note="series protection into the expander")
+CP(md, "470uF 10V", "+5V", "GND", fp=CP10)
+C(md, "100nF", "+5V", "GND")
+md.note("SARA_ON and RESET are open-drain (2N7000) from the MCP23017 MODEM_ON / MODEM_RESET outputs: expander high = line pulled low.")
+md.note("V_EXT from the board +5 V (breakout accepts ~3.7-6 V, ~0.4 A peaks); 470 uF here for transmit bursts. UART goes straight to ESP32 (GPIO18/19/23/5).")
+md.note("SparkFun lists GPS-18031 as RETIRED (no longer sold). See docs/modem.md for alternatives before buying.")
+
+# ===================================================================== shutter
+sh = sheet("shutter", "Camera remote: 2.5 mm TRS (Canon 70D), opto-isolated")
+sh.add("Connector_Audio:AudioJack3", "J?", "CAMERA 2.5mm TRS",
+       {"T": "CAM_SHUTTER", "R": "CAM_FOCUS", "S": "CAM_GND"}, footprint="",
+       note="tip = shutter, ring = focus, sleeve = camera ground (isolated). Same Sky SJ1-2503A THT. TODO: draw its footprint from the datasheet")
+for trig, led, ind, cam, what in (("SHUTTER_TRIG", "SHUT_LED_A", "SHUT_IND_A", "CAM_SHUTTER", "shutter"),
+                                   ("FOCUS_TRIG", "FOCUS_LED_A", "FOCUS_IND_A", "CAM_FOCUS", "focus")):
+    R(sh, "330R", trig, led)
+    sh.add("Isolator:PC817", "U?", "PC817", {"1": led, "2": "GND", "4": cam, "3": "CAM_GND"},
+           footprint="Package_DIP:DIP-4_W7.62mm")
+    R(sh, "1k", trig, ind)
+    LED(sh, "LED 3mm " + what, ind, "GND")
+    R(sh, "100k", trig, "GND", note="hold off while the GPIO floats at boot")
+sh.note("CAM_GND is isolated: it connects only to the opto transistors' emitters and the jack sleeve. Keep >2 mm creepage at layout.")
+
+# ========================================================================== io
+io = sheet("io", "I/O: MCP23017 expander, I2C pull-ups, I2C header")
+GPIO = {"GPA0": "SCOPE_EN", "GPA1": "MODEM_ON", "GPA2": "MODEM_RESET", "GPA3": "GPS_EN",
+        "GPA4": "GPS_FIX", "GPA5": "MDM_RI", "GPA6": "IOX_GPA6", "GPA7": "STAT_LED_A"}
+GPIO.update({"GPB%d" % i: "IOX_GPB%d" % i for i in range(8)})
+nets = {"V_{DD}": "+3V3", "V_{SS}": "GND", "SCK": "I2C_SCL", "SDA": "I2C_SDA",
+        "A0": "GND", "A1": "GND", "A2": "GND", "~{RESET}": "IOX_RESET_N",
+        "INTA": "IOX_INT_N", "INTB": None}
+nets.update(GPIO)
+io.add("Interface_Expansion:MCP23017x-x-SP", "U?", "MCP23017-E/SP (0x20)", nets,
+       footprint="Package_DIP:DIP-28_W7.62mm")
+C(io, "100nF", "+3V3", "GND")
+R(io, "10k", "IOX_RESET_N", "+3V3")
+R(io, "4.7k", "I2C_SDA", "+3V3")
+R(io, "4.7k", "I2C_SCL", "+3V3")
+R(io, "10k", "IOX_INT_N", "+3V3")
+R(io, "10k", "INA_ALERT_N", "+3V3")
+R(io, "10k", "GPS_EN", "+3V3", note="GPS on by default")
+R(io, "1k", "STAT_LED_A", "STAT_LED_R")
+LED(io, "LED 3mm status", "STAT_LED_R", "GND")
+io.add("Connector_Generic:Conn_01x10", "J?", "IOX SPARE",
+       {"1": "+3V3", "2": "IOX_GPA6", "3": "IOX_GPB0", "4": "IOX_GPB1", "5": "IOX_GPB2",
+        "6": "IOX_GPB3", "7": "IOX_GPB4", "8": "IOX_GPB5", "9": "IOX_GPB6", "10": "IOX_GPB7"},
+       footprint=HDR(10))
+io.add("Connector_Generic:Conn_01x02", "J?", "IOX SPARE PWR", {"1": "+3V3", "2": "GND"},
+       footprint=HDR(2))
+io.add("Connector_Generic:Conn_01x04", "J?", "I2C EXPANSION",
+       {"1": "GND", "2": "+3V3", "3": "I2C_SDA", "4": "I2C_SCL"}, footprint=HDR(4),
+       note="Qwiic order (GND, 3V3, SDA, SCL) on a 2.54 mm header")
+io.note("MCP23017 map: GPA0 SCOPE_EN (out), GPA1 MODEM_ON (out), GPA2 MODEM_RESET (out), GPA3 GPS_EN (out), GPA4 GPS_FIX (in), GPA5 MDM_RI (in), GPA7 status LED (out); GPA6 + GPB0-7 on the spare header.")
+io.note("Newer MCP23017 silicon makes GPA7 and GPB7 output-only: only outputs are assigned there.")
+io.note("I2C bus (GPIO21 SDA / GPIO22 SCL, 4.7k pull-ups here): MCP23017 0x20, OLED 0x3C (devkit), INA260 0x40, DS3231 0x68. No clashes.")
+
+
+# ========================================================================= BOM
+# Each placed part gets: Manufacturer, MPN, MPN status, Source, and blank
+# distributor PNs (Mouser / DigiKey / LCSC match on Manufacturer + MPN).
+#   MPN status: "web-verified" = seen on a distributor/maker listing 2026-12-05,
+#               "catalog" = standard catalogue number, "unverified" = check first,
+#               "generic" = kit part, any maker.
+KIT_R = "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
+KIT_C = "Amazon kit: ceramic disc / MLCC capacitor assortment"
+KIT_CP = "Amazon kit: radial electrolytic capacitor assortment"
+KIT_LED = "Amazon kit: 3 mm LED assortment"
+KIT_HDR = "Amazon kit: 2.54 mm male header + female socket strips"
+KIT_D = "Amazon kit: diode assortment (1N4148/1N5817/1N47xx)"
+KIT_Q = "Amazon kit: TO-92 transistor assortment (2N3904/2N7000)"
+KIT_OPTO = "Amazon: PC817 DIP-4 pack"
+DIST = "DigiKey"
+
+PARTS = {   # value -> (Manufacturer, MPN, status, Source)
+    "2N7000": ("onsemi", "2N7000", "catalog", KIT_Q),
+    "2N3904": ("onsemi", "2N3904BU", "catalog", KIT_Q),
+    "IRF4905": ("Infineon", "IRF4905PBF", "catalog", DIST),
+    "1N4740A 10V": ("onsemi", "1N4740A", "catalog", KIT_D),
+    "1N5817": ("onsemi", "1N5817", "catalog", KIT_D),
+    "1.5KE18A": ("Littelfuse", "1.5KE18A", "catalog", DIST),
+    "PC817": ("Sharp", "PC817X1NSZ9F", "unverified", KIT_OPTO),
+    "SPARKFUN SARA-R5 HEADER": ("SparkFun", "GPS-18031 (RETIRED)", "web-verified", "SparkFun (retired, see docs/modem.md)"),
+    "LM393N": ("Texas Instruments", "LM393P", "catalog", DIST),
+    "TL431 (2.495 V)": ("Texas Instruments", "TL431CLPG", "unverified", DIST),
+    "MCP23017-E/SP (0x20)": ("Microchip", "MCP23017-E/SP", "catalog", DIST),
+    "TSR 2-2450 (5V 2A)": ("Traco Power", "TSR 2-2450", "catalog", DIST),
+    "TSR 1-2433 (3.3V 1A)": ("Traco Power", "TSR 1-2433", "catalog", DIST),
+    "MF-RHT200 (2 A hold)": ("Bourns", "MF-RHT200", "catalog", DIST),
+    "5A ATO blade": ("Keystone", "3557-2", "unverified", DIST),
+    "12V BATT": ("Phoenix Contact", "1715721", "catalog", DIST),
+    "TO INA260 Vin+/Vin- TERMINAL": ("Phoenix Contact", "1715721", "catalog", DIST),
+    "12V IN 5.5x2.1 (centre +)": ("Same Sky (CUI)", "PJ-063AH", "catalog", DIST),
+    "SCOPE 12V OUT 5.5x2.1": ("Same Sky (CUI)", "PJ-063AH", "catalog", DIST),
+    "TO SCOPE (HBX)": ("Amphenol", "54602-908LF", "unverified", DIST),
+    "TO #497 HANDBOX": ("Amphenol", "54602-908LF", "unverified", DIST),
+    "CAMERA 2.5mm TRS": ("Same Sky (CUI)", "SJ1-2503A", "web-verified", DIST),
+    "ADAFRUIT INA260 (0x40)": ("Adafruit", "4226", "catalog", "Adafruit / DigiKey (breakout board)"),
+    "ADAFRUIT ULTIMATE GPS": ("Adafruit", "746", "catalog", "Adafruit / DigiKey (breakout board)"),
+    "ADAFRUIT DS3231 RTC (0x68)": ("Adafruit", "3013", "catalog", "Adafruit / DigiKey (breakout board)"),
+}
+HEADER_VALUES = ("DEVKIT LEFT", "DEVKIT RIGHT", "HBX SNIFF", "MAP:", "IOX SPARE",
+                 "I2C EXPANSION")
+
+
+def bom_fields(part):
+    v = part.value
+    if part.lib_id == "Device:R":
+        return ("generic", "1/4 W 1% metal film " + v, "generic", KIT_R)
+    if part.lib_id == "Device:C":
+        return ("generic", "ceramic " + v + " 50 V, 5.08 mm", "generic", KIT_C)
+    if part.lib_id == "Device:C_Polarized":
+        return ("generic", "radial electrolytic " + v, "generic", KIT_CP)
+    if part.lib_id == "Device:LED":
+        return ("generic", "3 mm LED", "generic", KIT_LED)
+    if v.startswith("ADAFRUIT") or v.startswith("SPARKFUN"):
+        return PARTS[v]
+    if any(v.startswith(x) for x in HEADER_VALUES):
+        fp = part.footprint.split(":")[1]
+        return ("generic", fp, "generic", KIT_HDR)
+    return PARTS.get(v)
+
+
+def assign_bom():
+    missing = []
+    for s in SHEETS:
+        for part in s.parts:
+            if part.ref.startswith("#"):
+                continue
+            r = bom_fields(part)
+            if r is None:
+                missing.append("%s %s" % (part.ref, part.value))
+                r = ("", "", "unverified", DIST)
+            part.fields = {"Manufacturer": r[0], "MPN": r[1], "MPN status": r[2],
+                           "Source": r[3], "Mouser PN": "", "DigiKey PN": "", "LCSC PN": ""}
+    for mm in missing:
+        print("WARN no MPN:", mm)
+
+
+# ====================================================================== output
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+    assign_bom()
+    net_sheets, net_pins = {}, {}
+    for s in SHEETS:
+        for part in s.parts:
+            for net, pin in part.resolved.values():
+                if isinstance(net, str) and not net.startswith("__"):
+                    net_sheets.setdefault(net, set()).add(s.name)
+                    net_pins.setdefault(net, []).append("%s.%s" % (part.ref, pin["number"]))
+    global_nets = {n for n, ss in net_sheets.items() if len(ss) > 1}
+    for n, pins in sorted(net_pins.items()):
+        if len(pins) < 2:
+            print("WARN single-pin net %s: %s" % (n, pins))
+    for s in SHEETS:
+        for part in s.parts:
+            for pin in part.unset:
+                print("WARN unassigned pin (no-connect placed): %s.%s %s" % (
+                    part.ref, pin["number"], pin["name"]))
+    root_uuid = uid("root")
+    root = Sheet("etx90ec-controller", "ETX-90EC controller - root", 0)
+    for i, s in enumerate(SHEETS):
+        with open(os.path.join(OUT, s.name + ".kicad_sch"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(render_sheet(s, global_nets, root_uuid, i + 2))
+    root.note("ETX-90EC unattended imaging controller, v0 DRAFT, UNVERIFIED. All through-hole, hand assembly.")
+    root.note("Generated by tools/gen_schematic.py. Sheets connect through global labels (same name = same net).")
+    with open(os.path.join(OUT, PROJECT + ".kicad_sch"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(render_sheet(root, global_nets, root_uuid, 1, is_root=True, sheets=SHEETS))
+    lib = custom_lib_text()
+    with open(os.path.join(OUT, "etx90ec.kicad_sym"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(lib)
+    with open(os.path.join(OUT, "sym-lib-table"), "w", encoding="utf-8", newline="\n") as f:
+        f.write('(sym_lib_table\n\t(version 7)\n\t(lib (name "etx90ec")(type "KiCad")'
+                '(uri "${KIPRJMOD}/etx90ec.kicad_sym")(options "")(descr "Project symbols"))\n)\n')
+    pro = os.path.join(OUT, PROJECT + ".kicad_pro")
+    if not os.path.exists(pro):
+        with open(pro, "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"meta": {"filename": PROJECT + ".kicad_pro", "version": 3},
+                       "sheets": [[uid("root"), "Root"]] + [[s.uuid, s.name] for s in SHEETS]},
+                      f, indent=2)
+    with open(os.path.join(ROOT, "docs", "nets.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("# Net list (generated)\n\nGenerated by `tools/gen_schematic.py`. Global nets cross sheets.\n\n")
+        f.write("| Net | Scope | Pins |\n|---|---|---|\n")
+        for n in sorted(net_pins):
+            f.write("| `%s` | %s | %s |\n" % (n, "global" if n in global_nets else "local",
+                                            ", ".join(net_pins[n])))
+    print("sheets:", len(SHEETS), "placements:", sum(len(s.parts) for s in SHEETS),
+          "nets:", len(net_pins), "global:", len(global_nets))
+
+
+if __name__ == "__main__":
+    main()

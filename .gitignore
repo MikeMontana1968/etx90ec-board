@@ -1,0 +1,26 @@
+# KiCad backups, caches, locks, autosaves
+*-backups/
+*.bak
+*.bck
+*-bak
+*.kicad_sch-bak
+*.kicad_pcb-bak
+*-cache.lib
+*-cache.kicad_sym
+fp-info-cache
+*.lck
+~*.lck
+_autosave-*
+\#auto_saved_files#
+*.kicad_prl
+*-rescue.kicad_sym
+.history/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
