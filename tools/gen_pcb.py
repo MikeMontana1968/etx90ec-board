@@ -596,7 +596,11 @@ def silkscreen(board, fps):
             if best:
                 break
         if best is None:
-            best = (90 if tall else 0, cx, cy)
+            # nowhere clear on the silkscreen: keep it on the assembly drawing only
+            r.SetTextAngleDegrees(90 if tall else 0)
+            r.SetPosition(V(cx, cy))
+            r.SetLayer(pcbnew.F_Fab)
+            continue
         r.SetTextAngleDegrees(best[0])
         r.SetPosition(V(best[1], best[2]))
         taken.append(_bb(r))

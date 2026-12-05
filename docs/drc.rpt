@@ -1,315 +1,23 @@
 ** Drc report for etx90ec-controller.kicad_pcb **
-** Created on 2026-12-05T12:46:14 **
+** Created on 2026-12-05T12:54:11 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 124 DRC violations **
+** Found 106 DRC violations **
 [lib_footprint_mismatch]: Footprint 'Jack_3.5mm_CUI_SJ1-3523N_Horizontal' does not match copy in library 'Connector_Audio'
     Local override; warning
     @(163.2950 mm, 128.1050 mm): Footprint J601
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(118.0000 mm, 77.0000 mm): PCB text 'INA260' on F.Silkscreen
-    @(116.6350 mm, 75.6750 mm): Segment of D101 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(116.7550 mm, 75.6750 mm): Segment of D101 on F.Silkscreen
-    @(118.0000 mm, 77.0000 mm): PCB text 'INA260' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(116.8750 mm, 75.6750 mm): Segment of D101 on F.Silkscreen
-    @(118.0000 mm, 77.0000 mm): PCB text 'INA260' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(125.3925 mm, 88.2925 mm): Circle of C101 on F.Silkscreen
-    @(123.1950 mm, 93.7000 mm): Reference field of C103
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(120.6600 mm, 71.2500 mm): PCB text 'ALERT' on F.Silkscreen
-    @(111.7700 mm, 71.1700 mm): Segment of J104 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(123.2000 mm, 71.2500 mm): PCB text 'VBUS' on F.Silkscreen
-    @(111.7700 mm, 71.1700 mm): Segment of J104 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(118.0000 mm, 77.0000 mm): PCB text 'INA260' on F.Silkscreen
-    @(114.8350 mm, 77.1450 mm): Segment of D101 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(106.6650 mm, 81.6750 mm): Segment of D102 on F.Silkscreen
-    @(105.5100 mm, 87.7000 mm): Reference field of U102
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(106.7850 mm, 81.6750 mm): Segment of D102 on F.Silkscreen
-    @(105.5100 mm, 87.7000 mm): Reference field of U102
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(105.1950 mm, 81.6750 mm): Rectangle of D102 on F.Silkscreen
-    @(114.3750 mm, 87.7000 mm): Reference field of U101
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(105.1950 mm, 81.6750 mm): Rectangle of D102 on F.Silkscreen
-    @(105.5100 mm, 87.7000 mm): Reference field of U102
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(117.8150 mm, 97.4150 mm): Segment of C102 on F.Silkscreen
-    @(112.9950 mm, 98.0450 mm): Footprint text of D103 (K)
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(109.8150 mm, 88.1900 mm): Reference field of D102
-    @(108.1650 mm, 88.7350 mm): Segment of U102 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(109.8150 mm, 88.1900 mm): Reference field of D102
-    @(108.1650 mm, 99.0150 mm): Segment of U102 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(112.5750 mm, 93.1250 mm): Segment of U101 on F.Silkscreen
-    @(115.1950 mm, 93.7000 mm): Reference field of C102
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(134.6850 mm, 82.1000 mm): PCB text 'TO VIN+' on F.Silkscreen
-    @(151.9550 mm, 81.8550 mm): Segment of F101 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(131.3350 mm, 75.2350 mm): Segment of F101 on F.Silkscreen
-    @(137.0450 mm, 73.8900 mm): Reference field of U103
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(164.2700 mm, 68.6300 mm): Segment of J402 on F.Silkscreen
-    @(171.0000 mm, 69.3000 mm): PCB text 'RTC' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(164.2700 mm, 68.6300 mm): Segment of J402 on F.Silkscreen
-    @(174.9050 mm, 69.2000 mm): Reference field of R501
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(193.9100 mm, 64.2000 mm): Reference field of U701
-    @(193.9150 mm, 65.2450 mm): Arc of U701 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(196.0000 mm, 105.5000 mm): Segment on F.Silkscreen
-    @(190.1350 mm, 105.4150 mm): Segment of R701 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(196.0000 mm, 111.5000 mm): Segment on F.Silkscreen
-    @(190.1350 mm, 105.4150 mm): Segment of R701 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(215.6000 mm, 53.0000 mm): Segment on F.Silkscreen
-    @(213.9700 mm, 61.3850 mm): Reference field of J202
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(215.6000 mm, 53.0000 mm): Segment on F.Silkscreen
-    @(215.2000 mm, 105.5450 mm): Reference field of R305
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(204.9050 mm, 74.5450 mm): PCB text '1k' on F.Silkscreen
-    @(204.9050 mm, 74.5450 mm): Reference field of R707
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(204.9050 mm, 82.5450 mm): Reference field of R708
-    @(204.9050 mm, 82.5450 mm): PCB text '2.2k' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(114.4050 mm, 65.0450 mm): PCB text '10k' on F.Silkscreen
-    @(114.4050 mm, 65.0450 mm): Reference field of R107
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(114.4050 mm, 57.0450 mm): PCB text '120k' on F.Silkscreen
-    @(114.4050 mm, 57.0450 mm): Reference field of R103
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(125.4050 mm, 57.0450 mm): Reference field of R104
-    @(125.4050 mm, 57.0450 mm): PCB text '33k' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(134.5000 mm, 54.2500 mm): PCB text '5V' on F.Silkscreen
-    @(134.5000 mm, 54.3800 mm): Segment of J501 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(132.1100 mm, 61.0450 mm): Reference field of R106
-    @(132.6850 mm, 62.7150 mm): Polygon of U103 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(132.6850 mm, 62.4190 mm): Segment of U103 on F.Silkscreen
-    @(132.1100 mm, 61.0450 mm): Reference field of R106
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(141.4050 mm, 57.6850 mm): Segment of U103 on F.Silkscreen
-    @(140.7000 mm, 61.5950 mm): Reference field of U104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(142.3450 mm, 65.8450 mm): Segment of U104 on F.Silkscreen
-    @(145.2938 mm, 65.7000 mm): Reference field of C106
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(154.6150 mm, 65.5150 mm): Segment of U104 on F.Silkscreen
-    @(145.2938 mm, 65.7000 mm): Reference field of C106
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(125.4050 mm, 65.0450 mm): Reference field of R108
-    @(125.4050 mm, 65.0450 mm): PCB text '100k' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(114.6300 mm, 126.5250 mm): Reference field of J101
-    @(119.8350 mm, 126.3450 mm): Segment of J101 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(165.4050 mm, 53.0450 mm): Reference field of R109
-    @(165.4050 mm, 53.0450 mm): PCB text '100k' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(152.2800 mm, 54.2500 mm): PCB text 'PWRON' on F.Silkscreen
-    @(142.6750 mm, 57.6650 mm): Segment of U104 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(154.8200 mm, 54.2500 mm): PCB text 'RESET' on F.Silkscreen
-    @(135.7700 mm, 54.3800 mm): Segment of J501 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(154.8200 mm, 54.2500 mm): PCB text 'RESET' on F.Silkscreen
-    @(154.6150 mm, 57.6650 mm): Segment of U104 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(154.8200 mm, 54.2500 mm): PCB text 'RESET' on F.Silkscreen
-    @(142.6750 mm, 57.6650 mm): Segment of U104 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(154.6150 mm, 65.5150 mm): Segment of U104 on F.Silkscreen
-    @(151.7938 mm, 65.7000 mm): Reference field of C107
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(157.9750 mm, 74.6250 mm): Segment of Q501 on F.Silkscreen
-    @(161.9050 mm, 75.2000 mm): Reference field of R503
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(161.9050 mm, 75.2000 mm): Reference field of R503
-    @(159.7750 mm, 72.7750 mm): Arc of Q501 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(164.2700 mm, 68.6300 mm): Segment of J402 on F.Silkscreen
-    @(166.2750 mm, 69.2000 mm): Reference field of Q502
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(151.9550 mm, 81.8550 mm): Segment of F101 on F.Silkscreen
-    @(139.7650 mm, 82.1000 mm): PCB text 'VIN-' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(151.9550 mm, 81.8550 mm): Segment of F101 on F.Silkscreen
-    @(149.3950 mm, 82.2000 mm): Reference field of Q103
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(132.0250 mm, 91.3550 mm): Segment of J103 on F.Silkscreen
-    @(142.3000 mm, 91.4150 mm): Reference field of Q102
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(142.3000 mm, 91.4150 mm): Reference field of Q102
-    @(142.4250 mm, 83.4350 mm): Segment of J103 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(148.5725 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-    @(148.6125 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-    @(148.6525 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(148.6925 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-    @(148.7325 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(148.7725 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-    @(148.8125 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-    @(148.8525 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(148.8925 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-    @(147.8925 mm, 98.2925 mm): Circle of C109 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(148.9325 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-    @(148.9725 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(149.0125 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(149.0525 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(149.0925 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(149.1325 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
-    @(150.3950 mm, 101.2000 mm): Reference field of Q104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(162.2925 mm, 87.2925 mm): Circle of C501 on F.Silkscreen
-    @(159.4650 mm, 92.7000 mm): Reference field of D701
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(144.6600 mm, 88.4500 mm): Reference field of J103
-    @(154.5050 mm, 87.8050 mm): Segment of Q103 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(134.3850 mm, 93.4750 mm): Segment of J103 on F.Silkscreen
-    @(131.1950 mm, 94.2000 mm): Reference field of C104
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(112.5750 mm, 103.1750 mm): Segment of C110 on F.Silkscreen
-    @(118.0750 mm, 102.5900 mm): Reference field of D103
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(117.8150 mm, 103.1750 mm): Segment of C110 on F.Silkscreen
-    @(118.0750 mm, 102.5900 mm): Reference field of D103
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(238.4050 mm, 73.5450 mm): PCB text '100R' on F.Silkscreen
-    @(238.4050 mm, 73.5450 mm): Reference field of R310
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(238.4050 mm, 77.5450 mm): Reference field of R311
-    @(238.4050 mm, 77.5450 mm): PCB text '47k' on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(238.4050 mm, 85.5450 mm): Reference field of R313
-    @(238.4050 mm, 85.5450 mm): PCB text '100R' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(221.7700 mm, 69.3800 mm): Segment of J703 on F.Silkscreen
     @(225.5800 mm, 69.2500 mm): PCB text 'SDA' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(217.9750 mm, 72.1750 mm): Segment of C401 on F.Silkscreen
     @(220.5000 mm, 69.2500 mm): PCB text 'GND' on F.Silkscreen
+    @(217.9750 mm, 72.1750 mm): Segment of C401 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(218.6350 mm, 82.5050 mm): Segment of R301 on F.Silkscreen
+    @(219.7750 mm, 81.6300 mm): Reference field of Q301
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(218.6350 mm, 82.1750 mm): Segment of R301 on F.Silkscreen
@@ -320,20 +28,32 @@
     @(219.7750 mm, 78.7750 mm): Arc of Q301 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(219.7750 mm, 78.7750 mm): Arc of Q301 on F.Silkscreen
     @(220.5950 mm, 75.8900 mm): Reference field of C401
+    @(219.7750 mm, 78.7750 mm): Arc of Q301 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(221.9050 mm, 101.5450 mm): PCB text '100R' on F.Silkscreen
-    @(221.9050 mm, 101.5450 mm): Reference field of R304
+    @(215.6000 mm, 53.0000 mm): Segment on F.Silkscreen
+    @(213.9700 mm, 61.3850 mm): Reference field of J202
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(219.7750 mm, 99.6300 mm): Reference field of Q302
-    @(218.6350 mm, 100.1750 mm): Segment of R304 on F.Silkscreen
+    @(193.9100 mm, 64.2000 mm): Reference field of U701
+    @(193.9150 mm, 65.2450 mm): Arc of U701 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(232.9050 mm, 103.5450 mm): Reference field of R307
-    @(232.9050 mm, 103.5450 mm): PCB text '100R' on F.Silkscreen
+    @(164.2700 mm, 68.6300 mm): Segment of J402 on F.Silkscreen
+    @(171.0000 mm, 69.3000 mm): PCB text 'RTC' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(215.6000 mm, 53.0000 mm): Segment on F.Silkscreen
+    @(215.2000 mm, 105.5450 mm): Reference field of R305
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(196.0000 mm, 105.5000 mm): Segment on F.Silkscreen
+    @(190.1350 mm, 105.4150 mm): Segment of R701 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(196.0000 mm, 111.5000 mm): Segment on F.Silkscreen
+    @(190.1350 mm, 105.4150 mm): Segment of R701 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(230.7750 mm, 101.6300 mm): Reference field of Q303
@@ -344,44 +64,92 @@
     @(229.6350 mm, 102.5050 mm): Segment of R307 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(237.2750 mm, 98.7750 mm): Arc of Q304 on F.Silkscreen
-    @(238.4050 mm, 95.8900 mm): Reference field of R315
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(246.0000 mm, 97.2000 mm): PCB text 'GPS (antenna end ->)' on F.Silkscreen
-    @(237.2750 mm, 98.7750 mm): Arc of Q304 on F.Silkscreen
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(237.2750 mm, 98.7750 mm): Arc of Q304 on F.Silkscreen
-    @(238.4050 mm, 95.8900 mm): Reference field of R315
-[silk_overlap]: Silkscreen clearance
-    Rule: board setup constraints silk; warning
-    @(229.6350 mm, 102.1750 mm): Segment of R307 on F.Silkscreen
     @(237.2750 mm, 101.6300 mm): Reference field of Q304
+    @(229.6350 mm, 102.1750 mm): Segment of R307 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(236.1750 mm, 102.1750 mm): Segment of R307 on F.Silkscreen
     @(237.2750 mm, 101.6300 mm): Reference field of Q304
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(241.7750 mm, 107.2000 mm): Reference field of Q306
-    @(239.9750 mm, 106.6250 mm): Segment of Q305 on F.Silkscreen
+    @(237.2750 mm, 98.7750 mm): Arc of Q304 on F.Silkscreen
+    @(238.4050 mm, 95.8900 mm): Reference field of R315
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(237.2750 mm, 98.7750 mm): Arc of Q304 on F.Silkscreen
+    @(246.0000 mm, 97.2000 mm): PCB text 'GPS (antenna end ->)' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(237.2750 mm, 98.7750 mm): Arc of Q304 on F.Silkscreen
+    @(238.4050 mm, 95.8900 mm): Reference field of R315
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(218.6350 mm, 100.1750 mm): Segment of R304 on F.Silkscreen
+    @(219.7750 mm, 99.6300 mm): Reference field of Q302
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(221.9050 mm, 93.8900 mm): Reference field of R303
     @(219.7750 mm, 96.7750 mm): Arc of Q302 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(219.7750 mm, 99.6300 mm): Reference field of Q302
     @(218.6350 mm, 100.5050 mm): Segment of R304 on F.Silkscreen
+    @(219.7750 mm, 99.6300 mm): Reference field of Q302
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(232.9050 mm, 107.5450 mm): Reference field of R308
-    @(232.9050 mm, 107.5450 mm): PCB text '47k' on F.Silkscreen
+    @(241.7750 mm, 107.2000 mm): Reference field of Q306
+    @(239.9750 mm, 106.6250 mm): Segment of Q305 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(257.4250 mm, 100.8150 mm): PCB text 'AUXCK' on F.Silkscreen
+    @(196.6750 mm, 105.4150 mm): Segment of R701 on F.Silkscreen
+    @(196.0000 mm, 105.5000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(204.0000 mm, 105.5000 mm): Segment on F.Silkscreen
+    @(201.1350 mm, 106.1750 mm): Segment of R706 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(201.1350 mm, 108.9150 mm): Segment of R706 on F.Silkscreen
+    @(204.0000 mm, 105.5000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(203.4050 mm, 111.2000 mm): Reference field of R601
+    @(204.0000 mm, 105.5000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(215.6000 mm, 111.0000 mm): Segment on F.Silkscreen
+    @(211.9650 mm, 111.2000 mm): Reference field of D601
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(215.6000 mm, 111.0000 mm): Segment on F.Silkscreen
+    @(203.4050 mm, 111.2000 mm): Reference field of R601
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(196.0000 mm, 111.5000 mm): Segment on F.Silkscreen
+    @(190.1350 mm, 106.6750 mm): Segment of R704 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(190.1350 mm, 109.4150 mm): Segment of R704 on F.Silkscreen
+    @(196.0000 mm, 111.5000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(203.4050 mm, 111.2000 mm): Reference field of R601
+    @(204.0000 mm, 111.5000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(201.1350 mm, 108.9150 mm): Segment of R706 on F.Silkscreen
+    @(200.0000 mm, 108.4000 mm): PCB text 'USB' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(201.1350 mm, 108.5850 mm): Segment of R706 on F.Silkscreen
+    @(200.0000 mm, 108.4000 mm): PCB text 'USB' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(211.9650 mm, 114.2550 mm): Arc of D601 on F.Silkscreen
+    @(211.9650 mm, 116.7000 mm): Reference field of D602
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
     @(257.5550 mm, 99.4350 mm): Segment of J303 on F.Silkscreen
+    @(257.4250 mm, 100.8150 mm): PCB text 'AUXCK' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(257.5550 mm, 99.4350 mm): Segment of J303 on F.Silkscreen
@@ -404,100 +172,260 @@
     @(246.0000 mm, 97.2000 mm): PCB text 'GPS (antenna end ->)' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(252.2550 mm, 102.0850 mm): Segment of J303 on F.Silkscreen
     @(252.3850 mm, 103.3550 mm): PCB text 'AUXDA' on F.Silkscreen
+    @(252.2550 mm, 102.0850 mm): Segment of J303 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(252.3850 mm, 108.4350 mm): PCB text 'AZDA' on F.Silkscreen
     @(252.2550 mm, 102.0850 mm): Segment of J303 on F.Silkscreen
+    @(252.3850 mm, 108.4350 mm): PCB text 'AZDA' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(252.2550 mm, 102.0850 mm): Segment of J303 on F.Silkscreen
     @(252.3850 mm, 105.8950 mm): PCB text 'ALTDA' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(203.4050 mm, 121.5450 mm): Reference field of R602
-    @(203.4050 mm, 121.5450 mm): PCB text '1k' on F.Silkscreen
+    @(118.0750 mm, 102.5900 mm): Reference field of D103
+    @(112.5750 mm, 103.1750 mm): Segment of C110 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(196.0000 mm, 105.5000 mm): Segment on F.Silkscreen
-    @(196.6750 mm, 105.4150 mm): Segment of R701 on F.Silkscreen
+    @(118.0750 mm, 102.5900 mm): Reference field of D103
+    @(117.8150 mm, 103.1750 mm): Segment of C110 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(203.4050 mm, 111.2000 mm): Reference field of R601
-    @(204.0000 mm, 111.5000 mm): Segment on F.Silkscreen
+    @(112.9950 mm, 98.0450 mm): Footprint text of D103 (K)
+    @(117.8150 mm, 97.4150 mm): Segment of C102 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(215.6000 mm, 111.0000 mm): Segment on F.Silkscreen
-    @(203.4050 mm, 111.2000 mm): Reference field of R601
+    @(119.8350 mm, 126.3450 mm): Segment of J101 on F.Silkscreen
+    @(114.6300 mm, 126.5250 mm): Reference field of J101
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(211.9650 mm, 111.2000 mm): Reference field of D601
-    @(215.6000 mm, 111.0000 mm): Segment on F.Silkscreen
+    @(114.3750 mm, 87.7000 mm): Reference field of U101
+    @(105.1950 mm, 81.6750 mm): Rectangle of D102 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(200.0000 mm, 108.4000 mm): PCB text 'USB' on F.Silkscreen
-    @(201.1350 mm, 108.9150 mm): Segment of R706 on F.Silkscreen
+    @(115.1950 mm, 93.7000 mm): Reference field of C102
+    @(112.5750 mm, 93.1250 mm): Segment of U101 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(204.0000 mm, 105.5000 mm): Segment on F.Silkscreen
-    @(201.1350 mm, 108.9150 mm): Segment of R706 on F.Silkscreen
+    @(105.5100 mm, 87.7000 mm): Reference field of U102
+    @(105.1950 mm, 81.6750 mm): Rectangle of D102 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(196.0000 mm, 111.5000 mm): Segment on F.Silkscreen
-    @(190.1350 mm, 106.6750 mm): Segment of R704 on F.Silkscreen
+    @(105.5100 mm, 87.7000 mm): Reference field of U102
+    @(106.6650 mm, 81.6750 mm): Segment of D102 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(196.0000 mm, 111.5000 mm): Segment on F.Silkscreen
-    @(190.1350 mm, 109.4150 mm): Segment of R704 on F.Silkscreen
+    @(105.5100 mm, 87.7000 mm): Reference field of U102
+    @(106.7850 mm, 81.6750 mm): Segment of D102 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(204.0000 mm, 105.5000 mm): Segment on F.Silkscreen
-    @(201.1350 mm, 106.1750 mm): Segment of R706 on F.Silkscreen
+    @(109.8150 mm, 88.1900 mm): Reference field of D102
+    @(108.1650 mm, 88.7350 mm): Segment of U102 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(211.9650 mm, 116.7000 mm): Reference field of D602
-    @(211.9650 mm, 114.2550 mm): Arc of D601 on F.Silkscreen
+    @(109.8150 mm, 88.1900 mm): Reference field of D102
+    @(108.1650 mm, 99.0150 mm): Segment of U102 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(200.0000 mm, 108.4000 mm): PCB text 'USB' on F.Silkscreen
-    @(201.1350 mm, 108.5850 mm): Segment of R706 on F.Silkscreen
+    @(111.7700 mm, 71.1700 mm): Segment of J104 on F.Silkscreen
+    @(120.6600 mm, 71.2500 mm): PCB text 'ALERT' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(204.0000 mm, 105.5000 mm): Segment on F.Silkscreen
-    @(203.4050 mm, 111.2000 mm): Reference field of R601
+    @(111.7700 mm, 71.1700 mm): Segment of J104 on F.Silkscreen
+    @(123.2000 mm, 71.2500 mm): PCB text 'VBUS' on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(221.9050 mm, 87.5450 mm): PCB text '47k' on F.Silkscreen
-    @(221.9050 mm, 87.5450 mm): Reference field of R302
+    @(134.5000 mm, 54.2500 mm): PCB text '5V' on F.Silkscreen
+    @(134.5000 mm, 54.3800 mm): Segment of J501 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(221.9050 mm, 83.5450 mm): Reference field of R301
-    @(221.9050 mm, 83.5450 mm): PCB text '100R' on F.Silkscreen
+    @(132.1100 mm, 61.0450 mm): Reference field of R106
+    @(132.6850 mm, 62.7150 mm): Polygon of U103 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
-    @(219.7750 mm, 81.6300 mm): Reference field of Q301
-    @(218.6350 mm, 82.5050 mm): Segment of R301 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(145.9300 mm, 53.0000 mm): Reference field of J501
-    @(144.6600 mm, 53.0000 mm): PTH pad 5 [MDM_RXD] of J501
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(145.9300 mm, 53.0000 mm): Reference field of J501
-    @(147.2000 mm, 53.0000 mm): PTH pad 6 [MDM_RTS] of J501
+    @(132.1100 mm, 61.0450 mm): Reference field of R106
+    @(132.6850 mm, 62.4190 mm): Segment of U103 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(147.8925 mm, 98.2925 mm): Circle of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(148.5725 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+    @(148.6125 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+    @(148.6525 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+    @(148.6925 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(148.7325 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(148.7725 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(148.8925 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(148.8125 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(148.8525 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(148.9325 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+    @(148.9725 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+    @(149.0125 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+    @(149.0525 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(149.0925 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(149.1325 mm, 99.3325 mm): Segment of C109 on F.Silkscreen
+    @(150.3950 mm, 101.2000 mm): Reference field of Q104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(134.3850 mm, 93.4750 mm): Segment of J103 on F.Silkscreen
+    @(131.1950 mm, 94.2000 mm): Reference field of C104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(132.0250 mm, 91.3550 mm): Segment of J103 on F.Silkscreen
+    @(142.3000 mm, 91.4150 mm): Reference field of Q102
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(142.4250 mm, 83.4350 mm): Segment of J103 on F.Silkscreen
+    @(142.3000 mm, 91.4150 mm): Reference field of Q102
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(123.1950 mm, 93.7000 mm): Reference field of C103
+    @(125.3925 mm, 88.2925 mm): Circle of C101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(141.4050 mm, 57.6850 mm): Segment of U103 on F.Silkscreen
+    @(140.7000 mm, 61.5950 mm): Reference field of U104
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(145.2938 mm, 65.7000 mm): Reference field of C106
+    @(142.3450 mm, 65.8450 mm): Segment of U104 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(145.2938 mm, 65.7000 mm): Reference field of C106
+    @(154.6150 mm, 65.5150 mm): Segment of U104 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(135.7700 mm, 54.3800 mm): Segment of J501 on F.Silkscreen
+    @(154.8200 mm, 54.2500 mm): PCB text 'RESET' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(152.2800 mm, 54.2500 mm): PCB text 'PWRON' on F.Silkscreen
+    @(142.6750 mm, 57.6650 mm): Segment of U104 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(142.6750 mm, 57.6650 mm): Segment of U104 on F.Silkscreen
+    @(154.8200 mm, 54.2500 mm): PCB text 'RESET' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(154.6150 mm, 65.5150 mm): Segment of U104 on F.Silkscreen
+    @(151.7938 mm, 65.7000 mm): Reference field of C107
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(154.6150 mm, 57.6650 mm): Segment of U104 on F.Silkscreen
+    @(154.8200 mm, 54.2500 mm): PCB text 'RESET' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(164.2700 mm, 68.6300 mm): Segment of J402 on F.Silkscreen
+    @(166.2750 mm, 69.2000 mm): Reference field of Q502
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(164.2700 mm, 68.6300 mm): Segment of J402 on F.Silkscreen
+    @(174.9050 mm, 69.2000 mm): Reference field of R501
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(157.9750 mm, 74.6250 mm): Segment of Q501 on F.Silkscreen
+    @(161.9050 mm, 75.2000 mm): Reference field of R503
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(159.7750 mm, 72.7750 mm): Arc of Q501 on F.Silkscreen
+    @(161.9050 mm, 75.2000 mm): Reference field of R503
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(154.5050 mm, 87.8050 mm): Segment of Q103 on F.Silkscreen
+    @(144.6600 mm, 88.4500 mm): Reference field of J103
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(159.4650 mm, 92.7000 mm): Reference field of D701
+    @(162.2925 mm, 87.2925 mm): Circle of C501 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(116.6350 mm, 75.6750 mm): Segment of D101 on F.Silkscreen
+    @(118.0000 mm, 77.0000 mm): PCB text 'INA260' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(118.0000 mm, 77.0000 mm): PCB text 'INA260' on F.Silkscreen
+    @(116.7550 mm, 75.6750 mm): Segment of D101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(118.0000 mm, 77.0000 mm): PCB text 'INA260' on F.Silkscreen
+    @(116.8750 mm, 75.6750 mm): Segment of D101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(134.6850 mm, 82.1000 mm): PCB text 'TO VIN+' on F.Silkscreen
+    @(151.9550 mm, 81.8550 mm): Segment of F101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(118.0000 mm, 77.0000 mm): PCB text 'INA260' on F.Silkscreen
+    @(114.8350 mm, 77.1450 mm): Segment of D101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(151.9550 mm, 81.8550 mm): Segment of F101 on F.Silkscreen
+    @(139.7650 mm, 82.1000 mm): PCB text 'VIN-' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(137.0450 mm, 73.8900 mm): Reference field of U103
+    @(131.3350 mm, 75.2350 mm): Segment of F101 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(149.3950 mm, 82.2000 mm): Reference field of Q103
+    @(151.9550 mm, 81.8550 mm): Segment of F101 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(246.0000 mm, 97.2000 mm): PCB text 'GPS (antenna end ->)' on F.Silkscreen
     @(242.0950 mm, 97.5450 mm): PTH pad 1 [/hbx/HBX_CH6_5V] of R316
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(246.0000 mm, 97.2000 mm): PCB text 'GPS (antenna end ->)' on F.Silkscreen
-    @(249.7150 mm, 97.5450 mm): PTH pad 2 [/hbx/HBX_P3_AUX_DATA] of R316
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
     @(200.0000 mm, 108.4000 mm): PCB text 'USB' on F.Silkscreen
     @(200.5950 mm, 107.5450 mm): PTH pad 1 [GPS_EN] of R706
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(246.0000 mm, 97.2000 mm): PCB text 'GPS (antenna end ->)' on F.Silkscreen
+    @(249.7150 mm, 97.5450 mm): PTH pad 2 [/hbx/HBX_P3_AUX_DATA] of R316
 
 ** Found 0 unconnected pads **
 

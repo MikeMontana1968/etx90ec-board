@@ -13,7 +13,7 @@ over in KiCad before ordering.
 | Holes | 4 x M3 (3.2 mm NPTH, 7 mm keepout), 4 mm in from each corner |
 | Enclosure | IP65 ABS junction box 200 x 120 x 75 mm (see README, Form factor) |
 | Rules | JLCPCB 2-layer: 0.15 mm min track/space (fab can do 0.127), 0.3 mm min drill, 0.13 mm via ring, 0.3 mm copper to edge |
-| DRC | `drc.rpt`: 0 errors, 0 unconnected, schematic parity clean; 124 warnings, all silkscreen (text touching other outlines) plus one 'footprint differs from library' note for J601 |
+| DRC | `drc.rpt`: 0 errors, 0 unconnected, schematic parity clean; ~100 warnings, all silkscreen (text touching other outlines) plus one 'footprint differs from library' note for J601 |
 
 ## Layout
 
@@ -63,7 +63,11 @@ connection instead.
 - Title block, top right: project, designer, email, revision, date.
 - Connector labels: BATT 12V, 12V IN, SCOPE 12V, CAMERA, IMU, HANDBOX,
   HBX TO SCOPE, MODEM, GPS, RTC, INA260, SNIFF.
-- Values also on F.Fab, in `assembly-top.pdf`.
+- Values also on F.Fab, in `assembly-top.pdf`. Where a reference had no clear
+  spot on the silkscreen (about 17 tightly packed parts) it is on the assembly
+  drawing only.
+- Full silkscreen views: `board-top-silk.png` (render without parts) and
+  `board-top-silk.pdf` (flat copper + silkscreen).
 
 ## Footprint notes
 

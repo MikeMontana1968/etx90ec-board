@@ -8,6 +8,7 @@
   docs/board-top.png    3D render, top
   docs/board-bottom.png 3D render, bottom
   docs/board-iso.png    3D render, angled
+  docs/board-top-silk.png / .pdf  top without 3D models / flat copper + silkscreen
   docs/assembly-top.pdf assembly drawing (references on silk, values on fab)
 """
 import os
@@ -52,6 +53,17 @@ def main():
             "-o", os.path.join(DOCS, "board-%s.png" % side), PCB)
     run("pcb", "render", "--side", "top", "--quality", "high", "--perspective", "--rotate", "-50,0,25",
         "--zoom", "0.9", "-w", "2000", "-h", "1400", "-o", os.path.join(DOCS, "board-iso.png"), PCB)
+    # silkscreen views: a copy of the board without 3D models, and a flat PDF
+    import tempfile
+    bare = os.path.join(tempfile.gettempdir(), "etx_nomodels.kicad_pcb")
+    code = ("import pcbnew, sys; b = pcbnew.LoadBoard(sys.argv[1]); "
+            "[fp.Models().clear() for fp in b.GetFootprints()]; b.Save(sys.argv[2])")
+    subprocess.run([os.path.join(KICAD_BIN, "python.exe"), "-c", code, PCB, bare],
+                   capture_output=True, text=True)
+    run("pcb", "render", "--side", "top", "--quality", "high", "--zoom", "1.35", "-w", "2400", "-h", "1300",
+        "-o", os.path.join(DOCS, "board-top-silk.png"), bare)
+    run("pcb", "export", "pdf", "--layers", "F.Cu,F.Mask,F.Silkscreen,Edge.Cuts", "--mode-single",
+        "-o", os.path.join(DOCS, "board-top-silk.pdf"), PCB)
     run("pcb", "export", "pdf", "--layers", "F.Fab,F.Silkscreen,Edge.Cuts", "--mode-single",
         "--include-border-title", "-o", os.path.join(DOCS, "assembly-top.pdf"), PCB)
     print("wrote", z)
