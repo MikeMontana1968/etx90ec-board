@@ -53,21 +53,15 @@ Two premade cables, bought rather than built (listed under "Cables" in
 | Cable | From -> to | Buy |
 |---|---|---|
 | HBX link | J301 "TO SCOPE (HBX)" -> ETX HBX port | 4 ft (1.2 m) Cat5e or Cat6 Ethernet patch cable, standard **straight-through** (T568B both ends), **not crossover**. It carries +12 V from the scope on pin 1. |
-| Scope power | J105 "SCOPE 12V OUT" -> ETX power jack | 4 ft DC cable, 5.5 mm male to 5.5 mm male barrel, 18 AWG or heavier. **TODO:** inner pin (2.1 vs 2.5 mm) and polarity unconfirmed; default 5.5x2.1 centre positive. |
+| Scope power | J105 "SCOPE 12V OUT" -> ETX power jack | 4 ft DC cable, 5.5 mm male to 5.5 mm male barrel, 18 AWG or heavier. Default 5.5x2.1 centre positive; inner pin and polarity to verify on the scope (below). |
 
 The stock #497 handbox, if used, plugs into J302 "TO #497 HANDBOX" with its
 own cable.
 
 ## Open items
 
-- **HBX pinout:** now taken from three public sources that agree (Weasner
-  #492 repair notes, the LX90 HBX diagram, EQMOD-ETX): 1 +12V, 2/3 AUX clk/data,
-  4/5 Alt clk/data, 6/7 Az clk/data, 8 GND. See docs/hbx-pinout.md. Still to
-  confirm on your scope with a meter on the sniff header before first connection.
-- **ETX power jack:** the EC base takes a 5.5 mm plug at 12 V, but the inner
-  pin size (2.1 vs 2.5 mm) and polarity are unconfirmed. J105 and the scope
-  power cable default to 5.5x2.1 centre positive; change both to match once
-  measured.
+- **HBX pinout:** from three public sources that agree (docs/hbx-pinout.md);
+  checks on a real scope are listed below.
 - **Modem:** undecided. SparkFun's SARA-R5 and LTE Stick LARA-R6 boards are
   both retired, so the board carries a generic header and the choice waits
   until the rest is proven (docs/modem.md). +5 V budget: TSR 2-2450 (2 A) minus
@@ -75,6 +69,23 @@ own cable.
 - Breakout socket pin orders, the 2.5 mm jack footprint, the fuse-holder
   footprint and the LVD thresholds are TODOs (see docs/erc-notes.md).
 - 2N7000 at 3.3 V gate drive is marginal (Vgs(th) up to 3 V): bench-verify.
+
+## Verify on the scope when it arrives
+
+There is no ETX-90EC on hand yet, so these are unchecked; the board keeps its
+defaults until then:
+
+- **Power jack:** inner pin size (2.1 vs 2.5 mm) and polarity. J105 and the
+  scope power cable default to 5.5x2.1 centre positive; change both to match.
+- **HBX power and pin order:** with the scope powered, pin 1 to pin 8 on the
+  J303 sniff header should read about +12 V; check the pin order against the
+  published pinout (docs/hbx-pinout.md) before driving the bus.
+- **HBX bus levels and timing:** capture a stock #497 talking to the scope with
+  a logic analyzer on J303 (clock/data idle levels, edge rates, bit timing).
+- **Scope current draw:** measure while tracking and while slewing (power
+  budget currently guesses 0.3 A tracking / 1 A slewing).
+- **Charging voltage:** confirm the scope's 12 V input tolerates ~14.8 V while
+  the battery is charging (J105 passes the battery voltage through).
 
 ## Repository layout
 

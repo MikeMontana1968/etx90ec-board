@@ -7,8 +7,8 @@ ERC clean means the drawing is self-consistent (every pin connected or marked
 no-connect, power nets driven, no label clashes). It does **not** mean the
 circuit is right. Known open points that ERC cannot see:
 
-- HBX pin mapping is from public sources (docs/hbx-pinout.md), not yet
-  metered on this scope.
+- HBX pin mapping is from public sources (docs/hbx-pinout.md); see
+  "Verify on the scope" below.
 - Breakout socket pin orders (INA260, Ultimate GPS, DS3231) and the generic
   modem header are listed by function, not yet matched to the breakouts' silkscreens.
 - J601 (2.5 mm TRS, Same Sky SJ1-2503A) has no footprint yet.
@@ -22,3 +22,20 @@ circuit is right. Known open points that ERC cannot see:
   Confirm against the symbol graphic before layout.
 - Ignored-check list in the report is KiCad's default (single global label,
   four-way junctions, SPICE, footprint filters).
+
+## Verify on the scope when it arrives
+
+There is no ETX-90EC on hand yet, so these are unchecked; the board keeps its
+defaults until then:
+
+- **Power jack:** inner pin size (2.1 vs 2.5 mm) and polarity. J105 and the
+  scope power cable default to 5.5x2.1 centre positive; change both to match.
+- **HBX power and pin order:** with the scope powered, pin 1 to pin 8 on the
+  J303 sniff header should read about +12 V; check the pin order against the
+  published pinout (docs/hbx-pinout.md) before driving the bus.
+- **HBX bus levels and timing:** capture a stock #497 talking to the scope with
+  a logic analyzer on J303 (clock/data idle levels, edge rates, bit timing).
+- **Scope current draw:** measure while tracking and while slewing (power
+  budget currently guesses 0.3 A tracking / 1 A slewing).
+- **Charging voltage:** confirm the scope's 12 V input tolerates ~14.8 V while
+  the battery is charging (J105 passes the battery voltage through).
