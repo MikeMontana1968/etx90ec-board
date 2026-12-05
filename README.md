@@ -49,16 +49,18 @@ I2C bus on GPIO21/22: MCP23017 0x20, OLED 0x3C, INA260 0x40, DS3231 0x68. IMU bu
 
 ## Form factor and enclosure
 
-- **PCB:** 165 x 85 mm, 2 layers, 1.6 mm, 1 oz, four M3 holes 4 mm in from
-  the corners. Sized for a generic **IP65 ABS junction box, 200 x 120 x 75 mm
+- **PCB:** 165 x 85 mm, 2 layers, 1.6 mm, 1 oz, four 1/4-20 clearance
+  holes (6.6 mm, unplated), centres 10 mm in from each edge, with a 10 mm
+  radius washer keepout (no copper or parts) on both sides. Sized for a generic **IP65 ABS junction box, 200 x 120 x 75 mm
   outside, with fixed ears** (Amazon), leaving about 0.5 in around the board
   inside (~3 mm walls assumed; 165 x 85 leaves margin for tapered walls and
   the lid-screw corner posts).
-- **Mounting (TODO: measure the box):** the internal boss positions are not
-  known. Either the board holes get moved to match the bosses, or the board
-  sits on M3 standoffs screwed into the box floor.
+- **Mounting:** four 1/4-20 bolts with standard 1/4 in SAE flat washers
+  (18.8 mm OD) and 7/16 in nuts, through the board into the box floor (drill
+  the floor) or onto 1/4-20 standoffs. The box's own bosses were not measured,
+  so the holes are not matched to them.
 - **Height:** inside depth is ~69 mm less the lid. The tallest stack is
-  ~37 mm above the floor: 10 mm standoff + 1.6 mm board + ~25 mm for a TO-220
+  ~37 mm above the floor: 10 mm spacer + 1.6 mm board + ~25 mm for a TO-220
   with a clip heatsink. The devkit and GPS on sockets reach ~16 mm above the
   board, the RJ-45s ~14 mm. That leaves ~25 mm or more for cables.
 - **Edges:** every cabled connector is on one long edge, facing out: BATT
@@ -73,7 +75,7 @@ I2C bus on GPIO21/22: MCP23017 0x20, OLED 0x3C, INA260 0x40, DS3231 0x68. IMU bu
 - **Wall parts** (under "Enclosure" in `bom/amazon-kits.md`): 2 x IP67 RJ-45
   bulkhead couplers + short patch cables, 2 x IP67 panel DC jacks + 5.5x2.1
   plug pigtails, 2 x u.FL-to-SMA bulkhead pigtails (GPS, modem), 3 x cable
-  glands (battery, camera, IMU leads), 4 x M3 standoffs.
+  glands (battery, camera, IMU leads), 4 x 1/4-20 bolts, washers, nuts and spacers.
 
 ## Wiring to the scope
 
@@ -97,7 +99,7 @@ own cable.
   until the rest is proven (docs/modem.md). +5 V budget: TSR 2-2450 (2 A) minus
   ~0.3 A for devkit + GPS leaves ~1.7 A for the modem.
 - Breakout socket pin orders and the LVD thresholds are TODOs (see docs/erc-notes.md).
-- Box mounting bosses not yet measured (see Form factor).
+- Board mounts with four 1/4-20 bolts; the box's internal bosses are not used (see Form factor).
 - 2N7000 at 3.3 V gate drive is marginal (Vgs(th) up to 3 V): bench-verify.
 
 ## Verify on the scope when it arrives

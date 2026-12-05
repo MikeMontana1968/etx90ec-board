@@ -10,11 +10,11 @@ Buy one assortment per heading; check the kit contains every value listed.
 | IP67 panel-mount 5.5 x 2.1 mm DC jack with short leads (12 V in, scope out) | 2 | (enclosure) |
 | 5.5 x 2.1 mm DC plug pigtail, 18 AWG (bulkhead lugs to board jack) | 2 | (enclosure) |
 | IP65 ABS junction box 200x120x75 mm with fixed ears, black | 1 | (enclosure) |
+| 1/4-20 bolt + 1/4 in SAE flat washers + 7/16 in nut + 10 mm spacer (board to box floor) | 4 | (enclosure) |
 | clear acrylic or polycarbonate pane ~40 x 30 mm, sealed with silicone over a cutout | 1 | (enclosure) |
 | IP67 RJ-45 (8P8C) panel-mount bulkhead coupler, straight-through | 2 | (enclosure) |
 | u.FL (IPEX) to SMA female bulkhead pigtail, ~15 cm (GPS, modem antennas) | 2 | (enclosure) |
 | RJ-45 Cat5e/Cat6 patch cable 0.15-0.3 m, straight-through (bulkhead to board) | 2 | (enclosure) |
-| M3 x 10 mm nylon or brass standoff + screws (to the box floor or its bosses) | 4 | (enclosure) |
 
 ## Cables
 

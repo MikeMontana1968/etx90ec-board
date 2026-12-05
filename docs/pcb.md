@@ -10,25 +10,29 @@ over in KiCad before ordering.
 | | |
 |---|---|
 | Size | 165 x 85 mm, 2 layers, 1.6 mm FR-4, 1 oz copper |
-| Holes | 4 x M3 (3.2 mm NPTH, 7 mm keepout), 4 mm in from each corner |
+| Holes | 4 x 1/4-20 clearance, 6.6 mm NPTH, centres 10 mm in from each edge: (10, 10), (155, 10), (10, 75), (155, 75) mm from the top-left corner |
+| Washer keepout | 10 mm radius around each hole on both layers: no tracks, vias, pour, parts or silkscreen (1/4 in SAE washer is 18.8 mm OD, 7/16 in nut) |
 | Enclosure | IP65 ABS junction box 200 x 120 x 75 mm (see README, Form factor) |
 | Rules | JLCPCB 2-layer: 0.15 mm min track/space (fab can do 0.127), 0.3 mm min drill, 0.13 mm via ring, 0.3 mm copper to edge |
-| DRC | `drc.rpt`: 0 errors, 0 unconnected, schematic parity clean; ~100 warnings, all silkscreen (text touching other outlines) plus one 'footprint differs from library' note for J601 |
+| DRC | `drc.rpt`: 0 errors, 0 unconnected, schematic parity clean; ~155 warnings, all silkscreen (text touching other outlines) plus one 'footprint differs from library' note for J601 |
 
 ## Layout
 
 - **Bottom long edge, all cabled connectors facing out** (left to right):
   BATT screw terminal, 12V IN barrel, SCOPE 12V OUT barrel, CAMERA 3.5 mm,
   IMU socket, HANDBOX RJ-45, HBX TO SCOPE RJ-45.
-- **Left end:** power: fuse, reverse-polarity FET, TVS, LVD, Traco regulators,
-  scope switch, INA260 socket (resistors underneath the module).
+- **Left end:** modem header J501 down the left edge under the top-left hole;
+  power: fuse, reverse-polarity FET, TVS, LVD, scope switch.
+- **Top edge, left of the devkit:** INA260 socket (LVD resistors underneath the
+  module), Traco regulators, RTC socket.
 - **Centre:** ESP32 devkit sockets, OLED up, USB toward the connector edge;
   the MCP23017 (DIP-28) and its resistors sit under the devkit.
-- **Right end:** title block top right with the I2C and IOX spare headers
-  under it; GPS socket below (module extends right over the HBX resistors,
+- **Right end:** title block top right (left of the hole) with the IOX spare
+  headers under it and the I2C header down beside the GPS socket; GPS socket below (module extends right over the HBX resistors,
   antenna lead toward the right wall); HBX shifters and the 2x5 sniff header
   beside the RJ-45s.
-- **Top edge:** modem header J501 and the RTC socket.
+- **Corners:** the four 1/4-20 holes and their 10 mm washer keepouts; the
+  bottom-edge connectors all sit between the two bottom holes (x 20 to 145).
 
 Plug-in modules stand ~8.5 mm above the board on sockets. Only low parts
 (axial resistors, DO-41 diodes, DIPs, disc capacitors, headers) are placed
@@ -55,12 +59,16 @@ connection instead.
 
 - Values inside the resistor and capacitor outlines (47k, 100n, 470u...),
   references next to each part, all text 1.0 mm / 0.15 mm or larger.
+- Part numbers inside the transistor, IC and regulator outlines (2N7000,
+  IRF4905, TL431, LM393, PC817, MCP23017, TSR2-2450, TSR1-2433), 1.0 mm text
+  where it fits and 0.8 mm / 0.12 mm otherwise, kept off the pads.
 - Pin names beside the headers and sockets where they fit (modem, I2C, IMU,
   GPS, RTC, INA260, IOX, sniff header). The devkit sockets are covered by the
   module: their pins are in docs/pinmap.md.
 - +12V / GND on the battery terminal, "+CTR GND=SLV" on both barrel jacks.
 - Devkit outline with its USB connector drawn, so it only goes in one way.
 - Title block, top right: project, designer, email, revision, date.
+- "4x 1/4-20" by the bottom-left hole. Nothing printed inside the washer keepouts.
 - Connector labels: BATT 12V, 12V IN, SCOPE 12V, CAMERA, IMU, HANDBOX,
   HBX TO SCOPE, MODEM, GPS, RTC, INA260, SNIFF.
 - Values also on F.Fab, in `assembly-top.pdf`. Where a reference had no clear

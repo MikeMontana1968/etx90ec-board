@@ -42,8 +42,9 @@ REV = "A"
 DATE = "2026-12-05"
 W, H = 165.0, 85.0           # board size, mm (IP65 ABS box 200 x 120 x 75 mm, ~0.5 in clearance)
 OX, OY = 100.0, 50.0         # where the board sits on the KiCad page
-HOLE_IN = 4.0                # M3 hole centres, mm in from each edge
-HOLE_KEEP = 3.5              # keepout radius around each hole (courtyard of the footprint)
+HOLE_IN = 10.0               # 1/4-20 hole centres, mm in from each edge (washer stays on the board)
+HOLE_DRILL = 6.6             # 1/4-20 clearance, NPTH
+HOLE_KEEP = 10.0             # no copper, parts or silk within this radius (1/4 in SAE washer 18.8 mm OD, 7/16 nut)
 GAP = 0.8                    # courtyard-to-courtyard gap used by the packer
 
 # ---------------------------------------------------------------- net classes
@@ -65,7 +66,7 @@ DEFAULT_TRACK, DEFAULT_CLEAR = 0.3, 0.25
 MODULES = {
     "DEVKIT": (84.4, 3.0, 115.6, 61.0),     # ideaspark ESP32 + OLED, ~31 x 58, USB toward the bottom edge
     "GPS": (128.5, 20.5, 164.0, 46.0),      # Adafruit Ultimate GPS #746, 35.5 x 25.5, antenna end to the right
-    "INA260": (9.0, 1.0, 31.9, 23.9),       # Adafruit INA260 #4226, 22.9 x 22.9
+    "INA260": (20.5, 0.6, 43.4, 23.5),      # Adafruit INA260 #4226, 22.9 x 22.9
     "RTC": (60.0, 1.0, 82.9, 18.8),         # Adafruit DS3231 #3013, 22.9 x 17.8
 }
 LOW_PREFIX = ("R",)
@@ -112,41 +113,44 @@ def read_netlist():
 # Fixed parts: ref -> (anchor, x, y, rot). anchor "o" = footprint origin (pin 1);
 # "tl"/"bl"/"tr"/"br" = that corner of the rotated courtyard.
 FIXED = {
-    # cabled connectors, all on the bottom long edge, openings facing +y (out)
-    "J101": ("bl", 9.0, H - 0.3, 180),     # 12V BATT screw terminal (wire entry out)
-    "J102": ("bl", 23.5, H - 0.3, 0),      # 12V IN barrel
-    "J105": ("bl", 39.0, H - 0.3, 0),      # SCOPE 12V OUT barrel
-    "J601": ("bl", 57.0, H - 0.3, 0),      # CAMERA 3.5 mm TRS
-    "J704": ("bl", 73.0, H - 0.3, 90),     # IMU socket (right-angle)
-    "J302": ("bl", 119.0, H - 0.3, 0),     # TO #497 HANDBOX (RJ-45)
-    "J301": ("bl", 138.5, H - 0.3, 0),     # TO SCOPE (HBX)
+    # cabled connectors, all on the bottom long edge, openings facing +y (out),
+    # between the two bottom 1/4-20 hole keepouts (x 20..145)
+    "J101": ("bl", 20.5, H - 0.3, 180),    # 12V BATT screw terminal (wire entry out)
+    "J102": ("bl", 32.5, H - 0.3, 0),      # 12V IN barrel
+    "J105": ("bl", 45.3, H - 0.3, 0),      # SCOPE 12V OUT barrel
+    "J601": ("bl", 58.0, H - 0.3, 0),      # CAMERA 3.5 mm TRS
+    "J704": ("bl", 71.3, H - 0.3, 90),     # IMU socket (right-angle)
+    "J302": ("bl", 110.3, H - 0.3, 0),     # TO #497 HANDBOX (RJ-45)
+    "J301": ("bl", 128.2, H - 0.3, 0),     # TO SCOPE (HBX)
     # sockets (origin = pin 1)
     "J201": ("o", 86.03, 14.0, 0),         # devkit left row, EN at the top, USB toward the connector edge
     "J202": ("o", 113.97, 14.0, 0),        # 27.94 mm to the right
     "J401": ("o", 130.5, 22.0, 0),         # GPS: row along y, module to the right, antenna end at the right
-    "J104": ("o", 10.5, 22.5, 90),         # INA260: row along x, module above it
+    "J104": ("o", 22.0, 22.1, 90),         # INA260: row along x, module above it
     "J402": ("o", 63.0, 17.3, 90),         # RTC: row along x, module above it
     # headers
-    "J501": ("o", 34.5, 3.0, 90),          # MODEM 1x10 along the top edge
-    "J703": ("o", 120.5, 18.0, 90),        # I2C 1x04 (Qwiic order), under the title block
-    "J701": ("o", 133.0, 18.0, 90),        # IOX spare 1x08
-    "J702": ("o", 155.0, 18.0, 90),        # IOX spare power 1x02
+    "J501": ("o", 2.5, 23.0, 0),           # MODEM 1x10 down the left edge, under the top-left hole
+    "J701": ("o", 118.5, 18.0, 90),        # IOX spare 1x08, under the title block
+    "J702": ("o", 141.5, 18.0, 90),        # IOX spare power 1x02
+    "J703": ("o", 118.5, 23.5, 0),         # I2C 1x04 (Qwiic order), down beside the GPS socket
     "J303": ("tr", W - 7.0, 49.0, 0),      # HBX SNIFF 2x5 by the RJ-45s (room for pin names)
 }
 
 # Packed groups: (name, mode, [rects], refs) -- mode "rows" fills left to right, "cols" top to bottom
 GROUPS = [
-    ("protect", "rows", [(0.6, 25.0, 57.0, 66.5)],
+    ("protect", "rows", [(9.5, 20.5, 57.0, 66.5), (0.6, 48.0, 57.0, 66.5)],
      ["F101", "Q101", "D102", "C101", "J103", "D101", "Q103", "U102", "U101", "Q102",
       "C102", "C103", "C104", "C105"]),
-    ("rails", "rows", [(32.5, 7.5, 59.5, 24.5), (0.6, 25.0, 57.0, 66.5)],
+    ("rails", "rows", [(44.0, 0.6, 60.0, 24.5), (9.5, 20.5, 57.0, 66.5), (0.6, 48.0, 57.0, 66.5)],
      ["U103", "U104", "C106", "C107", "C108", "C109", "D103"]),
-    ("lvd_r", "rows", [(9.5, 1.5, 31.5, 20.0), (60.5, 1.5, 82.5, 15.5), (0.6, 25.0, 57.0, 66.5)],
+    ("lvd_r", "rows", [(21.0, 1.0, 43.0, 20.0), (60.5, 1.5, 82.5, 15.5), (9.5, 20.5, 57.0, 66.5),
+                       (0.6, 48.0, 57.0, 66.5)],
      ["R101", "R102", "R103", "R104", "R105", "R106", "R107", "R108", "R109", "R110", "R111", "R112"]),
-    ("scope", "rows", [(0.6, 25.0, 57.0, 70.0), (57.0, 20.0, 84.0, 70.0)], ["Q104", "Q105", "F102", "C110"]),
+    ("scope", "rows", [(9.5, 20.5, 57.0, 70.0), (0.6, 48.0, 57.0, 70.0), (57.0, 20.0, 84.0, 70.0)],
+     ["Q104", "Q105", "F102", "C110"]),
     ("modem", "rows", [(57.0, 20.0, 84.0, 70.0)],
      ["Q501", "Q502", "R501", "R502", "R503", "C502", "C501"]),
-    ("shutter", "rows", [(85.0, 62.0, 118.0, H - 0.3), (57.0, 20.0, 84.0, 70.0)],
+    ("shutter", "rows", [(83.0, 62.0, 110.0, H - 0.3), (57.0, 20.0, 84.0, 70.0)],
      ["U601", "U602", "R601", "R604", "R602", "R605", "R603", "R606", "D601", "D602"]),
     ("io", "cols", [(88.5, 15.0, 111.5, 60.5), (57.0, 20.0, 84.0, 70.0)],
      ["U701", "R701", "R704", "R705", "R706", "R702", "R703", "R707", "R401", "R708", "R709", "C701", "D701"]),
@@ -157,19 +161,20 @@ GROUPS = [
 ]
 ROT = {"U601": 90, "U602": 90}
 SILK = [  # (text, x, y, size, rot)
-    ("BATT 12V", 14.6, 71.0, 1.2, 0),
-    ("12V IN", 29.5, 68.5, 1.2, 0),
-    ("SCOPE 12V", 45.0, 68.5, 1.2, 0),
-    ("CAMERA", 63.3, 69.0, 1.2, 0),
-    ("IMU", 78.6, 71.5, 1.2, 0),
-    ("HANDBOX", 127.2, 65.8, 1.2, 0),
-    ("HBX TO SCOPE", 146.7, 65.8, 1.2, 0),
-    ("MODEM", 46.0, 6.0, 1.2, 0),
+    ("BATT 12V", 26.1, 71.0, 1.2, 0),
+    ("12V IN", 38.5, 68.5, 1.2, 0),
+    ("SCOPE 12V", 51.3, 68.5, 1.2, 0),
+    ("CAMERA", 64.3, 69.0, 1.2, 0),
+    ("IMU", 76.9, 71.5, 1.2, 0),
+    ("HANDBOX", 118.5, 65.8, 1.2, 0),
+    ("HBX TO SCOPE", 136.4, 65.8, 1.2, 0),
+    ("MODEM", 5.0, 48.5, 1.2, 0),
     ("GPS (antenna end ->)", 146.0, 47.2, 1.0, 0),
     ("RTC", 71.0, 19.8, 1.0, 0),
-    ("INA260", 20.0, 25.0, 1.0, 0),
+    ("INA260", 32.0, 25.0, 1.0, 0),
     ("ESP32 DEVKIT - OLED UP, USB DOWN", 100.0, 11.5, 1.0, 0),
     ("SNIFF", W - 9.5, 47.5, 1.0, 0),
+    ("4x 1/4-20", 10.0, 63.6, 1.0, 0),
 ]
 
 
@@ -215,6 +220,16 @@ def hole_box(c):
     return (c[0] - HOLE_KEEP, c[1] - HOLE_KEEP, c[0] + HOLE_KEEP, c[1] + HOLE_KEEP)
 
 
+def hits_hole(r, margin=0.0):
+    """True if rect r comes within the washer keepout circle of any hole."""
+    for cx, cy in holes():
+        dx = max(r[0] - cx, 0, cx - r[2])
+        dy = max(r[1] - cy, 0, cy - r[3])
+        if math.hypot(dx, dy) < HOLE_KEEP + margin:
+            return True
+    return False
+
+
 PARK = [W + 5.0, 0.0]
 
 
@@ -248,7 +263,7 @@ def pack(fps, groups, taken, errs, step=0.5):
                 for i, j in order:
                     x, y = gx0 + i * step, gy0 + j * step
                     cand = (x, y, x + w, y + h)
-                    if any(overlap(cand, t, GAP) for t in taken):
+                    if any(overlap(cand, t, GAP) for t in taken) or hits_hole(cand, 0.3):
                         continue
                     if not low and any(overlap(cand, module_inner(m)) for m in MODULES.values()):
                         continue
@@ -271,9 +286,8 @@ def check(fps):
     for i, (ra, a) in enumerate(items):
         if a[0] < 0.2 or a[1] < 0.2 or a[2] > W - 0.2 or a[3] > H - 0.2:
             errs.append("%s courtyard leaves the board %s" % (ra, tuple(round(v, 2) for v in a)))
-        for hc in holes():
-            if not ra.startswith("H") and overlap(a, hole_box(hc)):
-                errs.append("%s hits the hole keepout at %s" % (ra, hc))
+        if not ra.startswith("H") and hits_hole(a):
+            errs.append("%s hits a 1/4-20 hole keepout" % ra)
         for rb, b in items[i + 1:]:
             if overlap(a, b):
                 errs.append("%s overlaps %s" % (ra, rb))
@@ -388,9 +402,12 @@ def build():
 
     # mounting holes (board-only, not in the BOM)
     for i, (x, y) in enumerate(holes(), 1):
-        h = load_fp("MountingHole:MountingHole_3.2mm_M3")
+        h = load_fp("MountingHole:MountingHole_6.5mm")
+        for pad in h.Pads():               # 1/4-20 clearance
+            pad.SetDrillSize(pcbnew.VECTOR2I(mm(HOLE_DRILL), mm(HOLE_DRILL)))
+            pad.SetSize(pcbnew.F_Cu, pcbnew.VECTOR2I(mm(HOLE_DRILL), mm(HOLE_DRILL)))
         h.SetReference("H%d" % i)
-        h.SetValue("M3")
+        h.SetValue("1/4-20")
         h.SetPosition(V(x, y))
         h.SetBoardOnly(True)
         h.SetExcludedFromBOM(True)
@@ -400,7 +417,8 @@ def build():
         fps["H%d" % i] = h
 
     # placement
-    taken = [hole_box(c) for c in holes()]
+    taken = []
+    add_keepouts(board)
     for ref, (anchor, x, y, rot) in FIXED.items():
         put(fps[ref], x, y, rot, anchor)
         taken.append(cbox(fps[ref]))
@@ -448,7 +466,7 @@ def nudge_free(t, fps, x, y):
             tb = _bb(t)
             if tb[0] < 0.3 or tb[1] < 0.3 or tb[2] > W - 0.3 or tb[3] > H - 0.3:
                 continue
-            if not any(overlap(tb, q, 0.2) for q in pads + refs):
+            if not any(overlap(tb, q, 0.2) for q in pads + refs) and not hits_hole(tb, 0.2):
                 SILK_TAKEN.append(tb)
                 return
     t.SetPosition(V(x, y))
@@ -468,9 +486,12 @@ PIN_NAMES = {
 # connectors that get pin names (devkit sockets are covered by the module: names are in pinmap.md)
 LABEL_PINS = ("J104", "J303", "J401", "J402", "J501", "J701", "J702", "J703", "J704")
 SHORT_VAL = {"Device:R": True}
+PART_NO = [("2N7000", "2N7000"), ("2N3904", "2N3904"), ("IRF4905", "IRF4905"), ("TL431", "TL431"),
+           ("LM393", "LM393"), ("PC817", "PC817"), ("MCP23017", "MCP23017"),
+           ("TSR 2-2450", "TSR2-2450"), ("TSR 1-2433", "TSR1-2433")]
 TITLE = [("Project", "ETX-90EC controller"), ("Designer", "Mike Montana"),
          ("Email", "mikemontana@gmail.com"), ("Rev", "v0.1 (A)"), ("Date", DATE)]
-TITLE_BOX = (121.0, 1.0, 156.5, 15.5)    # top right, clear of the M3 hole keepout
+TITLE_BOX = (116.3, 1.0, 144.6, 15.5)    # top right, left of the top-right hole keepout
 
 
 def _text(board, s, x, y, size=1.0, layer=None, ang=0, just=None):
@@ -518,7 +539,7 @@ def silkscreen(board, fps):
     def free(tb, gap=0.15):
         if tb[0] < 0.3 or tb[1] < 0.3 or tb[2] > W - 0.3 or tb[3] > H - 0.3:
             return False
-        return not any(overlap(tb, q, gap) for q in pads) and not any(overlap(tb, q, 0.1) for q in taken)
+        return not any(overlap(tb, q, gap) for q in pads) and not any(overlap(tb, q, 0.1) for q in taken)                and not hits_hole(tb, 0.2)
 
     # 1. values inside passive bodies (R, C, CP), 1.0 mm text
     for ref, fp in fps.items():
@@ -533,6 +554,37 @@ def silkscreen(board, fps):
             if free(tb, 0.1):
                 board.Add(t)
                 taken.append(tb)
+
+    # 1b. part numbers inside transistor / IC / regulator outlines
+    for ref, fp in sorted(fps.items()):
+        if ref[0] not in "QU":
+            continue
+        val = fp.GetValue()
+        pn = next((v for k, v in PART_NO if k in val), None)
+        if not pn:
+            continue
+        x0, y0, x1, y1 = cbox(fp)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        ang = 90 if (y1 - y0) > 1.3 * (x1 - x0) else 0
+        done = False
+        for size in (1.0, 0.8):
+            for dx, dy in ((0, 0), (0, -0.8), (0, 0.8), (0, -1.6), (0, 1.6), (-0.8, 0), (0.8, 0),
+                           (0, -2.4), (0, 2.4)):
+                if ang:
+                    dx, dy = dy, dx
+                t = _text(board, pn, cx + dx, cy + dy, size=size, ang=ang)
+                if size < 1.0:
+                    t.SetTextThickness(mm(0.12))
+                tb = _bb(t)
+                if tb[0] >= x0 - 0.3 and tb[2] <= x1 + 0.3 and tb[1] >= y0 - 0.3 and tb[3] <= y1 + 0.3                         and free(tb, 0.15):
+                    board.Add(t)
+                    taken.append(tb)
+                    done = True
+                    break
+            if done:
+                break
+        if not done:
+            print("no room for part number on", ref)
 
     # 2. pin names next to header / socket / terminal pins
     for ref in LABEL_PINS:
@@ -628,7 +680,7 @@ def silkscreen(board, fps):
     bx0, by0, bx1, by1 = TITLE_BOX
     _rect(board, bx0, by0, bx1, by1, w=0.2)
     rh = (by1 - by0) / len(TITLE)
-    split = bx0 + 9.0
+    split = bx0 + 7.6
     _line(board, split, by0, split, by1)
     for i, (k, v) in enumerate(TITLE):
         yy = by0 + rh * (i + 0.5)
@@ -669,6 +721,28 @@ def place_refs(board, fps):
         r.SetTextAngleDegrees(best[0])
         r.SetPosition(V(best[1], best[2]))
         taken.append(_bb(r))
+
+
+def add_keepouts(board):
+    """Washer keepout around each 1/4-20 hole: no tracks, vias, pads, pour or parts, both layers."""
+    for cx, cy in holes():
+        z = pcbnew.ZONE(board)
+        z.SetIsRuleArea(True)
+        z.SetLayerSet(pcbnew.LSET.AllCuMask())
+        z.SetDoNotAllowTracks(True)
+        z.SetDoNotAllowVias(True)
+        z.SetDoNotAllowPads(False)
+        z.SetDoNotAllowZoneFills(True)
+        z.SetDoNotAllowFootprints(False)
+        z.SetZoneName("washer keepout")
+        ol = z.Outline()
+        ol.NewOutline()
+        n = 48
+        for k in range(n):
+            a = 2 * math.pi * k / n
+            ol.Append(mm(OX + cx + HOLE_KEEP * math.cos(a) / math.cos(math.pi / n)),
+                      mm(OY + cy + HOLE_KEEP * math.sin(a) / math.cos(math.pi / n)))
+        board.Add(z)
 
 
 def add_zones(board):

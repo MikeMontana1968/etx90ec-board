@@ -79,7 +79,7 @@ EXTRA_LINES += [
     _encl(1, "Enclosure", "IP65 ABS junction box 200x120x75 mm with fixed ears, black", "Amazon"),
     _encl(1, "OLED window", "clear acrylic or polycarbonate pane ~40 x 30 mm, sealed with silicone over a cutout",
           "Amazon"),
-    _encl(4, "Standoff", "M3 x 10 mm nylon or brass standoff + screws (to the box floor or its bosses)", "Amazon"),
+    _encl(4, "Mounting bolt", "1/4-20 bolt + 1/4 in SAE flat washers + 7/16 in nut + 10 mm spacer (board to box floor)", "Amazon"),
     _encl(2, "RJ-45 bulkhead", "IP67 RJ-45 (8P8C) panel-mount bulkhead coupler, straight-through",
           "Amazon"),
     _encl(2, "DC bulkhead", "IP67 panel-mount 5.5 x 2.1 mm DC jack with short leads (12 V in, scope out)",
