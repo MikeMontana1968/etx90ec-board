@@ -5,7 +5,7 @@
 	(uuid "a7700a69-4f93-5495-91b5-836251db4429")
 	(paper "A3")
 	(title_block
-		(title "Camera remote: 2.5 mm TRS (Canon 70D), opto-isolated")
+		(title "Camera remote: 3.5 mm TRS jack (cable to Canon E3 2.5 mm), opto-isolated")
 		(date "2026-12-05")
 		(rev "v0 draft")
 		(company "etx90ec-board")
@@ -941,7 +941,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "CAMERA 2.5mm TRS"
+		(property "Value" "CAMERA 3.5mm TRS"
 			(at 29.21 49.53 0)
 			(effects
 				(font
@@ -950,7 +950,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal"
 			(at 35.56 40.64 0)
 			(effects
 				(font
@@ -968,7 +968,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "tip = shutter, ring = focus, sleeve = camera ground (isolated). Same Sky SJ1-2503A THT. TODO: draw its footprint from the datasheet"
+		(property "Description" "tip = shutter, ring = focus, sleeve = camera ground (isolated). Same Sky SJ1-3523N (stock KiCad footprint); premade 3.5 mm to Canon E3 2.5 mm cable to the 70D"
 			(at 35.56 40.64 0)
 			(effects
 				(font
@@ -986,7 +986,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "SJ1-2503A"
+		(property "MPN" "SJ1-3523N"
 			(at 35.56 40.64 0)
 			(effects
 				(font
@@ -995,7 +995,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN status" "web-verified"
+		(property "MPN status" "unverified"
 			(at 35.56 40.64 0)
 			(effects
 				(font
@@ -1139,7 +1139,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 73.66 63.5 0)
 			(effects
 				(font
@@ -1541,7 +1541,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 157.48 63.5 0)
 			(effects
 				(font
@@ -1901,7 +1901,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 220.98 63.5 0)
 			(effects
 				(font
@@ -1919,7 +1919,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "hold off while the GPIO floats at boot"
+		(property "Description" "hold off while the expander pin floats at power-up"
 			(at 220.98 63.5 0)
 			(effects
 				(font
@@ -2093,7 +2093,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 233.68 60.96 0)
 			(effects
 				(font
@@ -2495,7 +2495,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 314.96 60.96 0)
 			(effects
 				(font
@@ -2855,7 +2855,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 381 60.96 0)
 			(effects
 				(font
@@ -2873,7 +2873,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "hold off while the GPIO floats at boot"
+		(property "Description" "hold off while the expander pin floats at power-up"
 			(at 381 60.96 0)
 			(effects
 				(font

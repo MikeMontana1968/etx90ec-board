@@ -821,7 +821,7 @@
 		)
 		(uuid "416f8866-2768-53e7-a8fe-f49f5432c313")
 	)
-	(global_label "SHUTTER_TRIG"
+	(global_label "IMU_SCL"
 		(shape passive)
 		(at 48.26 50.8 180)
 		(fields_autoplaced yes)
@@ -854,7 +854,7 @@
 		)
 		(uuid "c29f9fde-d9b5-5c8a-9024-c2cd96eae3ca")
 	)
-	(global_label "FOCUS_TRIG"
+	(global_label "IMU_SDA"
 		(shape passive)
 		(at 48.26 53.34 180)
 		(fields_autoplaced yes)

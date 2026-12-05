@@ -53,6 +53,44 @@ EXTRA_LINES = [
             "TODO inner pin 2.1 vs 2.5 mm and polarity unconfirmed (default 5.5x2.1 centre +)",
      "MPN status": "generic", "Source": "Amazon", "Mouser PN": "", "DigiKey PN": "", "LCSC PN": "",
      "DNP": ""},
+    {"Qty per board": 1, "References": "(off-board, on the scope) via the IMU socket",
+     "Value": "IMU breakout", "Footprint": "", "Manufacturer": "Adafruit",
+     "MPN": "4517 (LSM6DSOX + LIS3MDL 9-DoF, STEMMA QT)", "MPN status": "catalog",
+     "Source": "Adafruit / DigiKey (breakout board)", "Mouser PN": "", "DigiKey PN": "", "LCSC PN": "",
+     "DNP": ""},
+    {"Qty per board": 1, "References": "(off-board) IMU socket -> IMU breakout",
+     "Value": "IMU cable", "Footprint": "", "Manufacturer": "",
+     "MPN": "STEMMA QT / Qwiic (JST-SH 4-pin) to 0.1 in male jumper cable, 0.5-1 m",
+     "MPN status": "generic", "Source": "Amazon", "Mouser PN": "", "DigiKey PN": "", "LCSC PN": "",
+     "DNP": ""},
+    {"Qty per board": 1, "References": "(off-board) J601 CAMERA -> Canon 70D remote port",
+     "Value": "Camera shutter cable", "Footprint": "", "Manufacturer": "",
+     "MPN": "Shutter release cable, 3.5 mm stereo male to Canon E3 (2.5 mm stereo) male, 3-4 ft",
+     "MPN status": "generic", "Source": "Amazon", "Mouser PN": "", "DigiKey PN": "", "LCSC PN": "",
+     "DNP": ""},
+]
+def _encl(qty, value, mpn, source, mfr="", status="generic"):
+    return {"Qty per board": qty, "References": "(enclosure)", "Value": value, "Footprint": "",
+            "Manufacturer": mfr, "MPN": mpn, "MPN status": status, "Source": source,
+            "Mouser PN": "", "DigiKey PN": "", "LCSC PN": "", "DNP": "", "Heading": "Enclosure"}
+
+
+EXTRA_LINES += [
+    _encl(1, "Enclosure", "1554QA2GYCL (IP68, clear lid; PCB up to ~127 x 127 mm)", "DigiKey",
+          "Hammond Manufacturing", "catalog"),
+    _encl(1, "Inner panel", "1554QPL (board mounts on M3 standoffs on this panel)", "DigiKey",
+          "Hammond Manufacturing", "catalog"),
+    _encl(4, "Standoff", "M3 x 10 mm nylon or brass standoff + screws", "Amazon"),
+    _encl(2, "RJ-45 bulkhead", "IP67 RJ-45 (8P8C) panel-mount bulkhead coupler, straight-through",
+          "Amazon"),
+    _encl(2, "DC bulkhead", "IP67 panel-mount 5.5 x 2.1 mm DC jack with short leads (12 V in, scope out)",
+          "Amazon"),
+    _encl(2, "Short patch cable", "RJ-45 Cat5e/Cat6 patch cable 0.15-0.3 m, straight-through (bulkhead to board)",
+          "Amazon"),
+    _encl(2, "DC pigtail", "5.5 x 2.1 mm DC plug pigtail, 18 AWG (bulkhead lugs to board jack)", "Amazon"),
+    _encl(2, "SMA bulkhead", "u.FL (IPEX) to SMA female bulkhead pigtail, ~15 cm (GPS, modem antennas)",
+          "Amazon"),
+    _encl(3, "Cable gland", "PG7 / M12 IP68 cable gland (battery lead, camera lead, IMU lead)", "Amazon"),
 ]
 FIELDS = ["Reference", "Value", "Footprint", "Manufacturer", "MPN", "MPN status", "Source",
           "Mouser PN", "DigiKey PN", "LCSC PN", "${DNP}"]
@@ -205,7 +243,7 @@ def main():
         f.write("Buy one assortment per heading; check the kit contains every value listed.\n")
         by = collections.OrderedDict()
         for l in kits:
-            by.setdefault("Cables" if l.get("_extra") else l["Source"], []).append(l)
+            by.setdefault(l.get("Heading", "Cables") if l.get("_extra") else l["Source"], []).append(l)
         for src, ls in by.items():
             f.write("\n## %s\n\n| Value / part | Qty | References |\n|---|---|---|\n" % src.replace("Amazon kit: ", "").replace("Amazon: ", ""))
             for l in ls:

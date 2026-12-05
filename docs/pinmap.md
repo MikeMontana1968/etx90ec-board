@@ -16,8 +16,8 @@ OLED and every I2C part share GPIO 21/22.
 | 39 (VN) | L3 | `IOX_INT_N` | in | MCP23017 INTA | input-only, 10k pull-up |
 | 34 | L4 | `GPS_PPS` | in | GPS PPS | input-only |
 | 35 | L5 | `RTC_SQW_N` | in | DS3231 SQW | input-only, 10k pull-up, RTC-capable (ext0 deep-sleep wake) |
-| 32 | L6 | `SHUTTER_TRIG` | out | PC817 #1, camera tip | 100k pull-down, idle off at boot |
-| 33 | L7 | `FOCUS_TRIG` | out | PC817 #2, camera ring | 100k pull-down |
+| 32 | L6 | `IMU_SCL` | io | IMU socket J704 (off-board IMU) | second I2C controller, 2.2k pull-up, 100 kHz |
+| 33 | L7 | `IMU_SDA` | io | IMU socket J704 | second I2C controller, 2.2k pull-up |
 | 25 | L8 | `HBX_AZ_CLK` | io | 2N7000 shifter CH1 -> HBX pin 6 | |
 | 26 | L9 | `HBX_AZ_DATA` | io | shifter CH2 -> HBX pin 7 | |
 | 27 | L10 | `HBX_ALT_CLK` | io | shifter CH3 -> HBX pin 4 | |
@@ -54,12 +54,28 @@ the expander:
 | GPA3 | `GPS_EN` | out | GPS enable (10k pull-up: on by default) |
 | GPA4 | `GPS_FIX` | in | GPS fix output |
 | GPA5 | `MDM_SPARE_IN` | in | modem spare input, J501-10 (1k series) |
-| GPA6, GPB0-GPB7 | `IOX_*` | - | spare header J701 |
+| GPB0 | `SHUTTER_TRIG` | out | PC817 #1, camera tip (100k pull-down: off while the pin floats at power-up) |
+| GPB1 | `FOCUS_TRIG` | out | PC817 #2, camera ring (100k pull-down) |
+| GPA6, GPB2-GPB6 | `IOX_*` | - | spare header J701 |
+| GPB7 | `IOX_GPB7` | out | spare header J701 (output-only on current silicon) |
 | GPA7 | `STAT_LED_A` | out | status LED (GPA7/GPB7 are output-only on current silicon) |
 
 Moved off the ESP32 compared with the first draft: modem power/reset, GPS
-enable/fix, scope enable, status LED. Dropped: scope current sense (the INA260
+enable/fix, scope enable, status LED, and the camera shutter/focus lines (to
+free GPIO32/33 for the IMU bus; exposures are seconds long, so I2C latency
+of a millisecond does not matter). Dropped: scope current sense (the INA260
 measures the whole board, scope included).
+
+## I2C buses
+
+| Bus | Pins | Pull-ups | Devices |
+|---|---|---|---|
+| I2C0 (on-board) | GPIO21 SDA, GPIO22 SCL | 4.7k | MCP23017 0x20, OLED 0x3C, INA260 0x40, DS3231 0x68 |
+| I2C1 (IMU cable) | GPIO33 SDA, GPIO32 SCL | 2.2k (plus the breakout's own) | LSM6DSOX 0x6A, LIS3MDL 0x1C |
+
+No address is shared, so the IMU could also sit on I2C0. It has its own
+controller so that a fault on the ~1 m cable cannot hang the on-board bus.
+Neither GPIO32 nor GPIO33 is a strapping pin. See docs/alignment.md.
 
 ## Flash
 

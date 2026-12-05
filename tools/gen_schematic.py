@@ -21,7 +21,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "kicad")
 
 # ---------------------------------------------------------------- footprints
-R_AX = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+R_AX = "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 C_DISC = "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 CP5 = "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 CP8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
@@ -104,8 +104,8 @@ p.add("Connector:Screw_Terminal_01x02", "J?", "12V BATT", {"1": "VIN_RAW", "2": 
 p.add("Connector:Barrel_Jack", "J?", "12V IN 5.5x2.1 (centre +)", {"1": "VIN_RAW", "2": "GND"},
       footprint="Connector_BarrelJack:BarrelJack_CUI_PJ-063AH_Horizontal")
 p.add("Device:Fuse", "F?", "5A ATO blade", {"1": "VIN_RAW", "2": "VIN_FUSED"},
-      footprint="Fuse:Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin",
-      note="THT ATO blade holder. TODO: check the chosen holder (Keystone 3557-2) against this footprint")
+      footprint="Fuse:FuseHolder_Blade_ATO_Littelfuse_FLR_178.6165",
+      note="THT ATO blade holder, Littelfuse FLR 178.6165 (KiCad stock footprint, drawn from the Littelfuse datasheet)")
 PFET(p, "RP_GATE", "VBAT_PROT", "VIN_FUSED",
      note="Reverse-polarity P-FET: drain to input, source to load, gate to GND")
 R(p, "100k", "RP_GATE", "GND")
@@ -180,7 +180,7 @@ p.note("TODO: ETX-90EC base takes a 5.5 mm plug at 12 V; inner pin (2.1 vs 2.5 m
 # ========================================================================= mcu
 m = sheet("mcu", "MCU: ideaspark ESP32 + 0.96 in OLED devkit (30-pin) on sockets")
 LEFT = [("EN", None), ("IO36", "INA_ALERT_N"), ("IO39", "IOX_INT_N"), ("IO34", "GPS_PPS"),
-        ("IO35", "RTC_SQW_N"), ("IO32", "SHUTTER_TRIG"), ("IO33", "FOCUS_TRIG"),
+        ("IO35", "RTC_SQW_N"), ("IO32", "IMU_SCL"), ("IO33", "IMU_SDA"),
         ("IO25", "HBX_AZ_CLK"), ("IO26", "HBX_AZ_DATA"), ("IO27", "HBX_ALT_CLK"),
         ("IO14", "HBX_ALT_DATA"), ("IO12", None), ("IO13", "HBX_AUX_CLK"),
         ("GND", "GND"), ("VIN", "DEVKIT_VIN")]
@@ -227,10 +227,8 @@ for i, (lv, pin) in enumerate(CH):
     R(h, "100R", hv, JACKNET[pin], note="series, jack pin %d" % pin)
     R(h, "47k", lv, "+3V3")
     R(h, "47k", hv, "+5V")
-    R(h, "10k", lv, "+3V3", dnp=True)
-    R(h, "10k", hv, "+5V", dnp=True)
 h.note("HBX pinout (tab down, looking into the jack, pins 8..1 left to right): 1 +12V, 2 AUX clk, 3 AUX data, 4 ALT clk, 5 ALT data, 6 AZ clk, 7 AZ data, 8 GND. See docs/hbx-pinout.md.")
-h.note("Channels: CH1 AZ clk -> pin 6, CH2 AZ data -> 7, CH3 ALT clk -> 4, CH4 ALT data -> 5, CH5 AUX clk -> 2, CH6 AUX data -> 3. 47k pull-ups both sides (EQMOD-ETX: 10k is too strong); 10k DNP alternates.")
+h.note("Channels: CH1 AZ clk -> pin 6, CH2 AZ data -> 7, CH3 ALT clk -> 4, CH4 ALT data -> 5, CH5 AUX clk -> 2, CH6 AUX data -> 3. 47k pull-ups both sides (EQMOD-ETX: 10k is too strong); to try stronger pull-ups, fit a lower value in the same holes.")
 h.note("Pin 1 (+12V from the scope) is passed through only, never connected to a board rail. Pin 8 is board GND.")
 h.note("Drive the bus only with the #497 handbox unplugged; with it plugged in, the board can only listen.")
 h.note("2N7000 Vgs(th) is up to 3 V, so a 3.3 V gate is marginal: verify edges on the bench; BS170 is a drop-in alternative.")
@@ -274,10 +272,11 @@ md.note("PWR_ON and RESET are open-drain 2N7000s from MCP23017 GPA1/GPA2; the sp
 md.note("470 uF bulk at the header for transmit bursts (fit a larger low-ESR part if the chosen modem needs it).")
 
 # ===================================================================== shutter
-sh = sheet("shutter", "Camera remote: 2.5 mm TRS (Canon 70D), opto-isolated")
-sh.add("Connector_Audio:AudioJack3", "J?", "CAMERA 2.5mm TRS",
-       {"T": "CAM_SHUTTER", "R": "CAM_FOCUS", "S": "CAM_GND"}, footprint="",
-       note="tip = shutter, ring = focus, sleeve = camera ground (isolated). Same Sky SJ1-2503A THT. TODO: draw its footprint from the datasheet")
+sh = sheet("shutter", "Camera remote: 3.5 mm TRS jack (cable to Canon E3 2.5 mm), opto-isolated")
+sh.add("Connector_Audio:AudioJack3", "J?", "CAMERA 3.5mm TRS",
+       {"T": "CAM_SHUTTER", "R": "CAM_FOCUS", "S": "CAM_GND"},
+       footprint="Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal",
+       note="tip = shutter, ring = focus, sleeve = camera ground (isolated). Same Sky SJ1-3523N (stock KiCad footprint); premade 3.5 mm to Canon E3 2.5 mm cable to the 70D")
 for trig, led, ind, cam, what in (("SHUTTER_TRIG", "SHUT_LED_A", "SHUT_IND_A", "CAM_SHUTTER", "shutter"),
                                    ("FOCUS_TRIG", "FOCUS_LED_A", "FOCUS_IND_A", "CAM_FOCUS", "focus")):
     R(sh, "330R", trig, led)
@@ -285,14 +284,15 @@ for trig, led, ind, cam, what in (("SHUTTER_TRIG", "SHUT_LED_A", "SHUT_IND_A", "
            footprint="Package_DIP:DIP-4_W7.62mm")
     R(sh, "1k", trig, ind)
     LED(sh, "LED 3mm " + what, ind, "GND")
-    R(sh, "100k", trig, "GND", note="hold off while the GPIO floats at boot")
+    R(sh, "100k", trig, "GND", note="hold off while the expander pin floats at power-up")
 sh.note("CAM_GND is isolated: it connects only to the opto transistors' emitters and the jack sleeve. Keep >2 mm creepage at layout.")
 
 # ========================================================================== io
 io = sheet("io", "I/O: MCP23017 expander, I2C pull-ups, I2C header")
 GPIO = {"GPA0": "SCOPE_EN", "GPA1": "MODEM_ON", "GPA2": "MODEM_RESET", "GPA3": "GPS_EN",
         "GPA4": "GPS_FIX", "GPA5": "MDM_SPARE_IN", "GPA6": "IOX_GPA6", "GPA7": "STAT_LED_A"}
-GPIO.update({"GPB%d" % i: "IOX_GPB%d" % i for i in range(8)})
+GPIO.update({"GPB%d" % i: "IOX_GPB%d" % i for i in range(2, 8)})
+GPIO.update({"GPB0": "SHUTTER_TRIG", "GPB1": "FOCUS_TRIG"})
 nets = {"V_{DD}": "+3V3", "V_{SS}": "GND", "SCK": "I2C_SCL", "SDA": "I2C_SDA",
         "A0": "GND", "A1": "GND", "A2": "GND", "~{RESET}": "IOX_RESET_N",
         "INTA": "IOX_INT_N", "INTB": None}
@@ -308,16 +308,23 @@ R(io, "10k", "INA_ALERT_N", "+3V3")
 R(io, "10k", "GPS_EN", "+3V3", note="GPS on by default")
 R(io, "1k", "STAT_LED_A", "STAT_LED_R")
 LED(io, "LED 3mm status", "STAT_LED_R", "GND")
-io.add("Connector_Generic:Conn_01x10", "J?", "IOX SPARE",
-       {"1": "+3V3", "2": "IOX_GPA6", "3": "IOX_GPB0", "4": "IOX_GPB1", "5": "IOX_GPB2",
-        "6": "IOX_GPB3", "7": "IOX_GPB4", "8": "IOX_GPB5", "9": "IOX_GPB6", "10": "IOX_GPB7"},
-       footprint=HDR(10))
+io.add("Connector_Generic:Conn_01x08", "J?", "IOX SPARE",
+       {"1": "+3V3", "2": "IOX_GPA6", "3": "IOX_GPB2", "4": "IOX_GPB3", "5": "IOX_GPB4",
+        "6": "IOX_GPB5", "7": "IOX_GPB6", "8": "IOX_GPB7"},
+       footprint=HDR(8))
 io.add("Connector_Generic:Conn_01x02", "J?", "IOX SPARE PWR", {"1": "+3V3", "2": "GND"},
        footprint=HDR(2))
 io.add("Connector_Generic:Conn_01x04", "J?", "I2C EXPANSION",
        {"1": "GND", "2": "+3V3", "3": "I2C_SDA", "4": "I2C_SCL"}, footprint=HDR(4),
        note="Qwiic order (GND, 3V3, SDA, SCL) on a 2.54 mm header")
-io.note("MCP23017 map: GPA0 SCOPE_EN (out), GPA1 MODEM_ON (out), GPA2 MODEM_RESET (out), GPA3 GPS_EN (out), GPA4 GPS_FIX (in), GPA5 MDM_SPARE_IN (in), GPA7 status LED (out); GPA6 + GPB0-7 on the spare header.")
+io.add("Connector_Generic:Conn_01x04", "J?", "IMU (off-board, Qwiic order)",
+       {"1": "GND", "2": "+3V3", "3": "IMU_SDA", "4": "IMU_SCL"},
+       footprint="Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Horizontal",
+       note="Edge socket for the scope-mounted Adafruit 4517 (LSM6DSOX 0x6A + LIS3MDL 0x1C) via a ~1 m STEMMA QT to male-pin cable")
+R(io, "2.2k", "IMU_SDA", "+3V3", note="second I2C bus, stronger pull-ups for the ~1 m cable")
+R(io, "2.2k", "IMU_SCL", "+3V3")
+io.note("MCP23017 map: GPA0 SCOPE_EN (out), GPA1 MODEM_ON (out), GPA2 MODEM_RESET (out), GPA3 GPS_EN (out), GPA4 GPS_FIX (in), GPA5 MDM_SPARE_IN (in), GPA7 status LED (out), GPB0 SHUTTER_TRIG (out), GPB1 FOCUS_TRIG (out); GPA6 + GPB2-7 on the spare header.")
+io.note("IMU on the ESP32's second I2C controller (GPIO33 SDA / GPIO32 SCL, 2.2k pull-ups, 100 kHz) so a fault on the long cable cannot hang the on-board bus. Shutter/focus moved to the expander to free these pins.")
 io.note("Newer MCP23017 silicon makes GPA7 and GPB7 output-only: only outputs are assigned there.")
 io.note("I2C bus (GPIO21 SDA / GPIO22 SCL, 4.7k pull-ups here): MCP23017 0x20, OLED 0x3C (devkit), INA260 0x40, DS3231 0x68. No clashes.")
 
@@ -352,19 +359,19 @@ PARTS = {   # value -> (Manufacturer, MPN, status, Source)
     "TSR 2-2450 (5V 2A)": ("Traco Power", "TSR 2-2450", "catalog", DIST),
     "TSR 1-2433 (3.3V 1A)": ("Traco Power", "TSR 1-2433", "catalog", DIST),
     "MF-RHT200 (2 A hold)": ("Bourns", "MF-RHT200", "catalog", DIST),
-    "5A ATO blade": ("Keystone", "3557-2", "unverified", DIST),
+    "5A ATO blade": ("Littelfuse", "178.6165.0002", "unverified", DIST),
     "12V BATT": ("Phoenix Contact", "1715721", "catalog", DIST),
     "TO INA260 Vin+/Vin- TERMINAL": ("Phoenix Contact", "1715721", "catalog", DIST),
     "12V IN 5.5x2.1 (centre +)": ("Same Sky (CUI)", "PJ-063AH", "catalog", DIST),
     "SCOPE 12V OUT 5.5x2.1": ("Same Sky (CUI)", "PJ-063AH", "catalog", DIST),
     "TO SCOPE (HBX)": ("Amphenol", "54602-908LF", "unverified", DIST),
     "TO #497 HANDBOX": ("Amphenol", "54602-908LF", "unverified", DIST),
-    "CAMERA 2.5mm TRS": ("Same Sky (CUI)", "SJ1-2503A", "web-verified", DIST),
+    "CAMERA 3.5mm TRS": ("Same Sky (CUI)", "SJ1-3523N", "unverified", DIST),
     "ADAFRUIT INA260 (0x40)": ("Adafruit", "4226", "catalog", "Adafruit / DigiKey (breakout board)"),
     "ADAFRUIT ULTIMATE GPS": ("Adafruit", "746", "catalog", "Adafruit / DigiKey (breakout board)"),
     "ADAFRUIT DS3231 RTC (0x68)": ("Adafruit", "3013", "catalog", "Adafruit / DigiKey (breakout board)"),
 }
-HEADER_VALUES = ("DEVKIT LEFT", "DEVKIT RIGHT", "HBX SNIFF", "IOX SPARE",
+HEADER_VALUES = ("DEVKIT LEFT", "DEVKIT RIGHT", "HBX SNIFF", "IOX SPARE", "IMU",
                  "I2C EXPANSION", "MODEM HEADER")
 
 

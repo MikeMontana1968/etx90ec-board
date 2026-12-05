@@ -1,0 +1,593 @@
+"""Generate, place and route the PCB (run with KiCad's bundled Python: it has pcbnew).
+
+    "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" tools\\gen_pcb.py [--no-route]
+
+Steps:
+  1. export the netlist from the schematic (kicad-cli)
+  2. build the board: outline, M3 holes, footprints, nets, silkscreen labels
+  3. place parts: fixed positions for connectors/sockets, a row packer for the rest
+  4. export Specctra DSN, autoroute with Freerouting, import the session
+  5. GND pours on both layers + stitching vias, fill, save
+
+The layout is a starting point that passes DRC, not a hand-tuned board.
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+import tempfile
+
+import pcbnew
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import sexpr  # noqa: E402
+
+ROOT = os.path.dirname(HERE)
+KDIR = os.path.join(ROOT, "kicad")
+PROJ = "etx90ec-controller"
+SCH = os.path.join(KDIR, PROJ + ".kicad_sch")
+PCB = os.path.join(KDIR, PROJ + ".kicad_pcb")
+PRO = os.path.join(KDIR, PROJ + ".kicad_pro")
+KICAD_BIN = os.environ.get("KICAD_BIN", r"C:\Program Files\KiCad\10.0\bin")
+CLI = os.path.join(KICAD_BIN, "kicad-cli.exe")
+FPDIR = os.path.join(os.path.dirname(KICAD_BIN), "share", "kicad", "footprints")
+FREEROUTING = os.environ.get("FREEROUTING_JAR",
+                             r"C:\Users\mikem\claude\Tools\freerouting\freerouting-2.4.1.jar")
+JAVA = os.environ.get("FREEROUTING_JAVA",
+                      r"C:\Users\mikem\claude\Tools\freerouting\jdk-25.0.4.1+1-jre\bin\java.exe")
+
+REV = "A"
+DATE = "2026-12-05"
+W, H = 125.0, 115.0          # board size, mm (Hammond 1554QA2GYCL takes up to 127 x 127)
+OX, OY = 100.0, 50.0         # where the board sits on the KiCad page
+HOLE_IN = 4.0                # M3 hole centres, mm in from each edge
+HOLE_KEEP = 3.5              # keepout radius around each hole (courtyard of the footprint)
+GAP = 0.8                    # courtyard-to-courtyard gap used by the packer
+
+# ---------------------------------------------------------------- net classes
+# Current: the fuse is 5 A, but the real load is the scope (<= 2 A PTC hold) plus
+# the board (< 1 A). 2.0 mm on 1 oz outer copper carries ~4.5 A at a 10 C rise.
+NETCLASSES = [
+    # name, track, clearance, via dia, via drill, nets
+    ("Power", 2.0, 0.3, 1.2, 0.6, ["/power/VIN_RAW", "/power/VIN_FUSED", "/power/VBAT_PROT",
+                                   "/power/VBAT_MEAS", "/power/VBAT_SW"]),
+    ("Scope", 1.5, 0.3, 1.2, 0.6, ["/power/SCOPE_SW", "/power/SCOPE_PWR", "/hbx/HBX_P1_12V"]),
+    ("Rail", 0.8, 0.25, 0.8, 0.4, ["GND", "+5V", "+3V3", "DEVKIT_VIN"]),
+]
+DEFAULT_TRACK, DEFAULT_CLEAR = 0.3, 0.25
+
+# ---------------------------------------------------------------- modules
+# Breakouts that plug into sockets stand ~8.5 mm above the board. Only low parts
+# (axial resistors, DO-41 diodes, DIPs, disc capacitors) may sit underneath.
+# rect = (x0, y0, x1, y1) in board mm; sizes are the vendors' nominal outlines.
+MODULES = {
+    "DEVKIT": (43.4, 19.0, 74.6, 77.0),     # ideaspark ESP32 + OLED, ~31 x 58
+    "GPS": (91.5, 1.0, 117.0, 36.5),        # Adafruit Ultimate GPS #746, 25.5 x 35.5
+    "INA260": (1.0, 22.0, 23.9, 44.9),      # Adafruit INA260 #4226, 22.9 x 22.9
+    "RTC": (12.0, 0.6, 34.9, 18.4),         # Adafruit DS3231 #3013, 22.9 x 17.8
+}
+LOW_PREFIX = ("R",)
+LOW_FP = ("DIP-", "D_DO-41", "C_Disc", "PinHeader")
+
+
+def mm(v):
+    return pcbnew.FromMM(v)
+
+
+def V(x, y):
+    return pcbnew.VECTOR2I(mm(OX + x), mm(OY + y))
+
+
+# ============================================================== netlist
+def read_netlist():
+    tmp = os.path.join(tempfile.gettempdir(), PROJ + "_pcb.net")
+    r = subprocess.run([CLI, "sch", "export", "netlist", "--format", "kicadsexpr", "-o", tmp, SCH],
+                       capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(r.stderr)
+    t = sexpr.parse(open(tmp, encoding="utf-8").read())[0]
+    comps = {}
+    for c in sexpr.findall(sexpr.find(t, "components"), "comp"):
+        ref = sexpr.find(c, "ref")[1]
+        fp = sexpr.find(c, "footprint")
+        sp = sexpr.find(c, "sheetpath")
+        ts = sexpr.find(c, "tstamps")
+        comps[ref] = {"value": sexpr.find(c, "value")[1], "fp": fp[1] if fp else "",
+                      "path": sexpr.find(sp, "tstamps")[1] + ts[1],
+                      "dnp": any(str(p[1]) == "dnp" for p in sexpr.findall(c, "property")),
+                      "fields": [(sexpr.find(f, "name")[1], f[2] if len(f) > 2 else "")
+                                 for f in sexpr.findall(sexpr.find(c, "fields") or [], "field")]}
+    nets = {}
+    for n in sexpr.findall(sexpr.find(t, "nets"), "net"):
+        name = sexpr.find(n, "name")[1]
+        nets[name] = [(sexpr.find(x, "ref")[1], sexpr.find(x, "pin")[1]) for x in sexpr.findall(n, "node")]
+    return comps, nets
+
+
+# ============================================================== placement
+# Fixed parts: ref -> (anchor, x, y, rot). anchor "o" = footprint origin (pin 1);
+# "tl"/"bl"/"tr"/"br" = that corner of the rotated courtyard.
+FIXED = {
+    # cabled connectors. Bottom edge: openings face +y (down).
+    "J105": ("bl", 10.0, H - 0.3, 0),      # SCOPE 12V OUT barrel
+    "J601": ("bl", 27.0, H - 0.3, 0),      # CAMERA 3.5 mm TRS
+    "J704": ("bl", 43.0, H - 0.3, 90),     # IMU socket (right-angle, opening down)
+    "J302": ("bl", 80.0, H - 0.3, 0),      # TO #497 HANDBOX (RJ-45)
+    "J301": ("bl", 100.0, H - 0.3, 0),     # TO SCOPE (HBX)
+    # power inputs on the left edge, openings face -x
+    "J101": ("tl", 0.3, 68.0, 90),         # 12V BATT screw terminal
+    "J102": ("tl", 0.3, 83.0, 270),        # 12V IN barrel
+    # sockets (origin = pin 1)
+    "J201": ("o", 45.03, 30.0, 0),         # devkit left row, EN at the top, USB at the bottom
+    "J202": ("o", 72.97, 30.0, 0),         # 27.94 mm to the right
+    "J401": ("o", 94.0, 34.5, 90),         # GPS: row along x, module above it, u.FL toward the top edge
+    "J104": ("o", 2.6, 43.5, 90),          # INA260: row along x, module above it
+    "J402": ("o", 16.0, 17.0, 90),         # RTC: row along x, module above it
+    # headers along the top edge
+    "J501": ("o", 49.5, 4.0, 90),          # MODEM 1x10
+    "J703": ("o", 76.0, 4.0, 90),          # I2C 1x04 (Qwiic order)
+    "J303": ("tr", W - 0.6, 74.0, 0),      # HBX SNIFF 2x5 by the RJ-45s
+}
+
+# Packed groups: (name, rect, refs). Parts are placed in rows, in the order given.
+GROUPS = [
+    # (name, mode, [rects], refs) -- mode "rows" fills left to right, "cols" top to bottom
+    ("protect", "rows", [(0.6, 46.0, 42.5, 67.0), (15.5, 67.0, 42.5, 99.5)],
+     ["F101", "Q101", "D102", "C101", "J103", "D101", "Q103", "U102", "U101", "Q102",
+      "C102", "C103", "C104", "C105"]),
+    ("rails", "rows", [(24.5, 19.5, 42.5, 45.5), (15.5, 67.0, 42.5, 99.5)],
+     ["U103", "U104", "C106", "C107", "C108", "C109", "D103"]),
+    ("lvd_r", "rows", [(1.0, 22.5, 23.5, 41.5), (12.5, 1.0, 34.5, 15.5)],
+     ["R101", "R102", "R103", "R104", "R105", "R106", "R107", "R108", "R109", "R110", "R111", "R112"]),
+    ("scope", "rows", [(15.5, 67.0, 42.5, 99.5), (42.5, 79.0, 79.0, H - 0.3)], ["Q104", "Q105", "F102", "C110"]),
+    ("shutter", "rows", [(42.5, 79.0, 79.0, H - 0.3)],
+     ["U601", "U602", "R601", "R604", "R602", "R605", "R603", "R606", "D601", "D602"]),
+    ("io", "cols", [(47.5, 31.0, 70.5, 76.5)],
+     ["U701", "R701", "R704", "R705", "R706", "R702", "R703", "R707", "R401", "R708", "R709", "C701"]),
+    ("modem", "rows", [(76.0, 8.0, 91.0, 38.0), (35.2, 4.0, 47.0, 19.5)],
+     ["Q501", "Q502", "R501", "R502", "R503", "C502", "C401", "C501"]),
+    ("hbx", "cols", [(76.0, 39.5, 112.0, 95.5)],
+     ["Q301", "R301", "R302", "R303", "Q302", "R304", "R305", "R306", "Q303", "R307", "R308", "R309",
+      "Q304", "R310", "R311", "R312", "Q305", "R313", "R314", "R315", "Q306", "R316", "R317", "R318"]),
+    ("misc", "cols", [(112.5, 39.5, W - 0.6, 73.5)], ["J701", "J702", "D701"]),
+]
+ROT = {  # preferred rotations for packed parts (default 0)
+    "J701": 0, "J702": 0, "U701": 0, "U601": 90, "U602": 90,
+}
+SILK = [  # (text, x, y, size, rot)
+    ("BATT 12V", 14.0, 66.5, 1.2, 0),
+    ("12V IN", 9.0, 81.8, 1.2, 0),
+    ("SCOPE 12V", 16.0, 99.5, 1.2, 0),
+    ("CAMERA", 33.3, 99.5, 1.2, 0),
+    ("IMU", 48.6, 101.0, 1.2, 0),
+    ("HANDBOX", 88.2, 95.5, 1.2, 0),
+    ("HBX TO SCOPE", 108.2, 95.5, 1.2, 0),
+    ("MODEM", 58.4, 1.3, 1.2, 0),
+    ("I2C", 80.0, 1.3, 1.0, 0),
+    ("GPS (u.FL up)", 104.0, 38.0, 1.0, 0),
+    ("RTC", 24.0, 19.6, 1.0, 0),
+    ("INA260", 12.0, 46.0, 1.0, 0),
+    ("ESP32 DEVKIT - OLED UP, USB DOWN", 59.0, 27.5, 1.0, 0),
+    ("SNIFF", W - 3.5, 73.0, 1.0, 0),
+    ("ETX-90EC CONTROLLER  REV %s  %s" % (REV, DATE), 59.0, 78.0, 1.2, 0),
+]
+
+
+def load_fp(fpid):
+    lib, name = fpid.split(":")
+    m = pcbnew.FootprintLoad(os.path.join(FPDIR, lib + ".pretty"), name)
+    if m is None:
+        sys.exit("footprint not found: " + fpid)
+    return m
+
+
+def cbox(fp):
+    """Courtyard bbox (board coords, mm) of a placed footprint."""
+    cy = fp.GetCourtyard(pcbnew.F_CrtYd)
+    if cy.OutlineCount() == 0:
+        fp.BuildCourtyardCaches()
+        cy = fp.GetCourtyard(pcbnew.F_CrtYd)
+    bb = cy.BBox() if cy.OutlineCount() else fp.GetBoundingBox(False)
+    return (pcbnew.ToMM(bb.GetLeft()) - OX, pcbnew.ToMM(bb.GetTop()) - OY,
+            pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY)
+
+
+def put(fp, x, y, rot, anchor="o"):
+    fp.SetOrientationDegrees(rot)
+    fp.SetPosition(V(0, 0))
+    if anchor != "o":
+        x0, y0, x1, y1 = cbox(fp)
+        cx = x0 if "l" in anchor else x1
+        cy = y0 if "t" in anchor else y1
+        x, y = x - cx, y - cy
+    fp.SetPosition(V(x, y))
+
+
+def overlap(a, b, gap=0.0):
+    return not (a[2] + gap <= b[0] or b[2] + gap <= a[0] or a[3] + gap <= b[1] or b[3] + gap <= a[1])
+
+
+def holes():
+    return [(HOLE_IN, HOLE_IN), (W - HOLE_IN, HOLE_IN), (HOLE_IN, H - HOLE_IN), (W - HOLE_IN, H - HOLE_IN)]
+
+
+def hole_box(c):
+    return (c[0] - HOLE_KEEP, c[1] - HOLE_KEEP, c[0] + HOLE_KEEP, c[1] + HOLE_KEEP)
+
+
+PARK = [W + 5.0, 0.0]
+
+
+def is_low(ref, fp):
+    name = str(fp.GetFPID().GetLibItemName())
+    return ref.startswith(LOW_PREFIX) or any(k in name for k in LOW_FP) or ref.startswith("H")
+
+
+def module_inner(m):
+    return (m[0] + 0.3, m[1] + 0.3, m[2] - 0.3, m[3] - 0.3)
+
+
+def pack(fps, groups, taken, errs, step=0.5):
+    """First fit: scan each group's rectangles (row-major, or column-major for
+    mode 'cols') and drop each part at the first spot that is free."""
+    for name, mode, rects, refs in groups:
+        for ref in refs:
+            fp = fps[ref]
+            rot = ROT.get(ref, 0)
+            put(fp, 0, 0, rot)
+            b = cbox(fp)
+            w, h = b[2] - b[0], b[3] - b[1]
+            low = is_low(ref, fp)
+            spot = None
+            for (gx0, gy0, gx1, gy1) in rects:
+                nx = int((gx1 - gx0 - w) / step) + 1
+                ny = int((gy1 - gy0 - h) / step) + 1
+                if nx <= 0 or ny <= 0:
+                    continue
+                order = ((i, j) for j in range(ny) for i in range(nx)) if mode == "rows" else                         ((i, j) for i in range(nx) for j in range(ny))
+                for i, j in order:
+                    x, y = gx0 + i * step, gy0 + j * step
+                    cand = (x, y, x + w, y + h)
+                    if any(overlap(cand, t, GAP) for t in taken):
+                        continue
+                    if not low and any(overlap(cand, module_inner(m)) for m in MODULES.values()):
+                        continue
+                    spot = (x, y)
+                    break
+                if spot:
+                    break
+            if spot is None:
+                errs.append("group %s: no room for %s" % (name, ref))
+                put(fp, PARK[0], PARK[1], rot, "tl")
+                PARK[1] += h + 1
+                continue
+            put(fp, spot[0], spot[1], rot, "tl")
+            taken.append(cbox(fp))
+
+
+def check(fps):
+    errs = []
+    items = [(r, cbox(f)) for r, f in fps.items()]
+    for i, (ra, a) in enumerate(items):
+        if a[0] < 0.2 or a[1] < 0.2 or a[2] > W - 0.2 or a[3] > H - 0.2:
+            errs.append("%s courtyard leaves the board %s" % (ra, tuple(round(v, 2) for v in a)))
+        for hc in holes():
+            if not ra.startswith("H") and overlap(a, hole_box(hc)):
+                errs.append("%s hits the hole keepout at %s" % (ra, hc))
+        for rb, b in items[i + 1:]:
+            if overlap(a, b):
+                errs.append("%s overlaps %s" % (ra, rb))
+        low = is_low(ra, fps[ra])
+        for mname, m in MODULES.items():
+            sock = {"DEVKIT": ("J201", "J202"), "GPS": ("J401",), "INA260": ("J104",), "RTC": ("J402",)}[mname]
+            if ra in sock or low:
+                continue
+            inner = module_inner(m)
+            if overlap(a, inner):
+                errs.append("%s (not low) sits under the %s module" % (ra, mname))
+    return errs
+
+
+# ============================================================== project file
+def write_project():
+    d = json.load(open(PRO, encoding="utf-8")) if os.path.exists(PRO) else {}
+    classes = [{"name": "Default", "clearance": DEFAULT_CLEAR, "track_width": DEFAULT_TRACK,
+                "via_diameter": 0.8, "via_drill": 0.4, "microvia_diameter": 0.3, "microvia_drill": 0.1,
+                "diff_pair_width": 0.2, "diff_pair_gap": 0.25, "diff_pair_via_gap": 0.25,
+                "wire_width": 6, "bus_width": 12, "line_style": 0, "pcb_color": "rgba(0, 0, 0, 0.000)",
+                "schematic_color": "rgba(0, 0, 0, 0.000)", "priority": 2147483647}]
+    pats = []
+    for i, (name, tw, cl, vd, vdr, nets) in enumerate(NETCLASSES):
+        c = dict(classes[0])
+        c.update({"name": name, "track_width": tw, "clearance": cl, "via_diameter": vd,
+                  "via_drill": vdr, "priority": i})
+        classes.append(c)
+        pats += [{"netclass": name, "pattern": n} for n in nets]
+    d["net_settings"] = {"classes": classes, "meta": {"version": 4}, "net_colors": None,
+                         "netclass_assignments": None, "netclass_patterns": pats}
+    # JLCPCB 2-layer capabilities (with a little margin)
+    d.setdefault("board", {}).setdefault("design_settings", {})["rules"] = {
+        "min_clearance": 0.15, "min_track_width": 0.15, "min_connection": 0.15,
+        "min_via_diameter": 0.6, "min_via_annular_width": 0.13, "min_through_hole_diameter": 0.3,
+        "min_hole_to_hole": 0.5, "min_hole_clearance": 0.25, "min_copper_edge_clearance": 0.3,
+        "min_silk_clearance": 0.0, "min_text_height": 0.8, "min_text_thickness": 0.08,
+        "solder_mask_to_copper_clearance": 0.0, "min_microvia_diameter": 0.2,
+        "min_microvia_drill": 0.1, "max_error": 0.005, "min_resolved_spokes": 1,
+        "allow_blind_buried_vias": False, "allow_microvias": False, "use_height_for_length_calcs": True,
+    }
+    d.setdefault("meta", {"filename": PROJ + ".kicad_pro", "version": 3})
+    with open(PRO, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(d, f, indent=2)
+
+
+# ============================================================== build
+def build():
+    comps, nets = read_netlist()
+    board = pcbnew.BOARD()
+    board.SetCopperLayerCount(2)
+    ds = board.GetDesignSettings()
+    ds.SetBoardThickness(mm(1.6))
+    tb = board.GetTitleBlock()
+    tb.SetTitle("ETX-90EC controller")
+    tb.SetRevision(REV)
+    tb.SetDate(DATE)
+
+    # outline
+    rect = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_RECT)
+    rect.SetStart(V(0, 0))
+    rect.SetEnd(V(W, H))
+    rect.SetLayer(pcbnew.Edge_Cuts)
+    rect.SetWidth(mm(0.1))
+    board.Add(rect)
+
+    # nets
+    netinfo = {}
+    for name in sorted(nets):
+        ni = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(ni)
+        netinfo[name] = ni
+    pin_net = {}
+    for name, nodes in nets.items():
+        for ref, pin in nodes:
+            pin_net[(ref, pin)] = name
+
+    fps = {}
+    for ref, c in sorted(comps.items()):
+        if not c["fp"]:
+            sys.exit("%s has no footprint" % ref)
+        fp = load_fp(c["fp"])
+        fp.SetReference(ref)
+        fp.SetValue(c["value"])
+        fp.SetPath(pcbnew.KIID_PATH(c["path"]))
+        fp.SetFPIDAsString(c["fp"]) if hasattr(fp, "SetFPIDAsString") else None
+        if c["dnp"]:
+            fp.SetDNP(True)
+        fp.SetExcludedFromBOM(False)
+        for fname, fval in c["fields"]:
+            if fname in ("Footprint", "Datasheet", "Description"):
+                continue
+            fp.SetField(fname, fval)
+            f = fp.GetField(fname)
+            if f:
+                f.SetVisible(False)
+                f.SetLayer(pcbnew.F_Fab)
+        # panel-cutout outlines some connector footprints carry would break the board outline
+        for g in list(fp.GraphicalItems()):
+            if g.GetLayer() == pcbnew.Edge_Cuts:
+                fp.Remove(g)
+        board.Add(fp)
+        for pad in fp.Pads():
+            n = pin_net.get((ref, pad.GetNumber()))
+            if n:
+                pad.SetNet(netinfo[n])
+        fps[ref] = fp
+
+    # mounting holes (board-only, not in the BOM)
+    for i, (x, y) in enumerate(holes(), 1):
+        h = load_fp("MountingHole:MountingHole_3.2mm_M3")
+        h.SetReference("H%d" % i)
+        h.SetValue("M3")
+        h.SetPosition(V(x, y))
+        h.SetBoardOnly(True)
+        h.SetExcludedFromBOM(True)
+        h.SetExcludedFromPosFiles(True)
+        h.Reference().SetVisible(False)
+        board.Add(h)
+        fps["H%d" % i] = h
+
+    # placement
+    taken = [hole_box(c) for c in holes()]
+    for ref, (anchor, x, y, rot) in FIXED.items():
+        put(fps[ref], x, y, rot, anchor)
+        taken.append(cbox(fps[ref]))
+    placed = set(FIXED) | {"H1", "H2", "H3", "H4"}
+    for g in GROUPS:
+        placed |= set(g[3])
+    missing = sorted(set(fps) - placed)
+    if missing:
+        sys.exit("not placed: " + ", ".join(missing))
+    perrs = []
+    pack(fps, GROUPS, taken, perrs)
+    errs = perrs + check(fps)
+
+    # silkscreen: references on silk (small), values on fab
+    for ref, fp in fps.items():
+        r = fp.Reference()
+        r.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+        r.SetTextThickness(mm(0.12))
+        fp.Value().SetLayer(pcbnew.F_Fab)
+        if ref.startswith("H"):
+            continue
+        x0, y0, x1, y1 = cbox(fp)
+        r.SetPosition(V((x0 + x1) / 2, (y0 + y1) / 2))
+        r.SetTextAngleDegrees(90 if (y1 - y0) > 1.6 * (x1 - x0) else 0)
+        r.SetKeepUpright(True)
+    for text, x, y, size, rot in SILK:
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(text)
+        t.SetPosition(V(x, y))
+        t.SetLayer(pcbnew.F_SilkS)
+        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+        t.SetTextThickness(mm(size * 0.15))
+        t.SetTextAngleDegrees(rot)
+        board.Add(t)
+    # module outlines on the fab and silk layers, so nothing tall goes under them
+    for name, (x0, y0, x1, y1) in MODULES.items():
+        for layer in (pcbnew.F_Fab,):
+            s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_RECT)
+            s.SetStart(V(x0, y0))
+            s.SetEnd(V(x1, y1))
+            s.SetLayer(layer)
+            s.SetWidth(mm(0.1))
+            board.Add(s)
+    return board, fps, errs
+
+
+def add_zones(board):
+    gnd = board.FindNet("GND")
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        z = pcbnew.ZONE(board)
+        z.SetLayer(layer)
+        z.SetNet(gnd)
+        ol = z.Outline()
+        ol.NewOutline()
+        for x, y in ((0, 0), (W, 0), (W, H), (0, H)):
+            ol.Append(mm(OX + x), mm(OY + y))
+        z.SetLocalClearance(mm(0.3))
+        z.SetMinThickness(mm(0.25))
+        z.SetThermalReliefGap(mm(0.5))
+        z.SetThermalReliefSpokeWidth(mm(0.5))
+        z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+        board.Add(z)
+
+
+def stitch(board, step=4.0, edge=1.6):
+    """GND stitching vias on a grid, wherever nothing else is close."""
+    gnd = board.FindNet("GND")
+    vr, cl = 0.4, 0.35
+    pads = []
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            bb = pad.GetBoundingBox()
+            pads.append((pcbnew.ToMM(bb.GetLeft()) - OX, pcbnew.ToMM(bb.GetTop()) - OY,
+                         pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY))
+    segs, vias = [], []
+    for t in board.GetTracks():
+        a, b = t.GetStart(), t.GetEnd()
+        item = (pcbnew.ToMM(a.x) - OX, pcbnew.ToMM(a.y) - OY, pcbnew.ToMM(b.x) - OX,
+                pcbnew.ToMM(b.y) - OY, pcbnew.ToMM(t.GetWidth()) / 2)
+        (vias if t.GetClass() == "PCB_VIA" else segs).append(item)
+
+    def seg_d(px, py, x0, y0, x1, y1):
+        dx, dy = x1 - x0, y1 - y0
+        L = dx * dx + dy * dy
+        u = 0 if L == 0 else max(0, min(1, ((px - x0) * dx + (py - y0) * dy) / L))
+        return math.hypot(px - x0 - u * dx, py - y0 - u * dy)
+
+    n = 0
+    y = edge
+    while y <= H - edge:
+        x = edge
+        while x <= W - edge:
+            ok = all(math.hypot(x - hx, y - hy) > HOLE_KEEP + 1.0 for hx, hy in holes())
+            m = vr + cl
+            ok = ok and not any(p[0] - m < x < p[2] + m and p[1] - m < y < p[3] + m for p in pads)
+            ok = ok and not any(seg_d(x, y, *sg[:4]) < sg[4] + m for sg in segs)
+            ok = ok and not any(math.hypot(x - v[0], y - v[1]) < v[4] + vr + 0.5 for v in vias)
+            if ok:
+                v = pcbnew.PCB_VIA(board)
+                v.SetPosition(V(x, y))
+                v.SetWidth(mm(2 * vr))
+                v.SetDrill(mm(0.4))
+                v.SetNet(gnd)
+                board.Add(v)
+                vias.append((x, y, x, y, vr))
+                n += 1
+            x += step
+        y += step
+    print("stitching vias:", n)
+
+
+def drc_json(path):
+    out = os.path.join(tempfile.gettempdir(), PROJ + "_drc.json")
+    subprocess.run([CLI, "pcb", "drc", "--severity-all", "--format", "json", "-o", out, path],
+                   capture_output=True, text=True)
+    return json.load(open(out, encoding="utf-8"))
+
+
+def fix_starved(path, rounds=4):
+    """Pads whose thermal spokes are cut off by tracks get a solid connection instead."""
+    import re
+    for _ in range(rounds):
+        d = drc_json(path)
+        bad = set()
+        for v in d.get("violations", []):
+            if v.get("type") != "starved_thermal":
+                continue
+            for it in v.get("items", []):
+                m = re.search(r"pad (\S+) \[GND\] of (\S+)", it.get("description", ""))
+                if m:
+                    bad.add((m.group(2), m.group(1)))
+        if not bad:
+            return
+        board = pcbnew.LoadBoard(path)
+        for ref, num in bad:
+            fp = board.FindFootprintByReference(ref)
+            for pad in fp.Pads():
+                if pad.GetNumber() == num:
+                    pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        board.Save(path)
+        print("solid zone connection on:", ", ".join("%s.%s" % b for b in sorted(bad)))
+
+
+def run_freerouting(board, passes=60):
+    dsn = os.path.join(tempfile.gettempdir(), PROJ + ".dsn")
+    ses = os.path.join(tempfile.gettempdir(), PROJ + ".ses")
+    if os.path.exists(ses):
+        os.remove(ses)
+    if not pcbnew.ExportSpecctraDSN(board, dsn):
+        sys.exit("DSN export failed")
+    cmd = [JAVA, "-jar", FREEROUTING, "-de", dsn, "-do", ses, "-mp", str(passes),
+           "--gui.enabled=false", "--usage_and_diagnostic_data.disable_analytics=true"]
+    print(" ".join(cmd))
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
+    log = (r.stdout or "") + (r.stderr or "")
+    open(os.path.join(tempfile.gettempdir(), PROJ + "_freerouting.log"), "w", encoding="utf-8").write(log)
+    if not os.path.exists(ses):
+        print(log[-3000:])
+        sys.exit("Freerouting produced no session file")
+    print("importing session", flush=True)
+    if not pcbnew.ImportSpecctraSES(board, ses):
+        sys.exit("SES import failed")
+
+
+def main():
+    route = "--no-route" not in sys.argv
+    write_project()
+    board, fps, errs = build()
+    if errs:
+        print("PLACEMENT PROBLEMS:")
+        for e in errs:
+            print("  " + e)
+    board.Save(PCB)
+    board = pcbnew.LoadBoard(PCB)      # picks up the net classes from the .kicad_pro
+    if route and not errs:
+        run_freerouting(board)
+        print("routed; stitching", flush=True)
+        stitch(board)
+    add_zones(board)
+    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    board.Save(PCB)
+    if route and not errs:
+        fix_starved(PCB)
+    print("saved", PCB, "(%d placement problems)" % len(errs))
+    if errs:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

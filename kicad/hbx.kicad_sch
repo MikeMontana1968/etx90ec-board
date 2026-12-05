@@ -2483,7 +2483,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 248.92 60.96 0)
 			(effects
 				(font
@@ -2651,7 +2651,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 264.16 60.96 0)
 			(effects
 				(font
@@ -2843,7 +2843,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 279.4 60.96 0)
 			(effects
 				(font
@@ -2997,380 +2997,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 292.1 60.96 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "a0df041f-742e-5cd9-ae31-f6eb672a01da")
-		(property "Reference" "R304"
-			(at 295.91 59.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 295.91 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 292.1 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R304")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 292.1 57.15)
-			(xy 292.1 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3538e154-8b52-55e3-b8cd-e60306149031")
-	)
-	(global_label "HBX_AZ_CLK"
-		(shape passive)
-		(at 292.1 54.61 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1f80df0d-2af4-5022-b7f8-71b88c793562")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 292.1 54.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 292.1 64.77)
-			(xy 292.1 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "afc6377e-16af-5956-a0f8-02661cd6e34d")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 292.1 67.31 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "eb2a848e-7f45-5c39-93fd-80bd764f62b5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 292.1 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 307.34 60.96 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "5053c4b4-654f-5ece-aaaf-3d8bfc5a4d62")
-		(property "Reference" "R305"
-			(at 311.15 59.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 311.15 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 307.34 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R305")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 307.34 57.15)
-			(xy 307.34 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e1d4358c-5b74-5ef0-a1f9-e8fac919b618")
-	)
-	(label "HBX_CH1_5V"
-		(at 307.34 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9e5e4609-966a-5670-b8e4-25cb00625b31")
-	)
-	(wire
-		(pts
-			(xy 307.34 64.77)
-			(xy 307.34 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40655c75-994f-512d-bda3-0958376d76de")
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 307.34 67.31 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "91b194c2-7d67-56b7-a9f1-179dced3eb7e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 307.34 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Transistor_FET:2N7000")
-		(at 335.28 60.96 0)
+		(at 307.34 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3378,7 +3006,7 @@
 		(dnp no)
 		(uuid "68365174-a998-5918-b9f5-c2817500ae4b")
 		(property "Reference" "Q302"
-			(at 330.2 54.61 0)
+			(at 302.26 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3387,7 +3015,7 @@
 			)
 		)
 		(property "Value" "2N7000"
-			(at 330.2 69.85 0)
+			(at 302.26 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3396,7 +3024,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3405,7 +3033,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/70226/70226.pdf"
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3414,7 +3042,7 @@
 			)
 		)
 		(property "Description" "0.2A Id, 200V Vds, N-Channel MOSFET, 2.6V Logic Level, TO-92"
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3423,7 +3051,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3432,7 +3060,7 @@
 			)
 		)
 		(property "MPN" "2N7000"
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3441,7 +3069,7 @@
 			)
 		)
 		(property "MPN status" "catalog"
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3450,7 +3078,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: TO-92 transistor assortment (2N3904/2N7000)"
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3459,7 +3087,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3468,7 +3096,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3477,7 +3105,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 335.28 60.96 0)
+			(at 307.34 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3496,8 +3124,8 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 66.04)
-			(xy 337.82 68.58)
+			(xy 309.88 66.04)
+			(xy 309.88 68.58)
 		)
 		(stroke
 			(width 0)
@@ -3507,7 +3135,7 @@
 	)
 	(global_label "HBX_AZ_DATA"
 		(shape passive)
-		(at 337.82 68.58 270)
+		(at 309.88 68.58 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3517,7 +3145,7 @@
 		)
 		(uuid "bc3acf07-0fe9-5af9-bed6-c11d155a1898")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 337.82 68.58 0)
+			(at 309.88 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3529,8 +3157,8 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 60.96)
-			(xy 327.66 60.96)
+			(xy 302.26 60.96)
+			(xy 299.72 60.96)
 		)
 		(stroke
 			(width 0)
@@ -3540,7 +3168,7 @@
 	)
 	(global_label "+3V3"
 		(shape passive)
-		(at 327.66 60.96 180)
+		(at 299.72 60.96 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3550,7 +3178,7 @@
 		)
 		(uuid "c5ce98df-b8f3-5812-918c-994f66ebfee4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 327.66 60.96 0)
+			(at 299.72 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3562,8 +3190,8 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 55.88)
-			(xy 337.82 53.34)
+			(xy 309.88 55.88)
+			(xy 309.88 53.34)
 		)
 		(stroke
 			(width 0)
@@ -3572,7 +3200,7 @@
 		(uuid "3571c530-291e-50bf-b931-869918569cf7")
 	)
 	(label "HBX_CH2_5V"
-		(at 337.82 53.34 90)
+		(at 309.88 53.34 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3580,6 +3208,366 @@
 			(justify left bottom)
 		)
 		(uuid "83bb7239-de74-5af9-b7ce-8b2da74c2635")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 325.12 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a0df041f-742e-5cd9-ae31-f6eb672a01da")
+		(property "Reference" "R304"
+			(at 328.93 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100R"
+			(at 328.93 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "series, jack pin 7"
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "generic"
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "1/4 W 1% metal film 100R"
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN status" "generic"
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser PN" ""
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DigiKey PN" ""
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC PN" ""
+			(at 325.12 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "etx90ec-controller"
+				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
+					(reference "R304")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 325.12 57.15)
+			(xy 325.12 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3538e154-8b52-55e3-b8cd-e60306149031")
+	)
+	(label "HBX_CH2_5V"
+		(at 325.12 54.61 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "11a53099-401e-5763-bd38-b0f09ef90f19")
+	)
+	(wire
+		(pts
+			(xy 325.12 64.77)
+			(xy 325.12 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afc6377e-16af-5956-a0f8-02661cd6e34d")
+	)
+	(label "HBX_P7_AZ_DATA"
+		(at 325.12 67.31 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "011b3db6-f7c0-5850-afb9-b78741a5af82")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 337.82 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5053c4b4-654f-5ece-aaaf-3d8bfc5a4d62")
+		(property "Reference" "R305"
+			(at 341.63 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "47k"
+			(at 341.63 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "generic"
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "1/4 W 1% metal film 47k"
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN status" "generic"
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Mouser PN" ""
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "DigiKey PN" ""
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC PN" ""
+			(at 337.82 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "etx90ec-controller"
+				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
+					(reference "R305")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 57.15)
+			(xy 337.82 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1d4358c-5b74-5ef0-a1f9-e8fac919b618")
+	)
+	(global_label "HBX_AZ_DATA"
+		(shape passive)
+		(at 337.82 54.61 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "da9091a0-ec97-5cc4-80c2-b3529679caad")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 337.82 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 64.77)
+			(xy 337.82 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40655c75-994f-512d-bda3-0958376d76de")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 337.82 67.31 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "91b194c2-7d67-56b7-a9f1-179dced3eb7e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 337.82 67.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3599,7 +3587,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100R"
+		(property "Value" "47k"
 			(at 356.87 62.23 0)
 			(effects
 				(font
@@ -3608,7 +3596,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
 			(at 353.06 60.96 0)
 			(effects
 				(font
@@ -3626,7 +3614,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "series, jack pin 7"
+		(property "Description" "Resistor"
 			(at 353.06 60.96 0)
 			(effects
 				(font
@@ -3644,7 +3632,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "1/4 W 1% metal film 100R"
+		(property "MPN" "1/4 W 1% metal film 47k"
 			(at 353.06 60.96 0)
 			(effects
 				(font
@@ -3739,189 +3727,9 @@
 		)
 		(uuid "e727c241-8dd8-5c7e-99b6-03c22fb31f57")
 	)
-	(label "HBX_P7_AZ_DATA"
+	(global_label "+5V"
+		(shape passive)
 		(at 353.06 67.31 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4893cd18-5eb1-5e4f-b0b7-ea1d89f589f8")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 365.76 60.96 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "176eefb9-8410-5666-90fe-4f3be2dcd2d9")
-		(property "Reference" "R307"
-			(at 369.57 59.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "47k"
-			(at 369.57 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 365.76 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R307")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 365.76 57.15)
-			(xy 365.76 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a7820c55-f892-5110-b3ff-c21bbcd6fe78")
-	)
-	(global_label "HBX_AZ_DATA"
-		(shape passive)
-		(at 365.76 54.61 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "5e3d05c4-7a8e-5fef-95fd-2a80a8760a2c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 365.76 54.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 365.76 64.77)
-			(xy 365.76 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06e955de-bcc5-5e22-9906-47321830f050")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 365.76 67.31 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3929,561 +3737,9 @@
 			)
 			(justify right)
 		)
-		(uuid "931bb43e-51ca-5abb-84e9-d5a6413728ab")
+		(uuid "0abadee6-6e60-54ba-ae99-dc738f747149")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 365.76 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 381 60.96 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f87be4ae-becb-5ab5-b4c8-067f8244eb1b")
-		(property "Reference" "R308"
-			(at 384.81 59.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "47k"
-			(at 384.81 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 381 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R308")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 381 57.15)
-			(xy 381 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77014bd4-7c94-5474-b8e4-15ff47fefe37")
-	)
-	(label "HBX_CH2_5V"
-		(at 381 54.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1b699c1f-818c-58c1-b8f5-da6e040dfa78")
-	)
-	(wire
-		(pts
-			(xy 381 64.77)
-			(xy 381 67.31)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ee885111-5e81-5c7c-b421-c245cf18a07d")
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 381 67.31 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c6ea7678-6f57-5e6a-b139-44c7b930f92b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 381 67.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 30.48 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "69236e04-f55e-50a4-9204-6cb3dc325ad1")
-		(property "Reference" "R309"
-			(at 34.29 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 34.29 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 30.48 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R309")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 30.48 123.19)
-			(xy 30.48 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "73245b5f-c4c0-58c5-aece-53e59dd37df1")
-	)
-	(global_label "HBX_AZ_DATA"
-		(shape passive)
-		(at 30.48 120.65 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "50266987-147b-598a-b88b-bd43d0e15ab4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 30.48 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 30.48 130.81)
-			(xy 30.48 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d8f6c47-7b59-55d3-8318-4a27d10f2b37")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 30.48 133.35 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d23434fb-1795-5327-bcdb-1c1f37785e4c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 30.48 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 43.18 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "40bee516-3556-52d6-8cbe-6ea3f6230b96")
-		(property "Reference" "R310"
-			(at 46.99 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 46.99 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 43.18 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R310")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 43.18 123.19)
-			(xy 43.18 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a6e7059-398c-568d-a0a6-14d1a8e69479")
-	)
-	(label "HBX_CH2_5V"
-		(at 43.18 120.65 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "193b72cb-a7cf-5d2b-9cf5-099eda8b8c79")
-	)
-	(wire
-		(pts
-			(xy 43.18 130.81)
-			(xy 43.18 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b05abfe-7186-51e3-bbaf-7f8442159bd0")
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 43.18 133.35 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "55ae3f8e-5f0f-5237-be42-b4bb06b9195a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 43.18 133.35 0)
+			(at 353.06 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4495,7 +3751,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:2N7000")
-		(at 73.66 127 0)
+		(at 383.54 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4503,7 +3759,7 @@
 		(dnp no)
 		(uuid "8b108965-b7f1-549a-8866-e6fc4852fc62")
 		(property "Reference" "Q303"
-			(at 68.58 120.65 0)
+			(at 378.46 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4512,7 +3768,7 @@
 			)
 		)
 		(property "Value" "2N7000"
-			(at 68.58 135.89 0)
+			(at 378.46 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4521,7 +3777,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4530,7 +3786,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/70226/70226.pdf"
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4539,7 +3795,7 @@
 			)
 		)
 		(property "Description" "0.2A Id, 200V Vds, N-Channel MOSFET, 2.6V Logic Level, TO-92"
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4548,7 +3804,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4557,7 +3813,7 @@
 			)
 		)
 		(property "MPN" "2N7000"
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4566,7 +3822,7 @@
 			)
 		)
 		(property "MPN status" "catalog"
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4575,7 +3831,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: TO-92 transistor assortment (2N3904/2N7000)"
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4584,7 +3840,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4593,7 +3849,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4602,7 +3858,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 73.66 127 0)
+			(at 383.54 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4621,8 +3877,8 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 132.08)
-			(xy 76.2 134.62)
+			(xy 386.08 66.04)
+			(xy 386.08 68.58)
 		)
 		(stroke
 			(width 0)
@@ -4632,7 +3888,7 @@
 	)
 	(global_label "HBX_ALT_CLK"
 		(shape passive)
-		(at 76.2 134.62 270)
+		(at 386.08 68.58 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4642,7 +3898,7 @@
 		)
 		(uuid "d0374d1a-cb7d-571e-8876-04b5ea10727e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 76.2 134.62 0)
+			(at 386.08 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4654,8 +3910,8 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 127)
-			(xy 66.04 127)
+			(xy 378.46 60.96)
+			(xy 375.92 60.96)
 		)
 		(stroke
 			(width 0)
@@ -4665,7 +3921,7 @@
 	)
 	(global_label "+3V3"
 		(shape passive)
-		(at 66.04 127 180)
+		(at 375.92 60.96 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4675,7 +3931,7 @@
 		)
 		(uuid "34cfb937-bfe4-50ce-b5f9-69f0d2984b78")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 66.04 127 0)
+			(at 375.92 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4687,8 +3943,8 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 121.92)
-			(xy 76.2 119.38)
+			(xy 386.08 55.88)
+			(xy 386.08 53.34)
 		)
 		(stroke
 			(width 0)
@@ -4697,7 +3953,7 @@
 		(uuid "1557557e-d0c2-549a-93a1-dccd1650a3b0")
 	)
 	(label "HBX_CH3_5V"
-		(at 76.2 119.38 90)
+		(at 386.08 53.34 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4708,15 +3964,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 91.44 127 0)
+		(at 30.48 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "db5052cc-1cc4-57eb-87f0-3437a4971dfd")
-		(property "Reference" "R311"
-			(at 95.25 125.73 0)
+		(uuid "176eefb9-8410-5666-90fe-4f3be2dcd2d9")
+		(property "Reference" "R307"
+			(at 34.29 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4725,7 +3981,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 95.25 128.27 0)
+			(at 34.29 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4733,8 +3989,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 91.44 127 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4743,7 +3999,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 91.44 127 0)
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4752,7 +4008,7 @@
 			)
 		)
 		(property "Description" "series, jack pin 4"
-			(at 91.44 127 0)
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4761,7 +4017,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 91.44 127 0)
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4770,7 +4026,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 100R"
-			(at 91.44 127 0)
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4779,7 +4035,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 91.44 127 0)
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4788,7 +4044,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 91.44 127 0)
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4797,7 +4053,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 91.44 127 0)
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4806,7 +4062,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 91.44 127 0)
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4815,7 +4071,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 91.44 127 0)
+			(at 30.48 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4826,7 +4082,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R311")
+					(reference "R307")
 					(unit 1)
 				)
 			)
@@ -4834,57 +4090,57 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 123.19)
-			(xy 91.44 120.65)
+			(xy 30.48 123.19)
+			(xy 30.48 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d6aa3c22-b87f-5c34-b855-feaafaea5547")
+		(uuid "a7820c55-f892-5110-b3ff-c21bbcd6fe78")
 	)
 	(label "HBX_CH3_5V"
-		(at 91.44 120.65 90)
+		(at 30.48 120.65 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "72ad140a-9fe2-5609-bdc8-6a865a0cb680")
+		(uuid "c728c677-b739-516b-b0a4-506f435f7e07")
 	)
 	(wire
 		(pts
-			(xy 91.44 130.81)
-			(xy 91.44 133.35)
+			(xy 30.48 130.81)
+			(xy 30.48 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ae3dd44d-f7bc-54d3-bfc6-4d701e883ff4")
+		(uuid "06e955de-bcc5-5e22-9906-47321830f050")
 	)
 	(label "HBX_P4_ALT_CLK"
-		(at 91.44 133.35 270)
+		(at 30.48 133.35 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "9c53b43f-0827-5888-9647-5f91f1caea88")
+		(uuid "89ff7ce0-c99f-568d-b882-5176b29ca040")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 104.14 127 0)
+		(at 43.18 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6f8b669b-ced3-5447-9f25-26c82bb60dc1")
-		(property "Reference" "R312"
-			(at 107.95 125.73 0)
+		(uuid "f87be4ae-becb-5ab5-b4c8-067f8244eb1b")
+		(property "Reference" "R308"
+			(at 46.99 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4893,7 +4149,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 107.95 128.27 0)
+			(at 46.99 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4901,8 +4157,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 104.14 127 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4911,7 +4167,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 104.14 127 0)
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4920,7 +4176,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 104.14 127 0)
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4929,7 +4185,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 104.14 127 0)
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4938,7 +4194,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 104.14 127 0)
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4947,7 +4203,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 104.14 127 0)
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4956,7 +4212,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 104.14 127 0)
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4965,7 +4221,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 104.14 127 0)
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4974,7 +4230,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 104.14 127 0)
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4983,7 +4239,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 104.14 127 0)
+			(at 43.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4994,7 +4250,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R312")
+					(reference "R308")
 					(unit 1)
 				)
 			)
@@ -5002,18 +4258,18 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 123.19)
-			(xy 104.14 120.65)
+			(xy 43.18 123.19)
+			(xy 43.18 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "921f6532-d2fb-5f3c-92be-7f100a0701a7")
+		(uuid "77014bd4-7c94-5474-b8e4-15ff47fefe37")
 	)
 	(global_label "HBX_ALT_CLK"
 		(shape passive)
-		(at 104.14 120.65 90)
+		(at 43.18 120.65 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5021,9 +4277,9 @@
 			)
 			(justify left)
 		)
-		(uuid "e4a2705d-0d88-5014-96b5-135e1261b72f")
+		(uuid "1d472f71-3b28-5c1d-8975-7d9dfd42411b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 104.14 120.65 0)
+			(at 43.18 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5035,18 +4291,18 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 130.81)
-			(xy 104.14 133.35)
+			(xy 43.18 130.81)
+			(xy 43.18 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9121b8d4-70c9-5d9e-95e6-9449a8e67842")
+		(uuid "ee885111-5e81-5c7c-b421-c245cf18a07d")
 	)
 	(global_label "+3V3"
 		(shape passive)
-		(at 104.14 133.35 270)
+		(at 43.18 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5054,9 +4310,9 @@
 			)
 			(justify right)
 		)
-		(uuid "018e2f23-1948-5ce1-bcc6-62ca69e5d716")
+		(uuid "c6ea7678-6f57-5e6a-b139-44c7b930f92b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 104.14 133.35 0)
+			(at 43.18 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5068,15 +4324,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 119.38 127 0)
+		(at 58.42 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8369c814-021f-523a-b5ea-f810f5d6080c")
-		(property "Reference" "R313"
-			(at 123.19 125.73 0)
+		(uuid "69236e04-f55e-50a4-9204-6cb3dc325ad1")
+		(property "Reference" "R309"
+			(at 62.23 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5085,7 +4341,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 123.19 128.27 0)
+			(at 62.23 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5093,8 +4349,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 119.38 127 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5103,7 +4359,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 127 0)
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5112,7 +4368,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 119.38 127 0)
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5121,7 +4377,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 119.38 127 0)
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5130,7 +4386,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 119.38 127 0)
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5139,7 +4395,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 119.38 127 0)
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5148,7 +4404,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 119.38 127 0)
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5157,7 +4413,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 119.38 127 0)
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5166,7 +4422,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 119.38 127 0)
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5175,7 +4431,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 119.38 127 0)
+			(at 58.42 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5186,7 +4442,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R313")
+					(reference "R309")
 					(unit 1)
 				)
 			)
@@ -5194,39 +4450,39 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 123.19)
-			(xy 119.38 120.65)
+			(xy 58.42 123.19)
+			(xy 58.42 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "972c6ff9-69b3-52fc-a5d9-74c0701e7b16")
+		(uuid "73245b5f-c4c0-58c5-aece-53e59dd37df1")
 	)
 	(label "HBX_CH3_5V"
-		(at 119.38 120.65 90)
+		(at 58.42 120.65 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "0636da27-22b3-5c43-810f-0840e3773d3d")
+		(uuid "fb5e39e3-8d69-51d6-ba87-ed43b4a1c987")
 	)
 	(wire
 		(pts
-			(xy 119.38 130.81)
-			(xy 119.38 133.35)
+			(xy 58.42 130.81)
+			(xy 58.42 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a545cbe2-32e5-5c22-8b24-f0e933fcfe42")
+		(uuid "3d8f6c47-7b59-55d3-8318-4a27d10f2b37")
 	)
 	(global_label "+5V"
 		(shape passive)
-		(at 119.38 133.35 270)
+		(at 58.42 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5234,381 +4490,9 @@
 			)
 			(justify right)
 		)
-		(uuid "651a4a4f-9ff4-5242-8b02-194a711cf201")
+		(uuid "d23434fb-1795-5327-bcdb-1c1f37785e4c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.38 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 132.08 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "2c75f1b8-1dec-51d5-8658-e6c222b2a154")
-		(property "Reference" "R314"
-			(at 135.89 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 135.89 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 132.08 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R314")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 132.08 123.19)
-			(xy 132.08 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be41a7ac-d7da-5628-b015-c0b8ed78fb01")
-	)
-	(global_label "HBX_ALT_CLK"
-		(shape passive)
-		(at 132.08 120.65 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "6d2b8369-6cc3-5fd7-83aa-ab937cc10acf")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 132.08 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 132.08 130.81)
-			(xy 132.08 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5aa013d-8d92-5f6a-a39f-e1ca862d0a40")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 132.08 133.35 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ff18686b-ca52-509e-8faa-8bc3342a2b84")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 132.08 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 147.32 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "f874a17e-8ffc-57b3-b6a5-0334fae6b3d6")
-		(property "Reference" "R315"
-			(at 151.13 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 151.13 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 147.32 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R315")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 147.32 123.19)
-			(xy 147.32 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "535a1006-1886-54ba-aacf-5b781b313ecf")
-	)
-	(label "HBX_CH3_5V"
-		(at 147.32 120.65 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "459a951f-862f-5cab-8870-d0f9aa9a64fd")
-	)
-	(wire
-		(pts
-			(xy 147.32 130.81)
-			(xy 147.32 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b36dee42-3f0d-5739-aa06-03bf0e72943a")
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 147.32 133.35 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0d778e24-d67b-5d10-82d6-d89513f1b07b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 147.32 133.35 0)
+			(at 58.42 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5620,7 +4504,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:2N7000")
-		(at 177.8 127 0)
+		(at 88.9 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5628,7 +4512,7 @@
 		(dnp no)
 		(uuid "60497771-07d1-503d-9df8-0c17557c728b")
 		(property "Reference" "Q304"
-			(at 172.72 120.65 0)
+			(at 83.82 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5637,7 +4521,7 @@
 			)
 		)
 		(property "Value" "2N7000"
-			(at 172.72 135.89 0)
+			(at 83.82 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5646,7 +4530,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5655,7 +4539,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/70226/70226.pdf"
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5664,7 +4548,7 @@
 			)
 		)
 		(property "Description" "0.2A Id, 200V Vds, N-Channel MOSFET, 2.6V Logic Level, TO-92"
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5673,7 +4557,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5682,7 +4566,7 @@
 			)
 		)
 		(property "MPN" "2N7000"
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5691,7 +4575,7 @@
 			)
 		)
 		(property "MPN status" "catalog"
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5700,7 +4584,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: TO-92 transistor assortment (2N3904/2N7000)"
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5709,7 +4593,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5718,7 +4602,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5727,7 +4611,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 177.8 127 0)
+			(at 88.9 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5746,8 +4630,8 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 132.08)
-			(xy 180.34 134.62)
+			(xy 91.44 132.08)
+			(xy 91.44 134.62)
 		)
 		(stroke
 			(width 0)
@@ -5757,7 +4641,7 @@
 	)
 	(global_label "HBX_ALT_DATA"
 		(shape passive)
-		(at 180.34 134.62 270)
+		(at 91.44 134.62 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5767,7 +4651,7 @@
 		)
 		(uuid "f7933212-e135-58d3-b826-161f52ba0630")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.34 134.62 0)
+			(at 91.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5779,8 +4663,8 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 127)
-			(xy 170.18 127)
+			(xy 83.82 127)
+			(xy 81.28 127)
 		)
 		(stroke
 			(width 0)
@@ -5790,7 +4674,7 @@
 	)
 	(global_label "+3V3"
 		(shape passive)
-		(at 170.18 127 180)
+		(at 81.28 127 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5800,7 +4684,7 @@
 		)
 		(uuid "b550fe7c-c446-5500-b13c-bada0cfb231d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 127 0)
+			(at 81.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5812,8 +4696,8 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 121.92)
-			(xy 180.34 119.38)
+			(xy 91.44 121.92)
+			(xy 91.44 119.38)
 		)
 		(stroke
 			(width 0)
@@ -5822,7 +4706,7 @@
 		(uuid "7f60feb1-c262-5dcf-9690-ec9233f2b710")
 	)
 	(label "HBX_CH4_5V"
-		(at 180.34 119.38 90)
+		(at 91.44 119.38 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5833,15 +4717,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 193.04 127 0)
+		(at 104.14 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1a338274-2ede-55c2-8627-422cdca47ada")
-		(property "Reference" "R316"
-			(at 196.85 125.73 0)
+		(uuid "40bee516-3556-52d6-8cbe-6ea3f6230b96")
+		(property "Reference" "R310"
+			(at 107.95 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5850,7 +4734,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 196.85 128.27 0)
+			(at 107.95 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5858,8 +4742,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 193.04 127 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5868,7 +4752,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 127 0)
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5877,7 +4761,7 @@
 			)
 		)
 		(property "Description" "series, jack pin 5"
-			(at 193.04 127 0)
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5886,7 +4770,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 193.04 127 0)
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5895,7 +4779,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 100R"
-			(at 193.04 127 0)
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5904,7 +4788,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 193.04 127 0)
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5913,7 +4797,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 193.04 127 0)
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5922,7 +4806,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 193.04 127 0)
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5931,7 +4815,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 193.04 127 0)
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5940,7 +4824,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 193.04 127 0)
+			(at 104.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5951,7 +4835,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R316")
+					(reference "R310")
 					(unit 1)
 				)
 			)
@@ -5959,57 +4843,57 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 123.19)
-			(xy 193.04 120.65)
+			(xy 104.14 123.19)
+			(xy 104.14 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9b331c09-112e-5e5a-935e-9647df14e5b0")
+		(uuid "9a6e7059-398c-568d-a0a6-14d1a8e69479")
 	)
 	(label "HBX_CH4_5V"
-		(at 193.04 120.65 90)
+		(at 104.14 120.65 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "d877cb2f-0269-563a-9d61-d74187f39967")
+		(uuid "193b72cb-a7cf-5d2b-9cf5-099eda8b8c79")
 	)
 	(wire
 		(pts
-			(xy 193.04 130.81)
-			(xy 193.04 133.35)
+			(xy 104.14 130.81)
+			(xy 104.14 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9fdde447-eb92-5532-aaba-9845f13406fd")
+		(uuid "9b05abfe-7186-51e3-bbaf-7f8442159bd0")
 	)
 	(label "HBX_P5_ALT_DATA"
-		(at 193.04 133.35 270)
+		(at 104.14 133.35 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "3525346a-cec1-520f-928d-4213c262e218")
+		(uuid "7b0d14c6-f64c-58cb-bdb4-a9e743517e34")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 208.28 129.54 0)
+		(at 119.38 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "db2cde5c-139e-5ad2-8481-0a5aebc6c940")
-		(property "Reference" "R317"
-			(at 212.09 128.27 0)
+		(uuid "db5052cc-1cc4-57eb-87f0-3437a4971dfd")
+		(property "Reference" "R311"
+			(at 123.19 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6018,7 +4902,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 212.09 130.81 0)
+			(at 123.19 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6026,8 +4910,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 208.28 129.54 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6036,7 +4920,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 208.28 129.54 0)
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6045,7 +4929,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 208.28 129.54 0)
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6054,7 +4938,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 208.28 129.54 0)
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6063,7 +4947,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 208.28 129.54 0)
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6072,7 +4956,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 208.28 129.54 0)
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6081,7 +4965,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 208.28 129.54 0)
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6090,7 +4974,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 208.28 129.54 0)
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6099,7 +4983,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 208.28 129.54 0)
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6108,7 +4992,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 208.28 129.54 0)
+			(at 119.38 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6119,7 +5003,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R317")
+					(reference "R311")
 					(unit 1)
 				)
 			)
@@ -6127,18 +5011,18 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 125.73)
-			(xy 208.28 123.19)
+			(xy 119.38 125.73)
+			(xy 119.38 123.19)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "853df277-7dee-5907-93e5-e39b3ca454c1")
+		(uuid "d6aa3c22-b87f-5c34-b855-feaafaea5547")
 	)
 	(global_label "HBX_ALT_DATA"
 		(shape passive)
-		(at 208.28 123.19 90)
+		(at 119.38 123.19 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6146,9 +5030,9 @@
 			)
 			(justify left)
 		)
-		(uuid "f6ac74ac-afbe-5f8a-9e23-84e4bcde09b2")
+		(uuid "68a66c2e-e69b-5862-8383-da0ebe880727")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 208.28 123.19 0)
+			(at 119.38 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6160,18 +5044,18 @@
 	)
 	(wire
 		(pts
-			(xy 208.28 133.35)
-			(xy 208.28 135.89)
+			(xy 119.38 133.35)
+			(xy 119.38 135.89)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6efe8c9c-a0e5-5259-800d-4a7b674faed2")
+		(uuid "ae3dd44d-f7bc-54d3-bfc6-4d701e883ff4")
 	)
 	(global_label "+3V3"
 		(shape passive)
-		(at 208.28 135.89 270)
+		(at 119.38 135.89 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6179,9 +5063,9 @@
 			)
 			(justify right)
 		)
-		(uuid "0fcd8889-67b1-50d4-b9e1-1e7edf156bca")
+		(uuid "a811b593-ab22-5dca-ab76-9b0d4817ed01")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 208.28 135.89 0)
+			(at 119.38 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6193,15 +5077,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 220.98 127 0)
+		(at 132.08 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "23f8f453-3ccd-5788-900d-da3d0e4bbc08")
-		(property "Reference" "R318"
-			(at 224.79 125.73 0)
+		(uuid "6f8b669b-ced3-5447-9f25-26c82bb60dc1")
+		(property "Reference" "R312"
+			(at 135.89 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6210,7 +5094,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 224.79 128.27 0)
+			(at 135.89 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6218,8 +5102,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 220.98 127 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6228,7 +5112,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 127 0)
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6237,7 +5121,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 220.98 127 0)
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6246,7 +5130,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 220.98 127 0)
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6255,7 +5139,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 220.98 127 0)
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6264,7 +5148,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 220.98 127 0)
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6273,7 +5157,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 220.98 127 0)
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6282,7 +5166,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 220.98 127 0)
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6291,7 +5175,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 220.98 127 0)
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6300,7 +5184,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 220.98 127 0)
+			(at 132.08 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6311,7 +5195,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R318")
+					(reference "R312")
 					(unit 1)
 				)
 			)
@@ -6319,39 +5203,39 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 123.19)
-			(xy 220.98 120.65)
+			(xy 132.08 123.19)
+			(xy 132.08 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e5f4f5b4-7d4d-5b0f-9a8a-88f814414183")
+		(uuid "921f6532-d2fb-5f3c-92be-7f100a0701a7")
 	)
 	(label "HBX_CH4_5V"
-		(at 220.98 120.65 90)
+		(at 132.08 120.65 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "f7696104-49ae-535e-a254-720ce06618f0")
+		(uuid "49e98982-b521-55f1-9582-9b171678f8c5")
 	)
 	(wire
 		(pts
-			(xy 220.98 130.81)
-			(xy 220.98 133.35)
+			(xy 132.08 130.81)
+			(xy 132.08 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "70f50698-8ece-586b-b5e6-a16cb2f5861c")
+		(uuid "9121b8d4-70c9-5d9e-95e6-9449a8e67842")
 	)
 	(global_label "+5V"
 		(shape passive)
-		(at 220.98 133.35 270)
+		(at 132.08 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6359,381 +5243,9 @@
 			)
 			(justify right)
 		)
-		(uuid "478e47d2-5678-5999-a768-dd0df35c6133")
+		(uuid "018e2f23-1948-5ce1-bcc6-62ca69e5d716")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 220.98 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 236.22 129.54 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "a14ebac8-fc7e-536c-89ba-60243fadb5fb")
-		(property "Reference" "R319"
-			(at 240.03 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 240.03 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 236.22 129.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R319")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 236.22 125.73)
-			(xy 236.22 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "029eedb6-8e9b-590a-bc28-634b56347226")
-	)
-	(global_label "HBX_ALT_DATA"
-		(shape passive)
-		(at 236.22 123.19 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "19953f9a-d1be-5a5b-b7d5-e308a5681de7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 236.22 123.19 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 236.22 133.35)
-			(xy 236.22 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3adb02ce-e140-55c9-8737-5ae9e6ba8ff3")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 236.22 135.89 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7f6235c4-2343-5f92-a350-50564718f613")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 236.22 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 248.92 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "9b5bd0bf-a3f8-57cc-8f4c-e86408791e80")
-		(property "Reference" "R320"
-			(at 252.73 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 252.73 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 248.92 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R320")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 248.92 123.19)
-			(xy 248.92 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8108b1ff-654d-5f6c-bb06-80b576771b42")
-	)
-	(label "HBX_CH4_5V"
-		(at 248.92 120.65 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e7a6688a-c0c3-5eab-bac9-ddb97ea3a3ec")
-	)
-	(wire
-		(pts
-			(xy 248.92 130.81)
-			(xy 248.92 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "17e34b0a-9a62-5a02-885c-59c9ec1e7d59")
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 248.92 133.35 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b853a16b-75a6-5132-9b75-1456c96c0388")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 248.92 133.35 0)
+			(at 132.08 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6745,7 +5257,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:2N7000")
-		(at 279.4 127 0)
+		(at 162.56 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6753,7 +5265,7 @@
 		(dnp no)
 		(uuid "683d9178-ff6c-5192-a9a5-315caf7dc125")
 		(property "Reference" "Q305"
-			(at 274.32 120.65 0)
+			(at 157.48 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6762,7 +5274,7 @@
 			)
 		)
 		(property "Value" "2N7000"
-			(at 274.32 135.89 0)
+			(at 157.48 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6771,7 +5283,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6780,7 +5292,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/70226/70226.pdf"
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6789,7 +5301,7 @@
 			)
 		)
 		(property "Description" "0.2A Id, 200V Vds, N-Channel MOSFET, 2.6V Logic Level, TO-92"
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6798,7 +5310,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6807,7 +5319,7 @@
 			)
 		)
 		(property "MPN" "2N7000"
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6816,7 +5328,7 @@
 			)
 		)
 		(property "MPN status" "catalog"
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6825,7 +5337,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: TO-92 transistor assortment (2N3904/2N7000)"
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6834,7 +5346,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6843,7 +5355,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6852,7 +5364,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 279.4 127 0)
+			(at 162.56 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6871,8 +5383,8 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 132.08)
-			(xy 281.94 134.62)
+			(xy 165.1 132.08)
+			(xy 165.1 134.62)
 		)
 		(stroke
 			(width 0)
@@ -6882,7 +5394,7 @@
 	)
 	(global_label "HBX_AUX_CLK"
 		(shape passive)
-		(at 281.94 134.62 270)
+		(at 165.1 134.62 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6892,7 +5404,7 @@
 		)
 		(uuid "efe8f705-447b-5a3f-a950-0f2e3a26e169")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 281.94 134.62 0)
+			(at 165.1 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6904,8 +5416,8 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 127)
-			(xy 271.78 127)
+			(xy 157.48 127)
+			(xy 154.94 127)
 		)
 		(stroke
 			(width 0)
@@ -6915,7 +5427,7 @@
 	)
 	(global_label "+3V3"
 		(shape passive)
-		(at 271.78 127 180)
+		(at 154.94 127 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6925,7 +5437,7 @@
 		)
 		(uuid "921e0a69-8104-5e30-9a37-20db099429dc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 271.78 127 0)
+			(at 154.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6937,8 +5449,8 @@
 	)
 	(wire
 		(pts
-			(xy 281.94 121.92)
-			(xy 281.94 119.38)
+			(xy 165.1 121.92)
+			(xy 165.1 119.38)
 		)
 		(stroke
 			(width 0)
@@ -6947,7 +5459,7 @@
 		(uuid "d6de912c-103f-535a-98f4-835812c47b6d")
 	)
 	(label "HBX_CH5_5V"
-		(at 281.94 119.38 90)
+		(at 165.1 119.38 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6958,15 +5470,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 297.18 127 0)
+		(at 180.34 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "73cd87cd-a48a-507b-af79-92c841b9349a")
-		(property "Reference" "R321"
-			(at 300.99 125.73 0)
+		(uuid "8369c814-021f-523a-b5ea-f810f5d6080c")
+		(property "Reference" "R313"
+			(at 184.15 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6975,7 +5487,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 300.99 128.27 0)
+			(at 184.15 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6983,8 +5495,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 297.18 127 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6993,7 +5505,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 297.18 127 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7002,7 +5514,7 @@
 			)
 		)
 		(property "Description" "series, jack pin 2"
-			(at 297.18 127 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7011,7 +5523,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 297.18 127 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7020,7 +5532,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 100R"
-			(at 297.18 127 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7029,7 +5541,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 297.18 127 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7038,7 +5550,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 297.18 127 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7047,7 +5559,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 297.18 127 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7056,7 +5568,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 297.18 127 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7065,7 +5577,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 297.18 127 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7076,7 +5588,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R321")
+					(reference "R313")
 					(unit 1)
 				)
 			)
@@ -7084,57 +5596,57 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 123.19)
-			(xy 297.18 120.65)
+			(xy 180.34 123.19)
+			(xy 180.34 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "85428381-00d3-516f-bae7-8e054f0a4438")
+		(uuid "972c6ff9-69b3-52fc-a5d9-74c0701e7b16")
 	)
 	(label "HBX_CH5_5V"
-		(at 297.18 120.65 90)
+		(at 180.34 120.65 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "672729d0-e5ff-51c4-9a52-8a5475050f26")
+		(uuid "0636da27-22b3-5c43-810f-0840e3773d3d")
 	)
 	(wire
 		(pts
-			(xy 297.18 130.81)
-			(xy 297.18 133.35)
+			(xy 180.34 130.81)
+			(xy 180.34 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "82cdd8da-6df3-585b-abd5-b78b22a8cf29")
+		(uuid "a545cbe2-32e5-5c22-8b24-f0e933fcfe42")
 	)
 	(label "HBX_P2_AUX_CLK"
-		(at 297.18 133.35 270)
+		(at 180.34 133.35 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "e9c87226-d707-5246-9384-6a431cfd03a2")
+		(uuid "1a0f979d-efe9-5953-8df1-1bdba7b17546")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 309.88 127 0)
+		(at 193.04 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "661a2ff3-a757-56b5-9b59-f17d3948fb94")
-		(property "Reference" "R322"
-			(at 313.69 125.73 0)
+		(uuid "2c75f1b8-1dec-51d5-8658-e6c222b2a154")
+		(property "Reference" "R314"
+			(at 196.85 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7143,7 +5655,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 313.69 128.27 0)
+			(at 196.85 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7151,8 +5663,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 309.88 127 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7161,7 +5673,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 309.88 127 0)
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7170,7 +5682,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 309.88 127 0)
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7179,7 +5691,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 309.88 127 0)
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7188,7 +5700,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 309.88 127 0)
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7197,7 +5709,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 309.88 127 0)
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7206,7 +5718,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 309.88 127 0)
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7215,7 +5727,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 309.88 127 0)
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7224,7 +5736,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 309.88 127 0)
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7233,7 +5745,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 309.88 127 0)
+			(at 193.04 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7244,7 +5756,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R322")
+					(reference "R314")
 					(unit 1)
 				)
 			)
@@ -7252,18 +5764,18 @@
 	)
 	(wire
 		(pts
-			(xy 309.88 123.19)
-			(xy 309.88 120.65)
+			(xy 193.04 123.19)
+			(xy 193.04 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "93d60729-f3b1-5739-850d-e4a7e67695c7")
+		(uuid "be41a7ac-d7da-5628-b015-c0b8ed78fb01")
 	)
 	(global_label "HBX_AUX_CLK"
 		(shape passive)
-		(at 309.88 120.65 90)
+		(at 193.04 120.65 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7271,9 +5783,9 @@
 			)
 			(justify left)
 		)
-		(uuid "0ba3da86-8712-5118-bb97-16c7f57cdcef")
+		(uuid "6d2b8369-6cc3-5fd7-83aa-ab937cc10acf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 309.88 120.65 0)
+			(at 193.04 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7285,18 +5797,18 @@
 	)
 	(wire
 		(pts
-			(xy 309.88 130.81)
-			(xy 309.88 133.35)
+			(xy 193.04 130.81)
+			(xy 193.04 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a4e1e2d2-e3bc-5e78-83e7-a0a4176d33e2")
+		(uuid "d5aa013d-8d92-5f6a-a39f-e1ca862d0a40")
 	)
 	(global_label "+3V3"
 		(shape passive)
-		(at 309.88 133.35 270)
+		(at 193.04 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7304,9 +5816,9 @@
 			)
 			(justify right)
 		)
-		(uuid "6e580288-ecfc-5e4c-8559-0a0180f1b026")
+		(uuid "ff18686b-ca52-509e-8faa-8bc3342a2b84")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 309.88 133.35 0)
+			(at 193.04 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7318,15 +5830,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 325.12 127 0)
+		(at 208.28 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8ed07ee9-6520-5258-83f6-38cc3e988507")
-		(property "Reference" "R323"
-			(at 328.93 125.73 0)
+		(uuid "f874a17e-8ffc-57b3-b6a5-0334fae6b3d6")
+		(property "Reference" "R315"
+			(at 212.09 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7335,7 +5847,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 328.93 128.27 0)
+			(at 212.09 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7343,8 +5855,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 325.12 127 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7353,7 +5865,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 325.12 127 0)
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7362,7 +5874,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 325.12 127 0)
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7371,7 +5883,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 325.12 127 0)
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7380,7 +5892,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 325.12 127 0)
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7389,7 +5901,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 325.12 127 0)
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7398,7 +5910,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 325.12 127 0)
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7407,7 +5919,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 325.12 127 0)
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7416,7 +5928,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 325.12 127 0)
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7425,7 +5937,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 325.12 127 0)
+			(at 208.28 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7436,7 +5948,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R323")
+					(reference "R315")
 					(unit 1)
 				)
 			)
@@ -7444,39 +5956,39 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 123.19)
-			(xy 325.12 120.65)
+			(xy 208.28 123.19)
+			(xy 208.28 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "66ed873e-2204-58ed-a38a-b93330f01593")
+		(uuid "535a1006-1886-54ba-aacf-5b781b313ecf")
 	)
 	(label "HBX_CH5_5V"
-		(at 325.12 120.65 90)
+		(at 208.28 120.65 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "cc4af823-d85c-5f57-8f1d-7472e4678c77")
+		(uuid "459a951f-862f-5cab-8870-d0f9aa9a64fd")
 	)
 	(wire
 		(pts
-			(xy 325.12 130.81)
-			(xy 325.12 133.35)
+			(xy 208.28 130.81)
+			(xy 208.28 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "02a4f059-f378-5b29-93cf-e050878074ef")
+		(uuid "b36dee42-3f0d-5739-aa06-03bf0e72943a")
 	)
 	(global_label "+5V"
 		(shape passive)
-		(at 325.12 133.35 270)
+		(at 208.28 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7484,381 +5996,9 @@
 			)
 			(justify right)
 		)
-		(uuid "39af1bb1-7105-555c-880b-cea0802fa21a")
+		(uuid "0d778e24-d67b-5d10-82d6-d89513f1b07b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 325.12 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 337.82 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "e2494437-4c56-58a3-8977-af424ecb3cf4")
-		(property "Reference" "R324"
-			(at 341.63 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 341.63 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 337.82 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R324")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 337.82 123.19)
-			(xy 337.82 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "04e052f5-091e-548e-b1ac-5876824bcb90")
-	)
-	(global_label "HBX_AUX_CLK"
-		(shape passive)
-		(at 337.82 120.65 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "627578a4-8b14-5a1b-bf05-2e60e275d522")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 337.82 120.65 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 337.82 130.81)
-			(xy 337.82 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a9a6ce6-7e4e-53e3-b243-a37ebbb6b5fb")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 337.82 133.35 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a295e5c9-d768-51a7-9106-3d5e841234a8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 337.82 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 353.06 127 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "fa736972-cadd-5c2e-84e5-6f6183b425af")
-		(property "Reference" "R325"
-			(at 356.87 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 356.87 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 353.06 127 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R325")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 353.06 123.19)
-			(xy 353.06 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c2b0c4cc-fcdd-5803-a6b2-66d159027cc5")
-	)
-	(label "HBX_CH5_5V"
-		(at 353.06 120.65 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5d05ea54-17f0-5755-8a8d-6aef2fbf6dde")
-	)
-	(wire
-		(pts
-			(xy 353.06 130.81)
-			(xy 353.06 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5851c830-e95a-5383-9906-96a9b0b9d361")
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 353.06 133.35 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "464f453a-177a-5a17-ad3c-f63937316889")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 353.06 133.35 0)
+			(at 208.28 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7870,7 +6010,7 @@
 	)
 	(symbol
 		(lib_id "Transistor_FET:2N7000")
-		(at 383.54 127 0)
+		(at 238.76 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7878,7 +6018,7 @@
 		(dnp no)
 		(uuid "13e5581b-9dc4-59cc-9339-846339675a5f")
 		(property "Reference" "Q306"
-			(at 378.46 120.65 0)
+			(at 233.68 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7887,7 +6027,7 @@
 			)
 		)
 		(property "Value" "2N7000"
-			(at 378.46 135.89 0)
+			(at 233.68 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7896,7 +6036,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7905,7 +6045,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.vishay.com/docs/70226/70226.pdf"
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7914,7 +6054,7 @@
 			)
 		)
 		(property "Description" "0.2A Id, 200V Vds, N-Channel MOSFET, 2.6V Logic Level, TO-92"
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7923,7 +6063,7 @@
 			)
 		)
 		(property "Manufacturer" "onsemi"
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7932,7 +6072,7 @@
 			)
 		)
 		(property "MPN" "2N7000"
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7941,7 +6081,7 @@
 			)
 		)
 		(property "MPN status" "catalog"
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7950,7 +6090,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: TO-92 transistor assortment (2N3904/2N7000)"
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7959,7 +6099,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7968,7 +6108,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7977,7 +6117,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 383.54 127 0)
+			(at 238.76 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7996,8 +6136,8 @@
 	)
 	(wire
 		(pts
-			(xy 386.08 132.08)
-			(xy 386.08 134.62)
+			(xy 241.3 132.08)
+			(xy 241.3 134.62)
 		)
 		(stroke
 			(width 0)
@@ -8007,7 +6147,7 @@
 	)
 	(global_label "HBX_AUX_DATA"
 		(shape passive)
-		(at 386.08 134.62 270)
+		(at 241.3 134.62 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8017,7 +6157,7 @@
 		)
 		(uuid "9001b769-372e-5aa5-a7c2-09fb1ba81789")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 386.08 134.62 0)
+			(at 241.3 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8029,8 +6169,8 @@
 	)
 	(wire
 		(pts
-			(xy 378.46 127)
-			(xy 375.92 127)
+			(xy 233.68 127)
+			(xy 231.14 127)
 		)
 		(stroke
 			(width 0)
@@ -8040,7 +6180,7 @@
 	)
 	(global_label "+3V3"
 		(shape passive)
-		(at 375.92 127 180)
+		(at 231.14 127 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8050,7 +6190,7 @@
 		)
 		(uuid "3bd856bb-d310-5eab-8dc5-db90ba55cf50")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 375.92 127 0)
+			(at 231.14 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8062,8 +6202,8 @@
 	)
 	(wire
 		(pts
-			(xy 386.08 121.92)
-			(xy 386.08 119.38)
+			(xy 241.3 121.92)
+			(xy 241.3 119.38)
 		)
 		(stroke
 			(width 0)
@@ -8072,7 +6212,7 @@
 		(uuid "7595ab61-6604-5666-b3a1-c72885d7aafd")
 	)
 	(label "HBX_CH6_5V"
-		(at 386.08 119.38 90)
+		(at 241.3 119.38 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8083,15 +6223,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 30.48 193.04 0)
+		(at 254 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4beb11b5-dd8f-54e6-83fc-4b83ad3fea0e")
-		(property "Reference" "R326"
-			(at 34.29 191.77 0)
+		(uuid "1a338274-2ede-55c2-8627-422cdca47ada")
+		(property "Reference" "R316"
+			(at 257.81 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8100,7 +6240,7 @@
 			)
 		)
 		(property "Value" "100R"
-			(at 34.29 194.31 0)
+			(at 257.81 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8108,8 +6248,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 30.48 193.04 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8118,7 +6258,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 193.04 0)
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8127,7 +6267,7 @@
 			)
 		)
 		(property "Description" "series, jack pin 3"
-			(at 30.48 193.04 0)
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8136,7 +6276,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 30.48 193.04 0)
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8145,7 +6285,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 100R"
-			(at 30.48 193.04 0)
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8154,7 +6294,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 30.48 193.04 0)
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8163,7 +6303,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 30.48 193.04 0)
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8172,7 +6312,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 30.48 193.04 0)
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8181,7 +6321,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 30.48 193.04 0)
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8190,7 +6330,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 30.48 193.04 0)
+			(at 254 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8201,7 +6341,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R326")
+					(reference "R316")
 					(unit 1)
 				)
 			)
@@ -8209,57 +6349,57 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 189.23)
-			(xy 30.48 186.69)
+			(xy 254 123.19)
+			(xy 254 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0d5a3dbf-b465-5f67-9906-9e28ba24ab76")
+		(uuid "9b331c09-112e-5e5a-935e-9647df14e5b0")
 	)
 	(label "HBX_CH6_5V"
-		(at 30.48 186.69 90)
+		(at 254 120.65 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "d7ded351-07b7-5ef1-b6a5-fc06c1876d87")
+		(uuid "d877cb2f-0269-563a-9d61-d74187f39967")
 	)
 	(wire
 		(pts
-			(xy 30.48 196.85)
-			(xy 30.48 199.39)
+			(xy 254 130.81)
+			(xy 254 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "89a7bb74-79da-5adc-bc41-d9232f8a1b90")
+		(uuid "9fdde447-eb92-5532-aaba-9845f13406fd")
 	)
 	(label "HBX_P3_AUX_DATA"
-		(at 30.48 199.39 270)
+		(at 254 133.35 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "50f76916-bd83-518b-a501-5872e69636c7")
+		(uuid "3525346a-cec1-520f-928d-4213c262e218")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 43.18 195.58 0)
+		(at 269.24 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d66a5af3-e6ca-53f7-9702-69996eb526da")
-		(property "Reference" "R327"
-			(at 46.99 194.31 0)
+		(uuid "db2cde5c-139e-5ad2-8481-0a5aebc6c940")
+		(property "Reference" "R317"
+			(at 273.05 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8268,7 +6408,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 46.99 196.85 0)
+			(at 273.05 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8276,8 +6416,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 43.18 195.58 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8286,7 +6426,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 195.58 0)
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8295,7 +6435,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 43.18 195.58 0)
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8304,7 +6444,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 43.18 195.58 0)
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8313,7 +6453,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 43.18 195.58 0)
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8322,7 +6462,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 43.18 195.58 0)
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8331,7 +6471,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 43.18 195.58 0)
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8340,7 +6480,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 43.18 195.58 0)
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8349,7 +6489,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 43.18 195.58 0)
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8358,7 +6498,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 43.18 195.58 0)
+			(at 269.24 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8369,7 +6509,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R327")
+					(reference "R317")
 					(unit 1)
 				)
 			)
@@ -8377,18 +6517,18 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 191.77)
-			(xy 43.18 189.23)
+			(xy 269.24 125.73)
+			(xy 269.24 123.19)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bb685d79-e218-5365-9661-ab71726d90a9")
+		(uuid "853df277-7dee-5907-93e5-e39b3ca454c1")
 	)
 	(global_label "HBX_AUX_DATA"
 		(shape passive)
-		(at 43.18 189.23 90)
+		(at 269.24 123.19 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8396,9 +6536,9 @@
 			)
 			(justify left)
 		)
-		(uuid "e0bb6c56-7b93-5e26-a2a5-65724d9eec41")
+		(uuid "f6ac74ac-afbe-5f8a-9e23-84e4bcde09b2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 43.18 189.23 0)
+			(at 269.24 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8410,18 +6550,18 @@
 	)
 	(wire
 		(pts
-			(xy 43.18 199.39)
-			(xy 43.18 201.93)
+			(xy 269.24 133.35)
+			(xy 269.24 135.89)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e4b47a3f-3ae9-5ee3-b206-718ccb843d1c")
+		(uuid "6efe8c9c-a0e5-5259-800d-4a7b674faed2")
 	)
 	(global_label "+3V3"
 		(shape passive)
-		(at 43.18 201.93 270)
+		(at 269.24 135.89 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8429,9 +6569,9 @@
 			)
 			(justify right)
 		)
-		(uuid "d05d950d-7551-5a37-a5cc-4ea4e3138fa4")
+		(uuid "0fcd8889-67b1-50d4-b9e1-1e7edf156bca")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 43.18 201.93 0)
+			(at 269.24 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8443,15 +6583,15 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 58.42 193.04 0)
+		(at 281.94 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "10c6a459-2e93-5418-b3bb-fceba39db96d")
-		(property "Reference" "R328"
-			(at 62.23 191.77 0)
+		(uuid "23f8f453-3ccd-5788-900d-da3d0e4bbc08")
+		(property "Reference" "R318"
+			(at 285.75 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8460,7 +6600,7 @@
 			)
 		)
 		(property "Value" "47k"
-			(at 62.23 194.31 0)
+			(at 285.75 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8468,8 +6608,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 58.42 193.04 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8478,7 +6618,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 193.04 0)
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8487,7 +6627,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 58.42 193.04 0)
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8496,7 +6636,7 @@
 			)
 		)
 		(property "Manufacturer" "generic"
-			(at 58.42 193.04 0)
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8505,7 +6645,7 @@
 			)
 		)
 		(property "MPN" "1/4 W 1% metal film 47k"
-			(at 58.42 193.04 0)
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8514,7 +6654,7 @@
 			)
 		)
 		(property "MPN status" "generic"
-			(at 58.42 193.04 0)
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8523,7 +6663,7 @@
 			)
 		)
 		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 58.42 193.04 0)
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8532,7 +6672,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 58.42 193.04 0)
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8541,7 +6681,7 @@
 			)
 		)
 		(property "DigiKey PN" ""
-			(at 58.42 193.04 0)
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8550,7 +6690,7 @@
 			)
 		)
 		(property "LCSC PN" ""
-			(at 58.42 193.04 0)
+			(at 281.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8561,7 +6701,7 @@
 		(instances
 			(project "etx90ec-controller"
 				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R328")
+					(reference "R318")
 					(unit 1)
 				)
 			)
@@ -8569,39 +6709,39 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 189.23)
-			(xy 58.42 186.69)
+			(xy 281.94 123.19)
+			(xy 281.94 120.65)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5d52c4d8-d937-5b93-9d32-e476847b365f")
+		(uuid "e5f4f5b4-7d4d-5b0f-9a8a-88f814414183")
 	)
 	(label "HBX_CH6_5V"
-		(at 58.42 186.69 90)
+		(at 281.94 120.65 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "6e379456-b731-57b3-bdc7-96574fad839b")
+		(uuid "f7696104-49ae-535e-a254-720ce06618f0")
 	)
 	(wire
 		(pts
-			(xy 58.42 196.85)
-			(xy 58.42 199.39)
+			(xy 281.94 130.81)
+			(xy 281.94 133.35)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "386a2c69-a723-5ffb-903c-8fd29987a81b")
+		(uuid "70f50698-8ece-586b-b5e6-a16cb2f5861c")
 	)
 	(global_label "+5V"
 		(shape passive)
-		(at 58.42 199.39 270)
+		(at 281.94 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8609,381 +6749,9 @@
 			)
 			(justify right)
 		)
-		(uuid "c32e6f9e-329b-5201-8a4c-3def15a50d94")
+		(uuid "478e47d2-5678-5999-a768-dd0df35c6133")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 58.42 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 73.66 195.58 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "28c7d519-94ff-5a14-9345-fe657becaddf")
-		(property "Reference" "R329"
-			(at 77.47 194.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 77.47 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 73.66 195.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R329")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 73.66 191.77)
-			(xy 73.66 189.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9e7c8b3-cba0-59c2-a794-67a8b3a73329")
-	)
-	(global_label "HBX_AUX_DATA"
-		(shape passive)
-		(at 73.66 189.23 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9cd75bf8-665d-5b25-b4dc-868762c785e9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 73.66 189.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 73.66 199.39)
-			(xy 73.66 201.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9eee8d9e-33ea-5bc5-b3a4-ca81dde2fed0")
-	)
-	(global_label "+3V3"
-		(shape passive)
-		(at 73.66 201.93 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "b1c37c99-b3c4-529d-bfac-15c3652a45c7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 73.66 201.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 86.36 193.04 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp yes)
-		(uuid "21c52cbc-2803-54fd-8a69-8cb29430b894")
-		(property "Reference" "R330"
-			(at 90.17 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 90.17 194.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "generic"
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1/4 W 1% metal film 10k"
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN status" "generic"
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Source" "Amazon kit: 1/4 W 1% metal-film resistor assortment (E12)"
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Mouser PN" ""
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "DigiKey PN" ""
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC PN" ""
-			(at 86.36 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "etx90ec-controller"
-				(path "/fc6454c3-edde-592e-af35-c1ec0b418dd9/28d27968-e7bc-5c2a-9323-ca3d8161b99e"
-					(reference "R330")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 86.36 189.23)
-			(xy 86.36 186.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "79a93da3-de8f-5d02-8868-685c09406658")
-	)
-	(label "HBX_CH6_5V"
-		(at 86.36 186.69 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "89d96b13-50e1-554c-a1fc-e41a9b9eb79c")
-	)
-	(wire
-		(pts
-			(xy 86.36 196.85)
-			(xy 86.36 199.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ea82681-63bf-56a4-8e5d-d239d538bb3a")
-	)
-	(global_label "+5V"
-		(shape passive)
-		(at 86.36 199.39 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "32a469cd-d6a3-5e8c-a2fa-b0f6ef1e49b8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 86.36 199.39 0)
+			(at 281.94 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9004,7 +6772,7 @@
 		)
 		(uuid "69c981c6-ece6-5ece-9819-1123f4c83862")
 	)
-	(text "Channels: CH1 AZ clk -> pin 6, CH2 AZ data -> 7, CH3 ALT clk -> 4, CH4 ALT data -> 5, CH5 AUX clk -> 2, CH6 AUX data -> 3. 47k pull-ups both sides (EQMOD-ETX: 10k is too strong); 10k DNP alternates."
+	(text "Channels: CH1 AZ clk -> pin 6, CH2 AZ data -> 7, CH3 ALT clk -> 4, CH4 ALT data -> 5, CH5 AUX clk -> 2, CH6 AUX data -> 3. 47k pull-ups both sides (EQMOD-ETX: 10k is too strong); to try stronger pull-ups, fit a lower value in the same holes."
 		(exclude_from_sim no)
 		(at 25.4 232 0)
 		(effects
