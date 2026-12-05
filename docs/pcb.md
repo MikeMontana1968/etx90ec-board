@@ -41,19 +41,25 @@ module before fitting its socket's module.**
 
 ## Tracks
 
-| Net class | Width | Nets |
-|---|---|---|
-| Power | 2.0 mm | VIN_RAW, VIN_FUSED, VBAT_PROT, VBAT_MEAS, VBAT_SW |
-| Scope | 1.5 mm | SCOPE_SW, SCOPE_PWR, HBX pin 1 (+12 V) |
-| Rail | 0.6 mm | GND, +5V, +3V3, DEVKIT_VIN |
-| Default | 0.3 mm | signals |
+| Net class | Width | Clearance | Nets |
+|---|---|---|---|
+| Power | 2.0 mm | 0.3 mm | VIN_RAW, VIN_FUSED, VBAT_PROT, VBAT_MEAS, VBAT_SW (battery/barrel in, fuse, reverse-polarity FET, INA260, LVD FET, 12 V to both Tracos and the scope switch) |
+| Scope | 1.5 mm | 0.3 mm | SCOPE_SW, SCOPE_PWR, HBX pin 1 (+12 V) |
+| Supply5 | 1.5 mm | 0.3 mm | +5V, DEVKIT_VIN (Traco 2 A output: devkit, modem, GPS) |
+| Rail | 0.6 mm | 0.2 mm | GND, +3V3 |
+| Default | 0.3 mm | 0.2 mm | signals (0.2 mm because TO-92 inline pads are 0.22 mm apart) |
+
+Measured on the routed board (`tools/gen_pcb.py` sets the classes on the board
+itself before routing): the Power nets are 2.0 mm except two short necks into
+pads (VBAT_PROT 1.9 mm for 1 mm, VBAT_SW 1.6 mm for 3 mm); Scope and Supply5
+nets are 1.5 mm throughout.
 
 The power path is 2.0 mm, not 2.5 mm: wider tracks cannot enter the TO-220
 pins at 2.54 mm pitch. The fuse is 5 A, but the real load is the scope (PTC
 holds 2 A) plus the board (< 1 A); 2.0 mm on 1 oz outer copper carries about
-4.5 A at a 10 C rise. GND is a pour on both layers plus a grid of stitching
-vias; pads that the routing cut off from their thermal spokes get a solid
-connection instead.
+4.5 A at a 10 C rise, 1.5 mm about 3.5 A. GND is a pour on both layers plus a
+grid of stitching vias; pads that the routing cut off from their thermal spokes
+get a solid connection instead.
 
 ## Silkscreen
 

@@ -55,9 +55,10 @@ NETCLASSES = [
     ("Power", 2.0, 0.3, 1.2, 0.6, ["/power/VIN_RAW", "/power/VIN_FUSED", "/power/VBAT_PROT",
                                    "/power/VBAT_MEAS", "/power/VBAT_SW"]),
     ("Scope", 1.5, 0.3, 1.2, 0.6, ["/power/SCOPE_SW", "/power/SCOPE_PWR", "/hbx/HBX_P1_12V"]),
-    ("Rail", 0.6, 0.25, 0.8, 0.4, ["GND", "+5V", "+3V3", "DEVKIT_VIN"]),
+    ("Supply5", 1.5, 0.3, 1.2, 0.6, ["+5V", "DEVKIT_VIN"]),   # 2 A Traco out: devkit, modem bursts
+    ("Rail", 0.6, 0.2, 0.8, 0.4, ["GND", "+3V3"]),
 ]
-DEFAULT_TRACK, DEFAULT_CLEAR = 0.3, 0.25
+DEFAULT_TRACK, DEFAULT_CLEAR = 0.3, 0.2   # TO-92 inline pads are 0.22 mm apart
 
 # ---------------------------------------------------------------- modules
 # Breakouts that plug into sockets stand ~8.5 mm above the board. Only low parts
@@ -332,6 +333,25 @@ def write_project():
     d.setdefault("meta", {"filename": PROJ + ".kicad_pro", "version": 3})
     with open(PRO, "w", encoding="utf-8", newline="\n") as f:
         json.dump(d, f, indent=2)
+
+
+def apply_netclasses(board):
+    ns = board.GetDesignSettings().m_NetSettings
+    d = ns.GetDefaultNetclass()
+    d.SetTrackWidth(mm(DEFAULT_TRACK))
+    d.SetClearance(mm(DEFAULT_CLEAR))
+    for i, (name, tw, cl, vd, vdr, nets) in enumerate(NETCLASSES):
+        nc = pcbnew.NETCLASS(name)
+        nc.SetTrackWidth(mm(tw))
+        nc.SetClearance(mm(cl))
+        nc.SetViaDiameter(mm(vd))
+        nc.SetViaDrill(mm(vdr))
+        nc.SetPriority(i)
+        ns.SetNetclass(name, nc)
+        for n in nets:
+            ns.SetNetclassPatternAssignment(n, name)
+    ns.RecomputeEffectiveNetclasses()
+    board.SynchronizeNetsAndNetClasses(False)
 
 
 # ============================================================== build
@@ -892,7 +912,9 @@ def main():
         for e in errs:
             print("  " + e)
     board.Save(PCB)
+    write_project()                    # Save() rewrote the .kicad_pro with default net classes
     board = pcbnew.LoadBoard(PCB)      # picks up the net classes from the .kicad_pro
+    apply_netclasses(board)            # in-process reload keeps the cached project: set them directly
     if route and not errs:
         run_freerouting(board)
         print("routed; stitching", flush=True)
