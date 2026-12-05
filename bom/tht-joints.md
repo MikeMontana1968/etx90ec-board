@@ -1,6 +1,6 @@
 # Through-hole solder joints per board (generated)
 
-Total: **366 joints** on 108 fitted parts (DNP excluded).
+Total: **350 joints** on 106 fitted parts (DNP excluded).
 
 No footprint yet, counted as 3 joints: J601.
 
@@ -38,8 +38,6 @@ No footprint yet, counted as 3 joints: J601.
 | J301 | RJ45_Amphenol_54602-x08_Horizontal | 8 |
 | J302 | RJ45_Amphenol_54602-x08_Horizontal | 8 |
 | J303 | PinHeader_2x05_P2.54mm_Vertical | 10 |
-| J304 | PinHeader_1x08_P2.54mm_Vertical | 8 |
-| J305 | PinHeader_1x08_P2.54mm_Vertical | 8 |
 | J401 | PinSocket_1x09_P2.54mm_Vertical | 9 |
 | J402 | PinSocket_1x06_P2.54mm_Vertical | 6 |
 | J501 | PinHeader_1x10_P2.54mm_Vertical | 10 |

@@ -18,12 +18,12 @@ OLED and every I2C part share GPIO 21/22.
 | 35 | L5 | `RTC_SQW_N` | in | DS3231 SQW | input-only, 10k pull-up, RTC-capable (ext0 deep-sleep wake) |
 | 32 | L6 | `SHUTTER_TRIG` | out | PC817 #1, camera tip | 100k pull-down, idle off at boot |
 | 33 | L7 | `FOCUS_TRIG` | out | PC817 #2, camera ring | 100k pull-down |
-| 25 | L8 | `HBX_AZ_CLK` | io | 2N7000 shifter CH1 | |
-| 26 | L9 | `HBX_AZ_DATA` | io | shifter CH2 | |
-| 27 | L10 | `HBX_ALT_CLK` | io | shifter CH3 | |
-| 14 | L11 | `HBX_ALT_DATA` | io | shifter CH4 | PWM glitch at boot is harmless behind the shifter |
+| 25 | L8 | `HBX_AZ_CLK` | io | 2N7000 shifter CH1 -> HBX pin 6 | |
+| 26 | L9 | `HBX_AZ_DATA` | io | shifter CH2 -> HBX pin 7 | |
+| 27 | L10 | `HBX_ALT_CLK` | io | shifter CH3 -> HBX pin 4 | |
+| 14 | L11 | `HBX_ALT_DATA` | io | shifter CH4 -> HBX pin 5 | PWM glitch at boot is harmless behind the shifter |
 | 12 | L12 | - | - | - | strapping (flash voltage), unused |
-| 13 | L13 | `HBX_SPARE1` | io | shifter CH5 | |
+| 13 | L13 | `HBX_AUX_CLK` | io | shifter CH5 -> HBX pin 2 | |
 | 23 | R1 | `MDM_RTS` | out | SARA-R5 RTS | UART flow control |
 | 22 | R2 | `I2C_SCL` | io | OLED 0x3C, MCP23017 0x20, INA260 0x40, DS3231 0x68 | 4.7k pull-ups on the board |
 | 1 / 3 | R3 / R4 | - | - | USB serial (CH340) | kept free |
@@ -33,7 +33,7 @@ OLED and every I2C part share GPIO 21/22.
 | 5 | R8 | `MDM_CTS` | in | SARA-R5 CTS | strapping pin (SDIO timing only), idles high from the modem: low risk |
 | 17 | R9 | `GPS_RXD` | out | GPS RX | UART2 TX |
 | 16 | R10 | `GPS_TXD` | in | GPS TX | UART2 RX |
-| 4 | R11 | `HBX_SPARE2` | io | shifter CH6 | |
+| 4 | R11 | `HBX_AUX_DATA` | io | shifter CH6 -> HBX pin 3 | |
 | 2 | R12 | - | - | - | strapping (download mode), unused |
 | 15 | R13 | - | - | - | strapping, unused |
 

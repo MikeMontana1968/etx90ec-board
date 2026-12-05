@@ -7,8 +7,8 @@ ERC clean means the drawing is self-consistent (every pin connected or marked
 no-connect, power nets driven, no label clashes). It does **not** mean the
 circuit is right. Known open points that ERC cannot see:
 
-- HBX RJ-45 pin mapping unknown: shifter channels reach the jack only through
-  the two MAP headers (wire links).
+- HBX pin mapping is from public sources (docs/hbx-pinout.md), not yet
+  metered on this scope.
 - Breakout socket pin orders (INA260, Ultimate GPS, DS3231) and the SARA-R5
   header are listed by function, not yet matched to the breakouts' silkscreens.
 - J601 (2.5 mm TRS, Same Sky SJ1-2503A) has no footprint yet.

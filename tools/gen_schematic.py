@@ -1,4 +1,4 @@
-﻿"""Generate the etx90ec-controller KiCad schematic (v0 draft, all through-hole).
+"""Generate the etx90ec-controller KiCad schematic (v0 draft, all through-hole).
 
     "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" tools/gen_schematic.py
 
@@ -182,12 +182,12 @@ m = sheet("mcu", "MCU: ideaspark ESP32 + 0.96 in OLED devkit (30-pin) on sockets
 LEFT = [("EN", None), ("IO36", "INA_ALERT_N"), ("IO39", "IOX_INT_N"), ("IO34", "GPS_PPS"),
         ("IO35", "RTC_SQW_N"), ("IO32", "SHUTTER_TRIG"), ("IO33", "FOCUS_TRIG"),
         ("IO25", "HBX_AZ_CLK"), ("IO26", "HBX_AZ_DATA"), ("IO27", "HBX_ALT_CLK"),
-        ("IO14", "HBX_ALT_DATA"), ("IO12", None), ("IO13", "HBX_SPARE1"),
+        ("IO14", "HBX_ALT_DATA"), ("IO12", None), ("IO13", "HBX_AUX_CLK"),
         ("GND", "GND"), ("VIN", "DEVKIT_VIN")]
 RIGHT = [("IO23", "MDM_RTS"), ("IO22", "I2C_SCL"), ("TX0", None), ("RX0", None),
          ("IO21", "I2C_SDA"), ("IO19", "MDM_TXD"), ("IO18", "MDM_RXD"),
          ("IO5", "MDM_CTS"), ("IO17", "GPS_RXD"), ("IO16", "GPS_TXD"),
-         ("IO4", "HBX_SPARE2"), ("IO2", None), ("IO15", None), ("GND", "GND"),
+         ("IO4", "HBX_AUX_DATA"), ("IO2", None), ("IO15", None), ("GND", "GND"),
          ("3V3", None)]
 m.add("Connector_Generic:Conn_01x15", "J?", "DEVKIT LEFT (EN..VIN)",
       {str(i + 1): n for i, (_, n) in enumerate(LEFT)}, footprint=SOCK(15),
@@ -204,34 +204,37 @@ m.note("Unused on purpose: EN, TX0/RX0 (USB serial), IO12/IO2/IO15 (strapping), 
 
 # ========================================================================= hbx
 h = sheet("hbx", "HBX: scope + handbox RJ-45 pass-through, sniff header, 2N7000 shifters")
-JACK = {str(i): "HBX_P%d" % i for i in range(1, 9)}
+# HBX pinout (docs/hbx-pinout.md): 1 +12V, 2 AUX clk, 3 AUX data, 4 ALT clk,
+# 5 ALT data, 6 AZ clk, 7 AZ data, 8 GND. Three public sources agree.
+JACKNET = {1: "HBX_P1_12V", 2: "HBX_P2_AUX_CLK", 3: "HBX_P3_AUX_DATA", 4: "HBX_P4_ALT_CLK",
+           5: "HBX_P5_ALT_DATA", 6: "HBX_P6_AZ_CLK", 7: "HBX_P7_AZ_DATA", 8: "GND"}
+JACK = {str(i): n for i, n in JACKNET.items()}
 RJ = "Connector_RJ:RJ45_Amphenol_54602-x08_Horizontal"
 h.add("Connector:RJ45", "J?", "TO SCOPE (HBX)", dict(JACK), footprint=RJ,
-      note="8P8C THT, no magnetics. Wired pin-for-pin to the handbox jack.")
+      note="8P8C THT, no magnetics. Wired pin-for-pin to the handbox jack. Pin 1 = +12V from the scope.")
 h.add("Connector:RJ45", "J?", "TO #497 HANDBOX", dict(JACK), footprint=RJ)
 sniff = dict(JACK)
 sniff.update({"9": "GND", "10": "GND"})
 h.add("Connector_Generic:Conn_02x05_Odd_Even", "J?", "HBX SNIFF 2x5", sniff,
       footprint="Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical")
-h.add("Connector_Generic:Conn_01x08", "J?", "MAP: JACK LINES", dict(JACK), footprint=HDR(8),
-      note="TODO pinout unconfirmed: wire-link to MAP: SHIFTER until the HBX pin mapping is known, then replace with traces")
-CH = ["HBX_AZ_CLK", "HBX_AZ_DATA", "HBX_ALT_CLK", "HBX_ALT_DATA", "HBX_SPARE1", "HBX_SPARE2"]
-mapch = {str(i + 1): "HBX_CH%d_J" % (i + 1) for i in range(6)}
-mapch.update({"7": "GND", "8": None})
-h.add("Connector_Generic:Conn_01x08", "J?", "MAP: SHIFTER CH1-6", mapch, footprint=HDR(8))
-for i, lv in enumerate(CH):
+# (ESP32 net, HBX jack pin)
+CH = [("HBX_AZ_CLK", 6), ("HBX_AZ_DATA", 7), ("HBX_ALT_CLK", 4), ("HBX_ALT_DATA", 5),
+      ("HBX_AUX_CLK", 2), ("HBX_AUX_DATA", 3)]
+for i, (lv, pin) in enumerate(CH):
     n = i + 1
     hv = "HBX_CH%d_5V" % n
     N7000(h, "+3V3", lv, hv)
-    R(h, "100R", hv, "HBX_CH%d_J" % n)
+    R(h, "100R", hv, JACKNET[pin], note="series, jack pin %d" % pin)
     R(h, "47k", lv, "+3V3")
     R(h, "47k", hv, "+5V")
     R(h, "10k", lv, "+3V3", dnp=True)
     R(h, "10k", hv, "+5V", dnp=True)
-h.note("HBX RJ-45 pin-to-signal mapping is UNCONFIRMED. Jack lines are HBX_P1..P8; shifter channels reach them only through the MAP headers (wire links).")
-h.note("Channels: CH1 AZ clock, CH2 AZ data, CH3 ALT clock, CH4 ALT data, CH5/CH6 spare. 47k pull-ups both sides; 10k DNP alternates.")
-h.note("2N7000 Vgs(th) is up to 3 V, so a 3.3 V gate is marginal. Fine at 47k loads in theory: verify edges on the bench; BS170 is a drop-in alternative.")
-h.note("No ESD parts (all-THT build). Check line voltages on the SNIFF header with a meter first: one HBX line is expected to carry +12 V.")
+h.note("HBX pinout (tab down, looking into the jack, pins 8..1 left to right): 1 +12V, 2 AUX clk, 3 AUX data, 4 ALT clk, 5 ALT data, 6 AZ clk, 7 AZ data, 8 GND. See docs/hbx-pinout.md.")
+h.note("Channels: CH1 AZ clk -> pin 6, CH2 AZ data -> 7, CH3 ALT clk -> 4, CH4 ALT data -> 5, CH5 AUX clk -> 2, CH6 AUX data -> 3. 47k pull-ups both sides (EQMOD-ETX: 10k is too strong); 10k DNP alternates.")
+h.note("Pin 1 (+12V from the scope) is passed through only, never connected to a board rail. Pin 8 is board GND.")
+h.note("Drive the bus only with the #497 handbox unplugged; with it plugged in, the board can only listen.")
+h.note("2N7000 Vgs(th) is up to 3 V, so a 3.3 V gate is marginal: verify edges on the bench; BS170 is a drop-in alternative.")
+h.note("No ESD parts (all-THT build). Meter the SNIFF header before first connection: pin 1 should read about +12 V.")
 
 # ===================================================================== gps_rtc
 g = sheet("gps_rtc", "GPS (Adafruit Ultimate GPS) and RTC (Adafruit DS3231) breakouts")
@@ -362,7 +365,7 @@ PARTS = {   # value -> (Manufacturer, MPN, status, Source)
     "ADAFRUIT ULTIMATE GPS": ("Adafruit", "746", "catalog", "Adafruit / DigiKey (breakout board)"),
     "ADAFRUIT DS3231 RTC (0x68)": ("Adafruit", "3013", "catalog", "Adafruit / DigiKey (breakout board)"),
 }
-HEADER_VALUES = ("DEVKIT LEFT", "DEVKIT RIGHT", "HBX SNIFF", "MAP:", "IOX SPARE",
+HEADER_VALUES = ("DEVKIT LEFT", "DEVKIT RIGHT", "HBX SNIFF", "IOX SPARE",
                  "I2C EXPANSION")
 
 

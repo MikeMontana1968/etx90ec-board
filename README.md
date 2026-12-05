@@ -37,7 +37,7 @@ nothing has been built or bench-tested and no PCB layout exists yet.
 |---|---|
 | power | 12 V in (5.08 mm terminal + 5.5x2.1 barrel, centre +) -> 5 A ATO blade fuse -> IRF4905 reverse-polarity (1N4740A clamp) -> 1.5KE18A TVS + 470 uF -> Adafruit INA260 power monitor (I2C 0x40, wired current path) -> low-voltage disconnect (LM393 + TL431 driving an IRF4905, ~11.3 V) -> `VBAT_SW`. Traco TSR 2-2450 -> +5 V (devkit VIN via 1N5817, HBX pull-ups, GPS, modem). Traco TSR 1-2433 -> +3.3 V. Scope 12 V output: IRF4905 high-side switch, MF-RHT200 PTC, 5.5x2.1 jack. |
 | mcu | Sockets for the ideaspark ESP32 OLED devkit. |
-| hbx | Two RJ-45 8P8C jacks wired straight through (scope <-> stock #497 handbox), 2x5 sniff header, six 2N7000 5 V <-> 3.3 V shifters (2 motors x clock + data, 2 spare), 47k pull-ups with 10k DNP alternates, 100 ohm series, wire-link MAP headers. |
+| hbx | Two RJ-45 8P8C jacks wired straight through (scope <-> stock #497 handbox), 2x5 sniff header, six 2N7000 5 V <-> 3.3 V shifters (Az, Alt and AUX clock + data) wired to their HBX pins (docs/hbx-pinout.md), 47k pull-ups with 10k DNP alternates, 100 ohm series. |
 | gps_rtc | Adafruit Ultimate GPS (UART + PPS + FIX + EN) and Adafruit DS3231 Precision RTC (I2C 0x68, SQW wake). |
 | modem | 1x10 header for the SparkFun LTE GNSS Breakout - SARA-R5: UART with RTS/CTS, SARA_ON and RESET via open-drain 2N7000s, RI. |
 | shutter | 2.5 mm TRS jack (tip shutter, ring focus, sleeve camera ground), two PC817 opto-isolators, indicator LEDs. Camera ground isolated from board ground. |
@@ -47,10 +47,10 @@ I2C bus on GPIO21/22: MCP23017 0x20, OLED 0x3C, INA260 0x40, DS3231 0x68 (no cla
 
 ## Open items
 
-- **HBX pinout:** the RJ-45 pin-to-signal mapping is unconfirmed. Jack lines
-  are `HBX_P1..P8`; the shifters reach them only through wire links on the
-  MAP headers. Measure line voltages on the sniff header first (one line is
-  expected to be +12 V).
+- **HBX pinout:** now taken from three public sources that agree (Weasner
+  #492 repair notes, the LX90 HBX diagram, EQMOD-ETX): 1 +12V, 2/3 AUX clk/data,
+  4/5 Alt clk/data, 6/7 Az clk/data, 8 GND. See docs/hbx-pinout.md. Still to
+  confirm on your scope with a meter on the sniff header before first connection.
 - **ETX power jack:** voltage and polarity of the scope's power input to be
   confirmed before using the SCOPE 12V OUT jack.
 - **Modem:** on-board module vs. breakout is settled as a breakout (SparkFun
